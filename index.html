@@ -80,7 +80,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;ba
 <style id="rashdy-lobby-style">
 .lobby-featured{width:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:18px;margin:0 0 28px}.featured-main{position:relative;min-height:245px;overflow:hidden;border:1px solid rgba(246,196,83,.32);border-radius:26px;padding:28px;background:radial-gradient(circle at 15% 20%,rgba(85,214,163,.18),transparent 28%),linear-gradient(120deg,#102b35 0%,#122039 52%,#0b1220 100%);box-shadow:0 24px 55px rgba(0,0,0,.25)}.featured-main:before{content:'⚽';position:absolute;left:9%;bottom:-30px;font-size:170px;opacity:.13;filter:grayscale(1)}.featured-main:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,rgba(9,18,32,.15) 55%,rgba(9,18,32,.7));pointer-events:none}.featured-content{position:relative;z-index:1;max-width:520px}.featured-label{display:inline-flex;align-items:center;gap:7px;color:#9af0cc;font-size:11px;font-weight:1000;letter-spacing:1.4px}.featured-label:before{content:'';width:7px;height:7px;border-radius:50%;background:#55d6a3;box-shadow:0 0 0 5px rgba(85,214,163,.12)}.featured-main h2{font-size:clamp(28px,4vw,44px);margin:16px 0 8px;letter-spacing:-1px}.featured-main p{color:#b9c9d8;line-height:1.8;font-size:13px;max-width:420px;margin:0 0 21px}.featured-cta{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:12px;padding:13px 19px;background:linear-gradient(135deg,#ffe49a,#f6c453,#b98122);color:#17120a;font-weight:1000;cursor:pointer;box-shadow:0 10px 25px rgba(246,196,83,.17)}.featured-side{display:flex;flex-direction:column;justify-content:space-between;gap:12px}.lobby-mini{flex:1;border:1px solid rgba(148,163,184,.17);border-radius:20px;padding:18px;background:linear-gradient(145deg,rgba(25,40,67,.85),rgba(11,19,34,.9))}.lobby-mini small{display:block;color:#8191a8;font-size:10px;font-weight:900;letter-spacing:.8px;margin-bottom:7px}.lobby-mini strong{display:block;font-size:20px;color:#fff}.lobby-mini p{margin:7px 0 0;color:#8fa0b5;font-size:12px;line-height:1.6}.lobby-mini.accent{background:linear-gradient(145deg,rgba(50,40,83,.9),rgba(17,18,41,.94));border-color:rgba(155,140,255,.25)}.lobby-mini.accent strong{color:#d8d2ff}.lobby-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}.lobby-section-head h2{font-size:25px;margin:5px 0 0}.lobby-section-head p{margin:0;color:#7e8ea5;font-size:12px}.category-strip{display:flex;gap:8px;overflow:auto;padding:2px 0 16px;scrollbar-width:none}.category-strip::-webkit-scrollbar{display:none}.category-pill{white-space:nowrap;border:1px solid rgba(148,163,184,.16);border-radius:999px;padding:9px 14px;background:rgba(255,255,255,.045);color:#aab7c8;font-size:11px;font-weight:900}.category-pill.active{background:rgba(246,196,83,.13);border-color:rgba(246,196,83,.45);color:#ffe39a}.games{grid-template-columns:repeat(3,minmax(0,1fr))}.game{min-height:280px}.game .play{margin-top:auto}.game{display:flex;flex-direction:column}.game .favorite{z-index:2}.game .p{flex:1}@media(max-width:760px){.lobby-featured{grid-template-columns:1fr}.featured-main{min-height:260px}.featured-side{display:grid;grid-template-columns:1fr 1fr}.games{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.featured-main{padding:22px;min-height:280px}.featured-main h2{font-size:30px}.featured-side{grid-template-columns:1fr}.games{grid-template-columns:1fr}.lobby-section-head{align-items:start;flex-direction:column;gap:5px}}
 </style>
-</style>
 
 <style id="rashdy-player-ux">
 .player-dashboard{width:100%;display:none;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;margin:0 0 28px;padding:18px 20px;border:1px solid rgba(85,214,163,.2);border-radius:22px;background:linear-gradient(110deg,rgba(24,57,62,.72),rgba(15,26,45,.86));box-shadow:0 18px 42px rgba(0,0,0,.18)}
@@ -150,12 +149,23 @@ html,body{background:#0d1424!important;color:#f7f9fc}
 .room-status{grid-column:1/-1;color:#9eafbf;font-size:12px;min-height:20px}.room-panel{grid-column:1/-1;border:1px solid rgba(85,214,163,.2);background:#07131dcc;border-radius:16px;padding:14px}.room-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.room-panel-head small{display:block;color:#90a2b6;font-size:10px}.room-panel-head strong{display:block;color:#8ef0bd;font-size:24px;letter-spacing:5px;margin-top:3px}.room-panel-head button,.room-controls button{background:#203449;color:#e8f4ef;border:1px solid #3b5668;border-radius:10px;padding:9px 12px;font-size:11px}.room-members{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.room-member{padding:8px 11px;background:#14283a;border:1px solid #2c4d5b;border-radius:10px;font-size:11px;color:#e7f2ef}.room-member.host{border-color:#d6ad4d;color:#f6d982}.room-controls{display:flex;gap:8px;flex-wrap:wrap}.room-controls #startRoomBtn{background:#3bc887;color:#092219;border:0}.room-controls .room-leave{background:#39232a;border-color:#69404a;color:#ffc4c4}
 @media(max-width:680px){.friends-hub{grid-template-columns:1fr;gap:14px}.friends-actions{grid-template-columns:1fr}.room-panel-head strong{font-size:21px}}
 </style>
+
+<style id="rashdy-ux-enhance">
+.skip-link{position:fixed;top:10px;right:10px;z-index:1000;transform:translateY(-160%);background:#f6c453;color:#07101e;border-radius:10px;padding:10px 14px;font-weight:900;text-decoration:none;box-shadow:0 8px 24px #0008}.skip-link:focus{transform:none}
+#mobileNavToggle{display:none}.main-links a:focus-visible,.brand-lockup:focus-visible{outline:3px solid #4df08e;outline-offset:5px;border-radius:6px}
+#backToTop{position:fixed;left:18px;bottom:18px;z-index:40;width:44px;height:44px;padding:0;border:1px solid rgba(77,240,142,.45);border-radius:14px;background:#172238;color:#8ff3bc;font-size:20px;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s,transform .2s;box-shadow:0 10px 26px #0006}#backToTop.visible{opacity:1;pointer-events:auto;transform:none}
+#uxToast{position:fixed;right:50%;bottom:22px;z-index:90;transform:translate(50%,18px);opacity:0;pointer-events:none;max-width:min(90vw,420px);padding:11px 18px;border:1px solid rgba(77,240,142,.4);border-radius:13px;background:#101c2deF;color:#ddffeb;font-size:12px;font-weight:800;text-align:center;box-shadow:0 12px 30px #0008;transition:opacity .2s,transform .2s}#uxToast.visible{opacity:1;transform:translate(50%,0)}#uxToast[data-tone=info]{border-color:rgba(246,196,83,.45);color:#ffe7a4}
+@media(max-width:650px){#mobileNavToggle{display:block;order:2;background:#172238;border:1px solid #2d4058;color:#dce8f2;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:900}.nav-actions{order:1}.main-links{display:none!important;order:3}.main-links.nav-open{display:flex!important;max-height:240px;padding:6px 0 2px;overflow-x:auto;animation:navDrop .18s ease both}@keyframes navDrop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}#backToTop{left:12px;bottom:12px;width:40px;height:40px}.site-nav{align-items:center}}
+@media(prefers-reduced-motion:reduce){#backToTop,#uxToast{transition:none!important}}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#gamesSection">تخطّي إلى الألعاب</a>
 <main id="home" class="football-home">
   <header class="site-nav">
     <a class="brand-lockup" href="/" aria-label="Rashdy Games"><span class="brand-symbol">⚽</span><div><strong>كورة جيمز</strong><small>RASHDY GAMES</small></div></a>
-    <nav class="main-links" aria-label="القائمة الرئيسية">
+    <button id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="mainLinks">☰ القائمة</button>
+    <nav id="mainLinks" class="main-links" aria-label="القائمة الرئيسية">
       <a class="active" href="#home">الرئيسية</a><a href="#gamesSection">الألعاب</a><a href="#homeChallenges">البطولات</a><a href="#leaderboard">لوحة الصدارة</a><a href="/friends.html">تحدي الأصدقاء</a>
     </nav>
     <div class="nav-actions"><button id="adminLink" class="account-btn" type="button" hidden>لوحة الإدارة</button><button id="accountBtn" class="account-btn" type="button">تسجيل الدخول</button><button id="profileChip" class="profile-chip" type="button" aria-label="فتح ملف اللاعب"><img id="profileAvatar" src="/icons/icon.svg" alt=""><span id="profileName">حسابي</span></button><div class="live-chip"><i></i> متصل الآن</div></div>
@@ -199,6 +209,8 @@ html,body{background:#0d1424!important;color:#f7f9fc}
   </div>
   <p class="home-footer">RASHDY GAMES © <span id="year"></span>　•　ألعابك المفضلة في مكان واحد</p>
 </main>
+<button id="backToTop" type="button" aria-label="العودة إلى أعلى الصفحة">↑</button>
+<div id="uxToast" role="status" aria-live="polite"></div>
 
 <section id="authView" hidden aria-labelledby="authTitle">
   <div class="auth-shell">
@@ -435,5 +447,6 @@ guestBtn.addEventListener('click',async()=>{guestBtn.disabled=true;setAuthMessag
 signoutBtn.addEventListener('click',async()=>{signoutBtn.disabled=true;try{const db=await window.RashdyDBReady;await db.signOut();renderUser(null);setAuthMessage('تم تسجيل الخروج.','success');setTimeout(closeAuth,600);}catch(err){setAuthMessage(err?.message||'تعذر تسجيل الخروج.','error');}finally{signoutBtn.disabled=false;}});
 if(new URLSearchParams(location.search).has('openLogin'))setTimeout(openAuth,0);window.RashdyDBReady.then(refreshUserProfile).then(refreshDashboard);
 </script>
+<script src="/rashdy-enhance.js?v=1" defer></script>
 </body>
 </html>
