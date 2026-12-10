@@ -279,6 +279,14 @@ function decorateGame(html, which) {
     window.RASHDY_GAME_ID=gameId;
     var ready=window.RashdyDBReady.then(function(db){return db.signInGuest().then(function(){return db;});});
     window.RashdyGame={gameId:gameId,save:function(data){return ready.then(function(db){return db.saveCloud(gameId,data,'default','iframe-'+gameKey);});},load:function(){return ready.then(function(db){return db.loadCloud(gameId,'default');});}};
+    function friendRoomBoot(){
+      var params=new URLSearchParams(parent.location.search), code=params.get('friendRoom'); if(!code)return;
+      var panel=document.createElement('div'); panel.id='rashdyFriendBar'; panel.innerHTML='<b>⚔️ تحدي الأصدقاء</b><span id="rashdyFriendState">جاري الاتصال بالغرفة '+code+'…</span><button id="rashdyFriendCopy" type="button">نسخ الرمز</button><button id="rashdyFriendClose" type="button">إخفاء</button>';
+      var style=document.createElement('style'); style.textContent='#rashdyFriendBar{position:fixed;z-index:99999;top:10px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 20px));display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid #f6c45399;border-radius:14px;background:#07101eee;color:#fff;box-shadow:0 10px 30px #0008;font:700 12px system-ui;direction:rtl}#rashdyFriendBar b{color:#ffe39a}#rashdyFriendState{color:#a9bbcd;flex:1}#rashdyFriendBar button{padding:7px 10px;border:1px solid #3a536b;border-radius:8px;background:#172a42;color:#fff;cursor:pointer;font:inherit}#rashdyFriendBar button:hover{border-color:#f6c453}'; document.head.appendChild(style); document.body.appendChild(panel);
+      panel.querySelector('#rashdyFriendCopy').onclick=function(){navigator.clipboard?.writeText(code);panel.querySelector('#rashdyFriendState').textContent='تم نسخ رمز الغرفة: '+code}; panel.querySelector('#rashdyFriendClose').onclick=function(){panel.remove()};
+      ready.then(function(db){return db.openLiveRoom(code,function(e){if(!e||e.from===db.__friendId)return;if(e.type==='hello'){panel.querySelector('#rashdyFriendState').textContent='✅ '+(e.name||'صديقك')+' متصل — العبوا نفس اللعبة ثم قارنوا النتيجة';}if(e.type==='room-start'){panel.querySelector('#rashdyFriendState').textContent='🚀 بدأت المباراة. العب الآن ضد صديقك!';}}).then(function(ch){db.__friendChannel=ch;db.__friendId=Math.random().toString(36).slice(2);return db.sendLiveEvent(ch,{type:'hello',name:'لاعب'});})}).catch(function(){panel.querySelector('#rashdyFriendState').textContent='تعذر الاتصال بالغرفة — يمكنك اللعب محليًا';});
+    }
+    window.addEventListener('load',function(){setTimeout(friendRoomBoot,350);});
     function sync(){try{var raw=localStorage.getItem(saveKey);if(!raw)return;var data=JSON.parse(raw);window.RashdyGame.save(data).catch(function(){});}catch(e){}}
     window.addEventListener('load',function(){setTimeout(sync,1200);setInterval(sync,15000);});
   })();<\/script>`;
@@ -315,6 +323,8 @@ document.getElementById('back').addEventListener('click', goHome);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && activeGame) goHome();
 });
+const friendParams=new URLSearchParams(location.search);
+if(friendParams.get('friendRoom') && friendParams.get('game') && Object.prototype.hasOwnProperty.call(GAME_DATA,friendParams.get('game'))) window.addEventListener('load',()=>openGame(friendParams.get('game')));
 
 // أدوات المنصة: البحث، المفضلة، وحفظ التفضيلات على الجهاز.
 const gameCards = [...document.querySelectorAll('.game')];
