@@ -123,13 +123,33 @@ html,body{background:#0d1424!important;color:#f7f9fc}
 @media(max-width:650px){#home.football-home{padding:0 12px 20px}.site-nav{height:auto;min-height:58px;gap:10px;flex-wrap:wrap;padding:9px 0}.main-links{order:3;flex-basis:100%;overflow:auto;justify-content:flex-start}.main-links a{padding:8px 0}.nav-actions{margin-right:auto}.hero.football-hero{grid-template-columns:1fr;padding:22px 16px;gap:4px;min-height:0}.hero-copy{grid-column:1;grid-row:1;text-align:center}.hero-copy .brand{text-align:center;font-size:34px}.hero-copy .subtitle{font-size:13px}.hero-buttons,.hero-facts,.hero-status{justify-content:center}.hero-art{grid-column:1;grid-row:2;min-height:155px}.hero-player{font-size:112px}.hero-ball{font-size:38px;bottom:8px}.home-sidebar{grid-template-columns:1fr}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game-art{height:105px}.game-art span{font-size:52px}.game h2{font-size:14px}.game p{font-size:10px}.toolbar{flex-wrap:wrap}.toolbar .search-wrap{flex-basis:100%}.toolbar button{flex:1}.lobby-section-head h2{font-size:18px}}
 @media(max-width:390px){.games{grid-template-columns:1fr}.nav-actions .account-btn{font-size:10px;padding:6px}.hero-facts{gap:8px}}
 </style>
+<style id="rashdy-pro-live-hub">
+/* Pro live hub: real Supabase-backed community data */
+.live-label{font-size:9px;color:#58e5a0;background:rgba(48,210,130,.1);border:1px solid rgba(48,210,130,.2);padding:5px 8px;border-radius:99px;white-space:nowrap}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.panel-heading h3{margin:0}
+.live-list{display:grid;gap:8px;min-height:44px}
+.live-empty{margin:0;color:#91a0b5;font-size:11px;line-height:1.7;padding:8px 0}
+.live-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid rgba(148,163,184,.12);background:rgba(5,13,25,.35);border-radius:11px;min-width:0}
+.live-rank{width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;border-radius:8px;background:rgba(246,196,83,.12);color:#f6d477;font-size:11px;font-weight:1000}
+.live-row-main{flex:1;min-width:0}.live-row-main strong{display:block;color:#f2f6fb;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.live-row-main small{display:block;color:#8292a8;font-size:9px;margin-top:3px}
+.live-score{color:#f6d477;font-size:10px;font-weight:900;white-space:nowrap}
+.challenge-row{padding:10px;border:1px solid rgba(85,214,163,.15);background:rgba(20,65,54,.16);border-radius:11px}
+.challenge-row strong{display:block;font-size:11px;color:#f4f7fb}.challenge-row p{margin:4px 0 7px!important;color:#91a0b5!important;font-size:10px!important;line-height:1.6;min-height:0!important}
+.challenge-meta{display:flex;justify-content:space-between;gap:8px;color:#67e5a8;font-size:9px;font-weight:900}
+.panel-link{display:inline-block;margin-top:12px;color:#f2d477;text-decoration:none;font-size:10px;font-weight:900}.panel-link:hover{color:#fff}
+#homeLeaderboard .live-row:first-child .live-rank{background:linear-gradient(135deg,#ffe39a,#f6c453);color:#17120a}
+#homeChallenges .challenge-row:first-child{border-color:rgba(246,196,83,.3)}
+@media(prefers-reduced-motion:no-preference){.live-row,.challenge-row{animation:liveFade .35s ease both}@keyframes liveFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-width:650px){.live-row{padding:8px}.panel-link{font-size:11px}}
+</style>
 </head>
 <body>
 <main id="home" class="football-home">
   <header class="site-nav">
     <a class="brand-lockup" href="/" aria-label="Rashdy Games"><span class="brand-symbol">⚽</span><div><strong>كورة جيمز</strong><small>RASHDY GAMES</small></div></a>
     <nav class="main-links" aria-label="القائمة الرئيسية">
-      <a class="active" href="#home">الرئيسية</a><a href="#gamesSection">الألعاب</a><a href="#playerDashboard">البطولات</a><a href="#leaderboard">لوحة الصدارة</a><a href="#gamesSection">تحدي الأصدقاء</a>
+      <a class="active" href="#home">الرئيسية</a><a href="#gamesSection">الألعاب</a><a href="#homeChallenges">البطولات</a><a href="#leaderboard">لوحة الصدارة</a><a href="#homeChallenges">تحدي الأصدقاء</a>
     </nav>
     <div class="nav-actions"><button id="adminLink" class="account-btn" type="button" hidden>لوحة الإدارة</button><button id="accountBtn" class="account-btn" type="button">تسجيل الدخول</button><button id="profileChip" class="profile-chip" type="button" aria-label="فتح ملف اللاعب"><img id="profileAvatar" src="/icons/icon.svg" alt=""><span id="profileName">حسابي</span></button><div class="live-chip"><i></i> متصل الآن</div></div>
   </header>
@@ -140,16 +160,16 @@ html,body{background:#0d1424!important;color:#f7f9fc}
       <h1 class="brand">العب، نافس، وتصدّر<br><span>كورة جيمز!</span></h1>
       <p class="subtitle">أكبر منصة للألعاب الكروية المصغرة. كوّن فريقك، تحدّى أصدقاءك، واجمع النقاط والإنجازات.</p>
       <div class="hero-buttons"><button class="hero-primary" type="button" data-game="dobak">▶ ابدأ اللعب الآن</button><a class="hero-secondary" href="#gamesSection">استكشف الألعاب</a></div>
-      <div class="hero-facts"><span>👥 +100K لاعب نشط</span><span>🏆 +50 لعبة وتحدي</span><span>🎖 بطولات يومية</span></div>
+      <div class="hero-facts"><span>🎮 3 ألعاب مدمجة</span><span>⚽ 500 لاعب في الكتالوج</span><span>🏆 تحديات من قاعدة البيانات</span></div>
       <div class="hero-status"><p id="dbStatus" role="status">⏳ جاري تجهيز الاتصال المشترك...</p><span class="status-note">حفظ سحابي وتقدمك معاك في كل جهاز</span></div>
     </div>
   </section>
   <section id="playerDashboard" class="player-dashboard" aria-label="ملف اللاعب"><div class="player-welcome"><img id="dashboardAvatar" src="/icons/icon.svg" alt=""><div><strong id="dashboardName">مرحبًا بك</strong><small id="dashboardHint">سجّل الدخول لمتابعة تقدمك بين الألعاب</small></div></div><div class="player-metrics"><div class="player-metric"><b id="dashboardXp">0</b><span>نقاط XP</span></div><div class="player-metric"><b id="dashboardGames">0</b><span>ألعاب نشطة</span></div><button id="dashboardAction" class="dashboard-action" type="button">فتح حسابي</button></div></section>
   <div class="home-columns">
     <aside class="home-sidebar">
-      <section class="side-panel" id="leaderboard"><h3>🏆 لوحة متصدرين الأسبوع</h3><div class="leader-row"><b>1</b><span class="avatar">👑</span><strong>رشدي</strong><em>12,450 نقطة</em></div><div class="leader-row"><b>2</b><span class="avatar">⚽</span><strong>كريم_FC</strong><em>11,200 نقطة</em></div><div class="leader-row"><b>3</b><span class="avatar">🔥</span><strong>سيف_الهداف</strong><em>10,850 نقطة</em></div><div class="leader-row"><b>4</b><span class="avatar">🦅</span><strong>الفنان أحمد</strong><em>9,900 نقطة</em></div><div class="leader-row"><b>5</b><span class="avatar">⭐</span><strong>طارق_07</strong><em>9,450 نقطة</em></div></section>
-      <section class="side-panel daily-panel"><h3>🔥 بطولة اليوم</h3><p>تحدي يومي جديد.. أثبت إنك الأفضل!</p><strong>5,000 نقطة ذهبية</strong><button type="button" data-game="dobak">انضم الآن</button></section>
-      <section class="side-panel mini-stats"><h3>📊 إحصائيات سريعة</h3><div><b id="gamesCount">3</b><span>ألعاب متاحة</span></div><div><b>24/7</b><span>متعة مستمرة</span></div></section>
+      <section class="side-panel" id="leaderboard"><div class="panel-heading"><h3>🏆 المتصدرون الحقيقيون</h3><span class="live-label">من قاعدة البيانات</span></div><div id="homeLeaderboard" class="live-list" aria-live="polite"><p class="live-empty">جاري تحميل الترتيب...</p></div><a class="panel-link" href="/profile.html">عرض ملف اللاعب ←</a></section>
+      <section class="side-panel daily-panel"><div class="panel-heading"><h3>🔥 تحديات نشطة</h3><span class="live-label">مباشر</span></div><div id="homeChallenges" class="live-list" aria-live="polite"><p class="live-empty">جاري تحميل التحديات...</p></div><a class="panel-link" href="/profile.html">متابعة التحديات ←</a></section>
+      <section class="side-panel mini-stats"><h3>📊 إحصائيات سريعة</h3><div><b id="gamesCount">3</b><span>ألعاب متاحة</span></div><div><b id="catalogCount">500</b><span>لاعب في الكتالوج</span></div></section>
     </aside>
     <section class="games-area" id="gamesSection">
       <div class="lobby-section-head"><div><span class="section-kicker">اكتشف وتحدى</span><h2>🎮 الألعاب الأكثر شعبية</h2></div><p>اختار لعبتك وابدأ المنافسة</p></div>
@@ -189,7 +209,7 @@ html,body{background:#0d1424!important;color:#f7f9fc}
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/rashdy-db.js?v=5"></script>
+<script src="/rashdy-db.js?v=6"></script>
 <header id="bar" aria-label="شريط اللعبة">
   <strong id="gameTitle">Rashdy Games</strong>
   <button id="back" type="button">العودة إلى القائمة</button>
@@ -227,7 +247,7 @@ const GAME_SAVE_KEYS = { dobak: 'yaDobakStats_v2', deal: 'dond_save_v1', spywar:
 function decorateGame(html, which) {
   const gameId = GAME_IDS[which];
   const saveKey = GAME_SAVE_KEYS[which];
-  const bridge = `<script src="/rashdy-db.js?v=5"><\/script><script>(function(){
+  const bridge = `<script src="/rashdy-db.js?v=6"><\/script><script>(function(){
     var gameId=${JSON.stringify('PLACEHOLDER_GAME_ID')}.replace('PLACEHOLDER_GAME_ID',${JSON.stringify(gameId)});
     var gameKey=${JSON.stringify(which)};
     var saveKey=${JSON.stringify(saveKey)};
@@ -328,6 +348,18 @@ if (dbStatus) { window.RashdyDBReady.then(() => { dbStatus.textContent = '🟢 �
 const playerDashboard=document.getElementById('playerDashboard'),dashboardAction=document.getElementById('dashboardAction');
 function renderDashboard(data){if(!data||!data.profile){playerDashboard.classList.remove('visible');return;}const p=data.profile;playerDashboard.classList.add('visible');document.getElementById('dashboardName').textContent='أهلاً '+(p.display_name||'يا لاعب');document.getElementById('dashboardHint').textContent='المستوى '+(data.level||p.player_level||1)+' · '+(data.badges?.length||0)+' شارات · تقدمك محفوظ على السحابة';document.getElementById('dashboardAvatar').src=p.avatar_url||'/icons/icon.svg';document.getElementById('dashboardXp').textContent=Number(data.totalXp||p.total_xp||0).toLocaleString('ar-EG');document.getElementById('dashboardGames').textContent=Number(data.gameProfiles?.length||0);}
 async function refreshDashboard(){try{const db=await window.RashdyDBReady;renderDashboard(await db.getPlayerDashboard());}catch(_){renderDashboard(null);}}
+
+const homeLeaderboard=document.getElementById('homeLeaderboard');
+const homeChallenges=document.getElementById('homeChallenges');
+function addLiveEmpty(target,message){if(!target)return;const p=document.createElement('p');p.className='live-empty';p.textContent=message;target.replaceChildren(p);}
+function addLiveRow(target,rank,name,detail,score){const row=document.createElement('div');row.className='live-row';const badge=document.createElement('span');badge.className='live-rank';badge.textContent=rank;const main=document.createElement('div');main.className='live-row-main';const strong=document.createElement('strong');strong.textContent=name;const small=document.createElement('small');small.textContent=detail;main.append(strong,small);const points=document.createElement('span');points.className='live-score';points.textContent=score;row.append(badge,main,points);target.append(row);}
+async function loadHomeLeaderboard(db){if(!homeLeaderboard)return;try{const rows=await db.getXpLeaderboard(5);homeLeaderboard.replaceChildren();if(!rows.length){addLiveEmpty(homeLeaderboard,'لسه مفيش نقاط خبرة مسجلة. ابدأ اللعب وكن أول المتصدرين!');return;}rows.forEach((p,i)=>addLiveRow(homeLeaderboard,p.rank||i+1,p.display_name||p.username||'لاعب Rashdy','المستوى '+(p.player_level||1),Number(p.total_xp||0).toLocaleString('ar-EG')+' XP'));}catch(_){addLiveEmpty(homeLeaderboard,'تعذر تحميل الترتيب الآن. حاول مرة أخرى لاحقاً.');}}
+async function loadHomeChallenges(db){if(!homeChallenges)return;try{const rows=await db.getChallenges();homeChallenges.replaceChildren();if(!rows.length){addLiveEmpty(homeChallenges,'لا توجد تحديات نشطة حالياً. ارجع قريباً لتحديات جديدة.');return;}rows.slice(0,3).forEach(ch=>{const card=document.createElement('div');card.className='challenge-row';const name=document.createElement('strong');name.textContent=ch.title||'تحدي جديد';const desc=document.createElement('p');desc.textContent=ch.description||'أكمل الهدف واكسب نقاط خبرة.';const meta=document.createElement('div');meta.className='challenge-meta';const period=document.createElement('span');period.textContent=ch.period==='daily'?'تحدي يومي':'تحدي أسبوعي';const reward=document.createElement('span');reward.textContent='+'+Number(ch.xp_reward||0).toLocaleString('ar-EG')+' XP';meta.append(period,reward);card.append(name,desc,meta);homeChallenges.append(card);});}catch(_){addLiveEmpty(homeChallenges,'تعذر تحميل التحديات الآن.');}}
+async function loadCatalogCount(db){try{const r=await db.client.from('player_catalog').select('id',{count:'exact',head:true}).eq('is_active',true);if(!r.error&&Number.isFinite(r.count)){const el=document.getElementById('catalogCount');if(el)el.textContent=Number(r.count).toLocaleString('ar-EG');}}catch(_){}}
+async function loadHomeLiveData(){try{const db=await window.RashdyDBReady;await Promise.all([loadHomeLeaderboard(db),loadHomeChallenges(db),loadCatalogCount(db)]);}catch(_){addLiveEmpty(homeLeaderboard,'تعذر الاتصال بقاعدة البيانات.');addLiveEmpty(homeChallenges,'تعذر الاتصال بقاعدة البيانات.');}}
+window.addEventListener('focus',loadHomeLiveData);
+window.RashdyDBReady.then(loadHomeLiveData);
+
 dashboardAction.addEventListener('click',()=>location.href='/profile.html');window.addEventListener('rashdy:user-changed',refreshDashboard);
 let soundEnabled = false;
 document.getElementById('soundToggle').addEventListener('click', event => {
@@ -356,7 +388,7 @@ installBtn.addEventListener('click', async () => {
   }
 });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=5').then(reg=>reg.update()).catch(err => console.warn('PWA registration failed', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=6').then(reg=>reg.update()).catch(err => console.warn('PWA registration failed', err)));
 }
 
 // واجهة الحساب وتسجيل الدخول.
