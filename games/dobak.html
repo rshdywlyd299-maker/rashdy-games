@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="stylesheet" href="/games/bridge.css">
+<script src="/rashdy-db.js?v=10"></script>
+<script src="/games/bridge.js?v=10"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>يا دوبك 🤏 | Ya Dobak - النسخة الشاملة 5 و 11 لاعب</title>
+  <style>
+    /* ==========================================================================
+       1. SELF-CONTAINED ROYAL BLACK & GOLD DESIGN SYSTEM (100% OFFLINE CSS)
+    ========================================================================== */
+    :root {
+      --bg-deep: #090b10;
+      --bg-surface: #131620;
+      --bg-elevated: #1b202e;
+      --gold-primary: #f5c542;
+      --gold-light: #ffe793;
+      --gold-dark: #a67c1e;
+      --text-main: #f4f5f8;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(245, 197, 66, 0.45);
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.5;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(245, 197, 66, 0.14) 0%, transparent 50%),
+        radial-gradient(circle at 90% 90%, rgba(16, 185, 129, 0.08) 0%, transparent 45%);
+      min-height: 100vh;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      outline: none;
+      user-select: none;
+      transition: transform 0.15s ease, filter 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #fff5c0 0%, #f5c542 50%, #b8861b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--gold-primary);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ffe285 0%, #f5c542 50%, #b88314 100%);
+      color: #090b10;
+      font-weight: 900;
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px -6px rgba(245, 197, 66, 0.45);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-dark {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      border-color: var(--border-gold);
+    }
+
+    /* ==========================================================================
+       2. RESPONSIVE HEADER (FIXED OVERFLOW & CLIPPING ON MOBILE)
+    ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 11, 16, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 10px 14px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffe285, #f5c542, #b88314);
+      color: #090b10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 4px 15px rgba(245, 197, 66, 0.35);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: block;
+    }
+
+    .scoreboard-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      padding: 6px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .coin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(245, 197, 66, 0.14);
+      border: 1px solid rgba(245, 197, 66, 0.45);
+      color: var(--gold-light);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-actions button {
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    /* ==========================================================================
+       3. CONTAINER & PANELS
+    ========================================================================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+
+    .card-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-banner {
+      background: linear-gradient(145deg, #161a26 0%, #0f121a 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(245, 197, 66, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 6vw, 44px);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: #d1d5db;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .grid-2 {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Option Selector Cards */
+    .option-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .select-card {
+      background: var(--bg-deep);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .select-card.active {
+      border-color: var(--gold-primary);
+      background: rgba(245, 197, 66, 0.12);
+    }
+
+    .select-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .select-card-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .pill-btn {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .pill-btn.active {
+      border: 2px solid var(--gold-primary);
+      background: rgba(245, 197, 66, 0.15);
+      color: var(--gold-light);
+      font-weight: 900;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--bg-deep);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--gold-primary);
+    }
+
+    /* Payout Table */
+    .payout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .payout-item {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .payout-item.highlight {
+      border-color: var(--border-gold);
+      background: rgba(245, 197, 66, 0.08);
+    }
+
+    /* ==========================================================================
+       4. ULTIMATE TEAM PLAYER CARD & SVG PORTRAIT
+    ========================================================================== */
+    .draft-top-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge-gold {
+      background: linear-gradient(135deg, #ffe285, #f5c542);
+      color: #090b10;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    .badge-pos {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    .badge-tie {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 10px;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .steps-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .step-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--bg-deep);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .step-chip.done {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .step-chip.current {
+      background: var(--gold-primary);
+      color: #090b10;
+      border-color: var(--gold-primary);
+    }
+
+    .draft-arena {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 820px) {
+      .draft-arena {
+        grid-template-columns: 320px 1fr;
+      }
+    }
+
+    .fut-shield {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, #252015 0%, #11141d 48%, #2b2210 100%);
+      border: 2px solid var(--gold-primary);
+      border-radius: 22px 22px 44px 44px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(245, 197, 66, 0.18);
+      overflow: hidden;
+    }
+
+    .fut-shield.icon-tier {
+      background: linear-gradient(160deg, #3b2f12 0%, #14120c 45%, #4f3d14 100%);
+      border-color: #fff2a6;
+      box-shadow: 0 0 36px rgba(245, 197, 66, 0.38);
+    }
+
+    .fut-shield.mid-tier {
+      background: linear-gradient(160deg, #252834 0%, #12151e 55%, #2f3342 100%);
+      border-color: #cbd5e1;
+    }
+
+    .fut-shield.trash-tier {
+      background: linear-gradient(160deg, #2c2018 0%, #14110f 55%, #3a291d 100%);
+      border-color: #b45309;
+    }
+
+    .fut-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .fut-ovr {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .fut-pos {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-primary);
+      margin-top: 2px;
+    }
+
+    .fut-club-tag {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border-gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--gold-light);
+    }
+
+    .avatar-wrapper {
+      width: 124px;
+      height: 124px;
+      margin: 8px auto 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 197, 66, 0.22) 0%, rgba(9, 11, 16, 0.9) 75%);
+      border: 2px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.75);
+    }
+
+    .fut-name {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .stat-target-box {
+      background: var(--bg-deep);
+      border: 2px solid var(--gold-primary);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .stat-target-title {
+      font-size: 11px;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-target-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .stat-code-pill {
+      background: var(--gold-primary);
+      color: #090b10;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .stat-secret-val {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin-top: 4px;
+      letter-spacing: 2px;
+    }
+
+    .backup-strip {
+      max-width: 310px;
+      margin: 12px auto 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       5. NUMERIC KEYPAD & SLIDER CONTROLS
+    ========================================================================== */
+    .guess-display-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .step-round-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .guess-number-box {
+      width: 110px;
+      text-align: center;
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--gold-light);
+      background: var(--bg-deep);
+      border: 2px solid var(--gold-primary);
+      border-radius: 16px;
+      padding: 6px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      margin: 8px 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe285, #f5c542);
+      border: 2px solid #090b10;
+      cursor: pointer;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 280px;
+      margin: 14px auto 18px;
+      direction: ltr;
+    }
+
+    .key-btn {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .key-btn:hover {
+      border-color: var(--border-gold);
+      background: var(--bg-elevated);
+    }
+
+    .key-btn.clear {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 13px;
+    }
+
+    .key-btn.back {
+      background: var(--bg-elevated);
+      color: var(--gold-light);
+    }
+
+    /* Comparison Boxes */
+    .res-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 540px) {
+      .res-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .res-player-card {
+      background: var(--bg-deep);
+      border: 2px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .res-player-card.winner {
+      border-color: var(--gold-primary);
+      background: rgba(245, 197, 66, 0.09);
+    }
+
+    /* ==========================================================================
+       6. JOKER SHOP & FOOTBALL PITCH (5-A-SIDE & 11-A-SIDE 4-3-3)
+    ========================================================================== */
+    .joker-tiers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .joker-tiers-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pitch-container {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.18) 0%, transparent 70%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 34px,
+          rgba(0, 0, 0, 0.22) 34px,
+          rgba(0, 0, 0, 0.22) 68px
+        ),
+        linear-gradient(180deg, #0b1c14 0%, #10281c 50%, #0b1c14 100%);
+      border: 2px solid rgba(245, 197, 66, 0.45);
+      border-radius: 22px;
+      padding: 16px 12px;
+      position: relative;
+    }
+
+    .pitch-line-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-pitch-card {
+      background: rgba(19, 22, 32, 0.94);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 6px 5px;
+      width: 72px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (min-width: 540px) {
+      .mini-pitch-card {
+        width: 86px;
+        padding: 8px 6px;
+      }
+    }
+
+    .mini-pitch-card.backup {
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .mini-pitch-card.joker {
+      border: 2px solid #fff2a6;
+      background: rgba(245, 197, 66, 0.22);
+    }
+
+    .mini-card-name {
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 3px;
+    }
+
+    /* ==========================================================================
+       7. MODALS & TOAST
+    ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.84);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      max-width: 740px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .feed-item {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feed-item.goal-p1 {
+      border-color: var(--gold-primary);
+      background: rgba(245, 197, 66, 0.14);
+    }
+
+    .feed-item.goal-p2 {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* ---- v2 additions ---- */
+    .timer-wrap { height: 8px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .timer-bar { height: 100%; width: 100%; background: var(--success); transition: background-color .3s; }
+    .hint-row { display: flex; gap: 8px; align-items: center; justify-content: center; margin-bottom: 12px; min-height: 34px; flex-wrap: wrap; }
+    .stat-tile { background: var(--bg-deep); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 8px 6px; text-align: center; }
+    .stat-tile b { display: block; font-size: 20px; color: var(--gold-light); font-variant-numeric: tabular-nums; }
+    .stat-tile span { font-size: 11px; color: var(--text-muted); }
+    .fut-shield.pop { animation: popIn .45s ease; }
+    @keyframes popIn { 0% { transform: scale(.88) rotate(-2deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+    .feed-item.pen-goal { border-color: var(--success); background: rgba(16,185,129,.12); }
+    .feed-item.pen-miss { border-color: var(--danger); background: rgba(239,68,68,.10); }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-box" onclick="confirmReturnHome()">
+        <div class="brand-icon">🤏</div>
+        <div>
+          <div class="brand-title gold-text">لعبة يا دوبك</div>
+          <span class="brand-sub">YA DOBAK • OFFLINE PRO EDITION</span>
+        </div>
+      </div>
+
+      <!-- Scoreboard Pill -->
+      <div id="headerScoreboard" class="scoreboard-pill hidden">
+        <span id="hdrP1Name" style="font-weight:800; color:var(--gold-light);">اللاعب 1</span>
+        <span class="coin-badge">🪙 <span id="hdrP1Coins">0</span></span>
+        <span style="color:#6b7280; font-weight:900; font-size:11px;">VS</span>
+        <span class="coin-badge">🪙 <span id="hdrP2Coins">0</span></span>
+        <span id="hdrP2Name" style="font-weight:800; color:#e5e7eb;">الكمبيوتر</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnViewSquads" class="btn-dark hidden" onclick="toggleSquadDrawer(true)">📋 التشكيلات</button>
+        <button class="btn-dark" onclick="toggleRulesModal(true)">📜 القوانين</button>
+        <button id="btnSound" class="btn-dark" onclick="toggleSound()">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="container">
+
+    <!-- 1. START / LOBBY SCREEN -->
+    <section id="screenStart">
+      <div class="hero-banner">
+        <div class="hero-pill">⚽ تعمل 100% بدون إنترنت • بطاقات وأفاتار مدمجة</div>
+        <h2 class="hero-title gold-text">لعبة يا دوبك 🤏</h2>
+        <p class="hero-desc">
+          خمّن طاقات النجوم بدقة لتجمع أكبر عدد من الكوينز 🪙 وتفوز باللاعب النجم، ثم افتح <strong style="color:var(--gold-light);">صندوق الجوكر</strong> لبناء تشكيلتك وخوض المباراة النهائية!
+        </p>
+      </div>
+
+      <div id="statsStrip" class="card-panel" style="margin-bottom:16px; padding:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div class="section-title" style="margin:0; font-size:15px;">📊 سجلّك ضد الكمبيوتر</div>
+          <button class="btn-dark" style="padding:5px 10px; font-size:11px;" onclick="resetStats()">تصفير</button>
+        </div>
+        <div id="statsGrid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;"></div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Settings Card -->
+        <div class="card-panel">
+          <div class="section-title">⚙️ إعدادات المباراة</div>
+
+          <!-- Squad Size Mode: 5 vs 11 -->
+          <label class="input-label">اختر حجم التشكيلة وعدد الجولات:</label>
+          <div class="option-grid-2">
+            <button id="size5Btn" class="select-card active" onclick="selectSquadSize(5)">
+              <span style="font-size:20px;">⚡</span>
+              <span class="select-card-title">خماسيات سريعة (5 لاعبين)</span>
+              <span class="select-card-sub">4 جولات أساسية + 1 جوكر</span>
+            </button>
+            <button id="size11Btn" class="select-card" onclick="selectSquadSize(11)">
+              <span style="font-size:20px;">🏟️</span>
+              <span class="select-card-title">تشكيلة كاملة (11 لاعب)</span>
+              <span class="select-card-sub">10 جولات (4-3-3) + 1 جوكر</span>
+            </button>
+          </div>
+
+          <!-- Opponent Mode -->
+          <label class="input-label">نظام اللعب:</label>
+          <div class="option-grid-2">
+            <button id="modeAI" class="select-card active" onclick="selectGameMode('ai')">
+              <span style="font-size:20px;">🤖</span>
+              <span class="select-card-title">ضد الذكاء الاصطناعي</span>
+              <span class="select-card-sub">تحدّى الكمبيوتر بمستويات مختلفة</span>
+            </button>
+            <button id="modePVP" class="select-card" onclick="selectGameMode('pvp')">
+              <span style="font-size:20px;">👥</span>
+              <span class="select-card-title">لاعبين (نفس الجهاز)</span>
+              <span class="select-card-sub">Pass & Play مع إخفاء التخمين</span>
+            </button>
+          </div>
+
+          <!-- AI Difficulty -->
+          <div id="aiDifficultyBox">
+            <label class="input-label">مستوى صعوبة الذكاء الاصطناعي:</label>
+            <div class="option-grid-3">
+              <button id="diffEasy" class="pill-btn" onclick="selectDifficulty('easy')">🟢 سهل</button>
+              <button id="diffMedium" class="pill-btn active" onclick="selectDifficulty('medium')">🟡 متوسط</button>
+              <button id="diffHard" class="pill-btn" onclick="selectDifficulty('hard')">🔴 صعب</button>
+            </div>
+          </div>
+
+          <!-- Guess Timer -->
+          <label class="input-label">⏱️ مؤقّت التخمين:</label>
+          <div class="option-grid-3">
+            <button id="timer0" class="pill-btn active" onclick="selectTimer(0)">بدون</button>
+            <button id="timer15" class="pill-btn" onclick="selectTimer(15)">15 ثانية</button>
+            <button id="timer30" class="pill-btn" onclick="selectTimer(30)">30 ثانية</button>
+          </div>
+
+          <!-- Player Names -->
+          <div class="option-grid-2" style="margin-bottom:16px;">
+            <div>
+              <label class="input-label">اسم اللاعب الأول:</label>
+              <input id="inputP1Name" class="text-input" type="text" maxlength="16" value="أنت (الكابتن)" />
+            </div>
+            <div>
+              <label class="input-label">اسم المنافس:</label>
+              <input id="inputP2Name" class="text-input" type="text" maxlength="16" value="الكمبيوتر AI" />
+            </div>
+          </div>
+
+          <button class="btn-gold" style="width:100%; padding:15px; font-size:18px;" onclick="startNewGame()">
+            ابدأ التحدي الآن ⚡
+          </button>
+        </div>
+
+        <!-- Payout & Joker Tiers Guide -->
+        <div class="card-panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="section-title">🪙 جدول احتساب الكوينز</div>
+            <div class="payout-grid">
+              <div class="payout-item highlight">
+                <span>يا دوبك! (فرق 0)</span>
+                <strong style="color:var(--gold-primary);">+10 🪙</strong>
+              </div>
+              <div class="payout-item">
+                <span>فرق 1</span>
+                <strong style="color:var(--gold-light);">+7 🪙</strong>
+              </div>
+              <div class="payout-item">
+                <span>فرق 2</span>
+                <strong style="color:var(--gold-light);">+5 🪙</strong>
+              </div>
+              <div class="payout-item">
+                <span>فرق 3</span>
+                <strong style="color:var(--gold-light);">+3 🪙</strong>
+              </div>
+              <div class="payout-item">
+                <span>فرق 4</span>
+                <strong style="color:var(--gold-light);">+2 🪙</strong>
+              </div>
+              <div class="payout-item">
+                <span>فرق 5</span>
+                <strong style="color:var(--gold-light);">+1 🪙</strong>
+              </div>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
+              * الأقرب للرقم الصحيح يحصل على <strong>اللاعب النجم</strong> والطرف الآخر يحصل على <strong>البديل</strong>، وكلاهما يجمع الكوينز حسب دقة تخمينه.
+            </p>
+          </div>
+
+          <div style="border-top:1px solid var(--border-subtle); padding-top:12px;">
+            <div class="section-title" style="font-size:15px; margin-bottom:10px;">🎁 متجر صناديق الجوكر</div>
+            <div id="lobbyJokerGuide" style="display:flex; flex-direction:column; gap:6px; font-size:12px;">
+              <!-- Updated dynamically based on 5 vs 11 mode -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DRAFT ROUND SCREEN -->
+    <section id="screenDraft" class="hidden">
+      <div class="draft-top-bar">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <span id="roundBadge" class="badge-gold">الجولة 1 من 4</span>
+          <span id="positionBadge" class="badge-pos">حارس المرمى (GK)</span>
+          <span id="tiebreakerBadge" class="badge-tie hidden">🔥 كسر التعادل!</span>
+        </div>
+        <div id="stepsBar" class="steps-bar"></div>
+      </div>
+
+      <div class="draft-arena">
+        <!-- Star Player Card & Backup -->
+        <div>
+          <div id="starPlayerCard" class="fut-shield">
+            <div class="fut-top">
+              <div style="text-align:right;">
+                <div id="cardRating" class="fut-ovr">90</div>
+                <div id="cardPos" class="fut-pos">GK</div>
+                <div id="cardNation" style="font-size:18px; margin-top:2px;">🇧🇪</div>
+              </div>
+              <div style="text-align:left;">
+                <span class="fut-club-tag" id="cardClub">ريال مدريد</span>
+              </div>
+            </div>
+
+            <!-- Built-in SVG Player Portrait & Jersey -->
+            <div id="cardAvatarBox" class="avatar-wrapper"></div>
+
+            <div id="cardName" class="fut-name">تيبو كورتوا</div>
+
+            <div class="stat-target-box">
+              <div class="stat-target-title">المطلوب تخمين طاقة:</div>
+              <div class="stat-target-row">
+                <span id="targetStatAr" style="font-size:18px; font-weight:900; color:#fff;">رد الفعل</span>
+                <span id="targetStatEn" class="stat-code-pill">REF</span>
+              </div>
+              <div id="targetStatValue" class="stat-secret-val">؟؟</div>
+            </div>
+          </div>
+
+          <!-- Fallback Player -->
+          <div class="backup-strip">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div id="backupAvatarSmall" style="width:42px; height:42px; border-radius:10px; overflow:hidden; background:#090b10; border:1px solid var(--border-subtle); flex-shrink:0;"></div>
+              <div>
+                <div style="font-size:11px; color:var(--text-muted);">اللاعب البديل (للخاسر):</div>
+                <div id="backupName" style="font-size:14px; font-weight:800; color:#fff;">أندري لونين (82)</div>
+              </div>
+            </div>
+            <span id="backupNation" style="font-size:18px;">🇺🇦</span>
+          </div>
+        </div>
+
+        <!-- Guessing & Result Panel -->
+        <div class="card-panel">
+          <!-- Pass & Play Curtain -->
+          <div id="privacyCurtain" class="hidden" style="text-align:center; padding:32px 14px; background:var(--bg-deep); border:2px solid var(--border-gold); border-radius:18px;">
+            <div style="font-size:48px; margin-bottom:10px;">🙈</div>
+            <h3 style="font-size:20px; font-weight:900; color:var(--gold-light); margin-bottom:6px;">
+              مرر الجهاز إلى: <span id="curtainPlayerName">اللاعب الثاني</span>
+            </h3>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:18px;">
+              تم حفظ تخمين اللاعب الأول بسرية! اضغط الزر أدناه لإدخال تخمينك.
+            </p>
+            <button class="btn-gold" style="padding:13px 28px; font-size:15px;" onclick="unlockPlayer2Input()">
+              أنا جاهز لإدخال تخميني 🔓
+            </button>
+          </div>
+
+          <!-- Input Keypad Panel -->
+          <div id="guessInputPanel">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:10px; margin-bottom:14px;">
+              <div>
+                <span style="font-size:11px; color:var(--gold-primary); font-weight:800; display:block;">أدخل تخمينك الآن</span>
+                <h3 id="activeGuesserTitle" style="font-size:18px; font-weight:900;">دور: أنت</h3>
+              </div>
+              <span class="badge-pos">1 — 99</span>
+            </div>
+
+            <div id="timerBarWrap" class="timer-wrap hidden"><div id="timerBar" class="timer-bar"></div></div>
+            <div class="hint-row">
+              <button id="btnHint" class="btn-dark" style="padding:7px 12px; font-size:12px;" onclick="useHint()">💡 تلميح (−2 🪙)</button>
+              <span id="hintText" style="font-size:13px; color:var(--gold-light); font-weight:800;"></span>
+            </div>
+            <div class="guess-display-row">
+              <button class="step-round-btn" onclick="adjustGuess(-1)">-</button>
+              <div id="guessDisplayBox" class="guess-number-box">85</div>
+              <button class="step-round-btn" onclick="adjustGuess(1)">+</button>
+            </div>
+
+            <input id="guessRangeSlider" type="range" min="1" max="99" value="85" oninput="setGuessValue(this.value)" />
+
+            <div class="keypad-grid">
+              <button class="key-btn" onclick="keypadPress('1')">1</button>
+              <button class="key-btn" onclick="keypadPress('2')">2</button>
+              <button class="key-btn" onclick="keypadPress('3')">3</button>
+              <button class="key-btn" onclick="keypadPress('4')">4</button>
+              <button class="key-btn" onclick="keypadPress('5')">5</button>
+              <button class="key-btn" onclick="keypadPress('6')">6</button>
+              <button class="key-btn" onclick="keypadPress('7')">7</button>
+              <button class="key-btn" onclick="keypadPress('8')">8</button>
+              <button class="key-btn" onclick="keypadPress('9')">9</button>
+              <button class="key-btn clear" onclick="keypadClear()">مسح</button>
+              <button class="key-btn" onclick="keypadPress('0')">0</button>
+              <button class="key-btn back" onclick="keypadBackspace()">⌫</button>
+            </div>
+
+            <button class="btn-gold" style="width:100%; padding:14px; font-size:17px;" onclick="submitGuess()">
+              تأكيد التخمين ✔️
+            </button>
+          </div>
+
+          <!-- Round Reveal Result Panel -->
+          <div id="roundResultPanel" class="hidden">
+            <div style="text-align:center; background:var(--bg-deep); border:1px solid var(--border-gold); border-radius:16px; padding:14px;">
+              <div style="font-size:12px; color:var(--text-muted);">الرقم الحقيقي لطاقة <strong id="resStatName" style="color:var(--gold-light);">REF</strong></div>
+              <div id="resActualNumber" class="gold-text" style="font-size:48px; font-weight:900; line-height:1.1; margin:4px 0;">93</div>
+              <div id="resHeadline" style="font-size:14px; font-weight:800; color:var(--success);">فاز بالجولة!</div>
+            </div>
+
+            <div class="res-grid">
+              <div id="p1ResBox" class="res-player-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong id="resP1Name" style="font-size:14px;">اللاعب 1</strong>
+                  <span id="resP1Badge" class="badge-gold" style="font-size:11px; padding:2px 8px;">الفائز</span>
+                </div>
+                <div style="font-size:12px; color:var(--text-muted); display:flex; justify-content:space-between; margin-bottom:6px;">
+                  <span>التخمين: <strong id="resP1Guess" style="color:#fff; font-size:15px;">90</strong></span>
+                  <span>الفرق: <strong id="resP1Diff" style="color:var(--gold-light);">3</strong></span>
+                </div>
+                <div style="border-top:1px solid var(--border-subtle); padding-top:6px; display:flex; justify-content:space-between; font-size:12px;">
+                  <span id="resP1CardWon" style="color:var(--gold-light); font-weight:700;">+ النجم</span>
+                  <strong id="resP1CoinsWon" style="color:var(--gold-primary);">+3 🪙</strong>
+                </div>
+              </div>
+
+              <div id="p2ResBox" class="res-player-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong id="resP2Name" style="font-size:14px;">الكمبيوتر</strong>
+                  <span id="resP2Badge" class="badge-pos" style="font-size:11px; padding:2px 8px;">البديل</span>
+                </div>
+                <div style="font-size:12px; color:var(--text-muted); display:flex; justify-content:space-between; margin-bottom:6px;">
+                  <span>التخمين: <strong id="resP2Guess" style="color:#fff; font-size:15px;">86</strong></span>
+                  <span>الفرق: <strong id="resP2Diff" style="color:#d1d5db;">7</strong></span>
+                </div>
+                <div style="border-top:1px solid var(--border-subtle); padding-top:6px; display:flex; justify-content:space-between; font-size:12px;">
+                  <span id="resP2CardWon" style="color:#d1d5db; font-weight:700;">+ البديل</span>
+                  <strong id="resP2CoinsWon" style="color:var(--gold-primary);">+0 🪙</strong>
+                </div>
+              </div>
+            </div>
+
+            <button id="btnNextRound" class="btn-gold" style="width:100%; padding:14px; font-size:17px;" onclick="proceedAfterResult()">
+              الجولة التالية ⬅️
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. JOKER PACK SHOP -->
+    <section id="screenJoker" class="hidden">
+      <div class="hero-banner" style="padding:20px;">
+        <div class="hero-pill">🎩 الجولة الحاسمة • متجر اللاعب الجوكر</div>
+        <h2 class="hero-title gold-text" style="font-size:28px;">افتح صندوق الجوكر لإكمال تشكيلتك!</h2>
+        <p class="hero-desc">رصيد الكوينز الخاص بك يحدد فئة صندوق الجوكر الذي تستحقه.</p>
+      </div>
+
+      <div id="jokerTiersShowcase" class="joker-tiers-grid"></div>
+
+      <div class="option-grid-2" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        <!-- P1 Joker -->
+        <div class="card-panel" style="text-align:center;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:10px; margin-bottom:14px;">
+            <strong id="jokerP1Name" style="color:var(--gold-light);">اللاعب 1</strong>
+            <span class="coin-badge">الرصيد: <span id="jokerP1Coins">0</span> 🪙</span>
+          </div>
+          <div id="jokerP1ActionArea">
+            <div id="jokerP1Buttons" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+          <div id="jokerP1ResultCard" class="hidden"></div>
+        </div>
+
+        <!-- P2 Joker -->
+        <div class="card-panel" style="text-align:center;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:10px; margin-bottom:14px;">
+            <strong id="jokerP2Name">الكمبيوتر</strong>
+            <span class="coin-badge">الرصيد: <span id="jokerP2Coins">0</span> 🪙</span>
+          </div>
+          <div id="jokerP2ActionArea">
+            <div id="jokerP2Buttons" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+          <div id="jokerP2ResultCard" class="hidden"></div>
+        </div>
+      </div>
+
+      <div id="startMatchWrapper" class="hidden" style="text-align:center; margin-top:20px;">
+        <button class="btn-gold" style="padding:16px 36px; font-size:19px;" onclick="goToMatchSimulation()">
+          انطلاق المباراة النهائية (90 دقيقة) ⚽🔥
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. MATCH SIMULATION & FULL PITCH -->
+    <section id="screenMatch" class="hidden">
+      <div class="card-panel" style="border-color:var(--border-gold); margin-bottom:16px; text-align:center;">
+        <div style="margin-bottom:10px;">
+          <span id="matchStatusPill" class="badge-pos">⏱️ جاري محاكاة المباراة... <strong id="matchClock">1'</strong></span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px;">
+          <div>
+            <div id="matchP1Name" style="font-size:18px; font-weight:900; color:var(--gold-light);">أنت</div>
+            <div style="font-size:12px; color:var(--text-muted);">قوة التشكيلة: <strong id="matchP1Ovr" style="color:#fff;">89</strong></div>
+          </div>
+
+          <div style="background:var(--bg-deep); border:2px solid var(--gold-primary); border-radius:16px; padding:10px 20px; font-size:34px; font-weight:900;">
+            <span id="matchP1Goals">0</span>
+            <span style="color:var(--gold-primary); margin:0 6px;">-</span>
+            <span id="matchP2Goals">0</span>
+          </div>
+
+          <div>
+            <div id="matchP2Name" style="font-size:18px; font-weight:900;">الكمبيوتر</div>
+            <div style="font-size:12px; color:var(--text-muted);">قوة التشكيلة: <strong id="matchP2Ovr" style="color:#fff;">88</strong></div>
+          </div>
+        </div>
+
+        <!-- Full Time Banner -->
+        <div id="matchWinnerBanner" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+          <h3 id="matchWinnerTitle" class="gold-text" style="font-size:24px; font-weight:900; margin-bottom:4px;">🏆 مبروك الفوز!</h3>
+          <p id="matchWinnerSubtitle" style="font-size:13px; color:#d1d5db; margin-bottom:12px;"></p>
+
+          <div style="background:var(--bg-deep); border:1px solid var(--border-gold); border-radius:14px; padding:10px 14px; max-width:440px; margin:0 auto; display:flex; align-items:center; gap:12px; text-align:right;">
+            <div style="font-size:28px;">🏅</div>
+            <div>
+              <div style="font-size:11px; color:var(--gold-primary); font-weight:800;">رجل المباراة (Man of the Match)</div>
+              <div id="motmName" style="font-size:15px; font-weight:900; color:#fff;">كيليان مبابي</div>
+              <div id="motmStats" style="font-size:12px; color:var(--text-muted);">2 أهداف • 1 أسيست</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Live Commentary -->
+        <div class="card-panel">
+          <div class="section-title">🎙️ أحداث المباراة (دقيقة بدقيقة)</div>
+          <div id="matchEventsFeed" style="max-height:420px; overflow-y:auto;"></div>
+        </div>
+
+        <!-- Pitch Lineups (5-a-side OR 11-a-side 4-3-3) -->
+        <div class="pitch-container">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="color:var(--gold-light); font-size:14px;">🏟️ تشكيلتا الفريقين على أرض الملعب</strong>
+            <span id="pitchModeLabel" class="badge-pos" style="font-size:11px;">5 ضد 5</span>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:6px;">
+              <span id="pitchP1Title" style="color:var(--gold-light);">تشكيلة 1</span>
+              <span id="pitchP1Stats" style="color:#d1d5db;">OVR: 89</span>
+            </div>
+            <div id="pitchP1Formation"></div>
+          </div>
+
+          <div style="border-top:2px dashed rgba(245,197,66,0.35); margin:14px 0;"></div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:6px;">
+              <span id="pitchP2Title" style="color:#fff;">تشكيلة 2</span>
+              <span id="pitchP2Stats" style="color:#d1d5db;">OVR: 88</span>
+            </div>
+            <div id="pitchP2Formation"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="playAgainBar" class="hidden" style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:20px;">
+        <button class="btn-gold" style="padding:14px 28px; font-size:16px;" onclick="startNewGame()">🔄 لعب مرة أخرى</button>
+        <button class="btn-dark" style="padding:14px 24px; font-size:15px;" onclick="shareResult()">📤 شارك النتيجة</button>
+        <button class="btn-dark" style="padding:14px 24px; font-size:15px;" onclick="returnToLobby()">🏠 القائمة الرئيسية</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="squadModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:10px; margin-bottom:14px;">
+        <h3 class="gold-text" style="font-size:18px; font-weight:900;">📋 التشكيلات الحالية</h3>
+        <button class="btn-dark" style="padding:6px 12px;" onclick="toggleSquadDrawer(false)">✕</button>
+      </div>
+      <div id="squadModalBody"></div>
+    </div>
+  </div>
+
+  <div id="rulesModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:540px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:10px; margin-bottom:14px;">
+        <h3 style="font-size:18px; font-weight:900; color:var(--gold-light);">📜 قوانين لعبة يا دوبك</h3>
+        <button class="btn-dark" style="padding:6px 12px;" onclick="toggleRulesModal(false)">✕</button>
+      </div>
+      <ul style="padding-right:18px; font-size:13px; color:#d1d5db; display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+        <li><strong>وضعان للعب:</strong> اختر بين <strong>5 لاعبين</strong> (4 جولات + جوكر) أو <strong>11 لاعب بتشكيلة 4-3-3</strong> (10 جولات لكافة مراكز الملعب + مهاجم صريح جوكر).</li>
+        <li>في كل جولة يظهر نجم عالمي بصورة قميصه وألوان ناديه، وتُطلب طاقة محددة من طاقاته (1 إلى 99).</li>
+        <li><strong>الأقرب للرقم الصحيح</strong> يحصل على النجم، والطرف الآخر يحصل على البديل في نفس المركز.</li>
+        <li><strong>الكوينز 🪙:</strong> فرق 0 (يا دوبك!) = 10 كوينز، فرق 1 = 7، فرق 2 = 5، فرق 3 = 3، فرق 4 = 2، فرق 5 = 1 كوين، أكثر من 5 = 0 كوينز.</li>
+        <li><strong>كسر التعادل التلقائي:</strong> عند تساوي البعد عن الرقم الصحيح، يحصل كل لاعب على كوينزاته وتُفتح فوراً جولة كسر تعادل بطاقة أخرى <strong>لنفس اللاعب</strong>.</li>
+      </ul>
+      <button class="btn-gold" style="width:100%; padding:12px;" onclick="toggleRulesModal(false)">فهمت، لنلعب!</button>
+    </div>
+  </div>
+
+  <div id="toastMsg" class="toast-banner hidden"></div>
+
+  <script>
+    /* ============================================================================
+       1. BUILT-IN OFFLINE SOUND ENGINE (Web Audio API)
+    ============================================================================ */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+
+      function tone(freq, type = 'sine', duration = 0.14, delay = 0, vol = 0.15) {
+        if (!enabled) return;
+        ensureCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      }
+
+      return {
+        toggle() { enabled = !enabled; return enabled; },
+        click() { tone(540, 'triangle', 0.07, 0, 0.12); },
+        reveal() {
+          tone(260, 'triangle', 0.12, 0, 0.14);
+          tone(330, 'triangle', 0.14, 0.09, 0.16);
+          tone(440, 'sine', 0.32, 0.18, 0.2);
+        },
+        coin() {
+          tone(987.77, 'sine', 0.12, 0, 0.18);
+          tone(1318.51, 'sine', 0.28, 0.08, 0.2);
+        },
+        tie() {
+          tone(310, 'sawtooth', 0.16, 0, 0.13);
+          tone(275, 'sawtooth', 0.24, 0.15, 0.13);
+        },
+        goal() {
+          tone(2750, 'sine', 0.15, 0, 0.12);
+          tone(2900, 'sine', 0.28, 0.16, 0.14);
+          tone(523.25, 'triangle', 0.2, 0.32, 0.2);
+          tone(659.25, 'triangle', 0.35, 0.48, 0.22);
+        },
+        whistle() {
+          tone(2800, 'sine', 0.18, 0, 0.12);
+          tone(2950, 'sine', 0.35, 0.22, 0.14);
+        }
+      };
+    })();
+
+    function toggleSound() {
+      const on = SoundFX.toggle();
+      document.getElementById('btnSound').textContent = on ? '🔊' : '🔇';
+      showToast(on ? 'تم تشغيل الصوت' : 'تم كتم الصوت');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2500);
+    }
+
+    /* ============================================================================
+       2. OFFLINE SVG PLAYER PORTRAIT & CLUB JERSEY GENERATOR
+    ============================================================================ */
+    const CLUB_KITS = {
+      'ريال مدريد': { primary: '#f8fafc', secondary: '#d4af37', skin: '#e0ac69', hair: '#2c1e16' },
+      'برشلونة': { primary: '#004d98', secondary: '#a50044', skin: '#dca56a', hair: '#1e1b18' },
+      'ليفربول': { primary: '#c8102e', secondary: '#f6eb61', skin: '#d99b66', hair: '#261c15' },
+      'مانشستر سيتي': { primary: '#6cabdd', secondary: '#1c2c5b', skin: '#f1c27d', hair: '#d4af37' },
+      'أرسنال': { primary: '#ef0107', secondary: '#ffffff', skin: '#c68642', hair: '#18181b' },
+      'بايرن ميونخ': { primary: '#dc052d', secondary: '#ffffff', skin: '#f1c27d', hair: '#4a3525' },
+      'باريس سان جيرمان': { primary: '#004170', secondary: '#da291c', skin: '#c68642', hair: '#18181b' },
+      'إنتر ميلان': { primary: '#0068a8', secondary: '#090b10', skin: '#e0ac69', hair: '#231f20' },
+      'إي سي ميلان': { primary: '#fb090b', secondary: '#090b10', skin: '#c68642', hair: '#18181b' },
+      'أتلتيكو مدريد': { primary: '#cb3524', secondary: '#ffffff', skin: '#e0ac69', hair: '#2c1e16' },
+      'باير ليفركوزن': { primary: '#e32221', secondary: '#090b10', skin: '#f1c27d', hair: '#5c4033' },
+      'تشيلسي': { primary: '#034694', secondary: '#ffffff', skin: '#c68642', hair: '#18181b' },
+      'مانشستر يونايتد': { primary: '#da291c', secondary: '#fbe122', skin: '#e0ac69', hair: '#231f20' },
+      'توتنهام': { primary: '#ffffff', secondary: '#132257', skin: '#e0ac69', hair: '#18181b' },
+      'الهلال': { primary: '#0055a5', secondary: '#ffffff', skin: '#c68642', hair: '#18181b' },
+      'النصر': { primary: '#facc15', secondary: '#1d4ed8', skin: '#d99b66', hair: '#18181b' },
+      'نابولي': { primary: '#12a0d7', secondary: '#ffffff', skin: '#e0ac69', hair: '#231f20' },
+      'يوفنتوس': { primary: '#f8fafc', secondary: '#090b10', skin: '#e0ac69', hair: '#231f20' },
+      'طرابزون سبور': { primary: '#7f1d3a', secondary: '#38bdf8', skin: '#d99b66', hair: '#18181b' },
+      'إنتر ميامي': { primary: '#f7b5cd', secondary: '#231f20', skin: '#e0ac69', hair: '#2c1e16' },
+      'بوروسيا دورتموند': { primary: '#fde100', secondary: '#090b10', skin: '#f1c27d', hair: '#4a3525' },
+      'نيوكاسل يونايتد': { primary: '#f8fafc', secondary: '#090b10', skin: '#e0ac69', hair: '#231f20' },
+      'أستون فيلا': { primary: '#670e36', secondary: '#95bfe5', skin: '#e0ac69', hair: '#231f20' },
+      'بنفيكا': { primary: '#e30613', secondary: '#ffffff', skin: '#e0ac69', hair: '#231f20' },
+      'سبورتينغ لشبونة': { primary: '#008057', secondary: '#ffffff', skin: '#e0ac69', hair: '#231f20' },
+      'روما': { primary: '#8e1f2f', secondary: '#f0bc42', skin: '#e0ac69', hair: '#231f20' },
+      'الأهلي': { primary: '#0a8f4d', secondary: '#ffffff', skin: '#d99b66', hair: '#18181b' },
+      'الاتحاد': { primary: '#fcd116', secondary: '#090b10', skin: '#d99b66', hair: '#18181b' },
+      'بورتو': { primary: '#0b4ea2', secondary: '#ffffff', skin: '#e0ac69', hair: '#231f20' },
+      'أساطير ICON': { primary: '#f5c542', secondary: '#11141d', skin: '#d99b66', hair: '#18181b' }
+    };
+
+    let avatarSeq = 0;
+    function generatePlayerAvatarSVG(player, size = 120) {
+      const gid = 'avBg' + (++avatarSeq);
+      const kit = CLUB_KITS[player.club] || { primary: '#1e293b', secondary: '#f5c542', skin: '#e0ac69', hair: '#1f2937' };
+      const skinTone = player.skin || kit.skin;
+      const hairColor = player.hair || kit.hair;
+      const num = player.num || 10;
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${kit.primary}" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#090b10" stop-opacity="0.95"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="58" fill="url(#${gid})" />
+          <!-- Jersey Shoulders -->
+          <path d="M22 114 C24 88, 40 80, 60 80 C80 80, 96 88, 98 114 Z" fill="${kit.primary}" stroke="${kit.secondary}" stroke-width="2.5"/>
+          <!-- Center Stripe / Collar -->
+          <path d="M50 80 L60 95 L70 80 Z" fill="${kit.secondary}"/>
+          <rect x="54" y="92" width="12" height="22" fill="${kit.secondary}" opacity="0.85"/>
+          <!-- Jersey Number -->
+          <text x="60" y="109" text-anchor="middle" fill="${kit.primary === '#ffffff' || kit.primary === '#f8fafc' || kit.primary === '#facc15' || kit.primary === '#f5c542' ? '#090b10' : '#ffffff'}" font-size="13" font-weight="900" font-family="Arial, sans-serif">${num}</text>
+          <!-- Neck -->
+          <rect x="52" y="66" width="16" height="16" rx="6" fill="${skinTone}"/>
+          <!-- Head -->
+          <ellipse cx="60" cy="48" rx="19" ry="23" fill="${skinTone}"/>
+          <!-- Hair -->
+          <path d="M41 44 C40 24, 80 24, 79 44 C76 33, 44 33, 41 44 Z" fill="${hairColor}"/>
+          <!-- Eyes & Smile -->
+          <circle cx="53" cy="48" r="2.2" fill="#111827"/>
+          <circle cx="67" cy="48" r="2.2" fill="#111827"/>
+          <path d="M54 57 Q60 62 66 57" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    /* ============================================================================
+       3. EXPANDED DATABASE — REAL EA SPORTS FC 27 RATINGS (ea.com/ratings)
+    ============================================================================ */
+    const STAT_LABELS = {
+      DIV: 'الارتماء', HAN: 'الإمساك', KIC: 'الركل', REF: 'رد الفعل', SPD: 'السرعة', POS: 'التمركز',
+      PAC: 'السرعة', SHO: 'التسديد', PAS: 'التمرير', DRI: 'المراوغة', DEF: 'الدفاع', PHY: 'البدنية'
+    };
+
+    const PLAYERS_DB = {
+      GK: [
+        { star: { name: "تيبو كورتوا", rating: 90, pos: "GK", club: "ريال مدريد", nation: "🇧🇪", num: 1, skin: "#f1c27d", stats: { DIV: 87, HAN: 89, KIC: 78, REF: 90, SPD: 46, POS: 90 } }, backup: { name: "أندري لونين", rating: 80, pos: "GK", club: "ريال مدريد", nation: "🇺🇦", num: 13, skin: "#f1c27d" } },
+        { star: { name: "جانلويجي دوناروما", rating: 89, pos: "GK", club: "مانشستر سيتي", nation: "🇮🇹", num: 25, skin: "#f1c27d", stats: { DIV: 90, HAN: 83, KIC: 72, REF: 90, SPD: 46, POS: 88 } }, backup: { name: "خيرونيمو رولي", rating: 80, pos: "GK", club: "مانشستر سيتي", nation: "🇦🇷", num: 1, skin: "#e0ac69" } },
+        { star: { name: "يان أوبلاك", rating: 88, pos: "GK", club: "أتلتيكو مدريد", nation: "🇸🇮", num: 13, skin: "#f1c27d", stats: { DIV: 85, HAN: 90, KIC: 79, REF: 87, SPD: 46, POS: 86 } }, backup: { name: "خوان موسو", rating: 82, pos: "GK", club: "أتلتيكو مدريد", nation: "🇦🇷", num: 1, skin: "#e0ac69" } },
+        { star: { name: "ديفيد رايا", rating: 88, pos: "GK", club: "أرسنال", nation: "🇪🇸", num: 22, skin: "#e0ac69", stats: { DIV: 87, HAN: 86, KIC: 88, REF: 88, SPD: 58, POS: 86 } }, backup: { name: "كيبا أريسابالاغا", rating: 78, pos: "GK", club: "أرسنال", nation: "🇪🇸", num: 13, skin: "#e0ac69" } },
+        { star: { name: "أليسون بيكر", rating: 87, pos: "GK", club: "ليفربول", nation: "🇧🇷", num: 1, skin: "#d99b66", stats: { DIV: 85, HAN: 87, KIC: 82, REF: 86, SPD: 50, POS: 86 } }, backup: { name: "جيورجي مامارداشفيلي", rating: 83, pos: "GK", club: "ليفربول", nation: "🇬🇪", num: 25, skin: "#f1c27d" } },
+        { star: { name: "مايك ميينيان", rating: 87, pos: "GK", club: "إي سي ميلان", nation: "🇫🇷", num: 16, skin: "#c68642", stats: { DIV: 83, HAN: 86, KIC: 81, REF: 89, SPD: 64, POS: 84 } }, backup: { name: "بيترو تيراتشيانو", rating: 76, pos: "GK", club: "إي سي ميلان", nation: "🇮🇹", num: 1, skin: "#f1c27d" } },
+        { star: { name: "جوان غارسيا", rating: 86, pos: "GK", club: "برشلونة", nation: "🇪🇸", num: 13, skin: "#e0ac69", stats: { DIV: 85, HAN: 85, KIC: 80, REF: 88, SPD: 46, POS: 84 } }, backup: { name: "فويتشيك تشيزني", rating: 81, pos: "GK", club: "برشلونة", nation: "🇵🇱", num: 25, skin: "#f1c27d" } },
+        { star: { name: "إيفان بروفيديل", rating: 83, pos: "GK", club: "إنتر ميلان", nation: "🇮🇹", num: 1, skin: "#f1c27d", stats: { DIV: 81, HAN: 80, KIC: 82, REF: 86, SPD: 42, POS: 83 } }, backup: { name: "جوزيب مارتينيز", rating: 76, pos: "GK", club: "إنتر ميلان", nation: "🇪🇸", num: 13, skin: "#e0ac69" } },
+        { star: { name: "ياسين بونو", rating: 82, pos: "GK", club: "الهلال", nation: "🇲🇦", num: 37, skin: "#d99b66", stats: { DIV: 80, HAN: 82, KIC: 76, REF: 86, SPD: 38, POS: 81 } }, backup: { name: "بينتو", rating: 80, pos: "GK", club: "النصر", nation: "🇧🇷", num: 24, skin: "#d99b66" } },
+        { star: { name: "غريغور كوبل", rating: 87, pos: "GK", club: "بوروسيا دورتموند", nation: "🇨🇭", num: 1, skin: "#f1c27d", stats: { DIV: 88, HAN: 85, KIC: 64, REF: 88, SPD: 44, POS: 86 } }, backup: { name: "أناتولي تروبين", rating: 80, pos: "GK", club: "بنفيكا", nation: "🇺🇦", num: 1, skin: "#f1c27d" } },
+        { star: { name: "ديوغو كوستا", rating: 86, pos: "GK", club: "بورتو", nation: "🇵🇹", num: 99, skin: "#e0ac69", stats: { DIV: 85, HAN: 84, KIC: 86, REF: 84, SPD: 35, POS: 84 } }, backup: { name: "روي سيلفا", rating: 81, pos: "GK", club: "سبورتينغ لشبونة", nation: "🇵🇹", num: 1, skin: "#e0ac69" } },
+        { star: { name: "إيميليانو مارتينيز", rating: 85, pos: "GK", club: "أستون فيلا", nation: "🇦🇷", num: 23, skin: "#e0ac69", stats: { DIV: 83, HAN: 81, KIC: 82, REF: 85, SPD: 50, POS: 85 } }, backup: { name: "نيك بوب", rating: 78, pos: "GK", club: "نيوكاسل يونايتد", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 22, skin: "#f1c27d" } },
+        { star: { name: "مايل سفيلار", rating: 85, pos: "GK", club: "روما", nation: "🇷🇸", num: 99, skin: "#f1c27d", stats: { DIV: 79, HAN: 81, KIC: 78, REF: 86, SPD: 58, POS: 85 } }, backup: { name: "أليكس ميريت", rating: 81, pos: "GK", club: "نابولي", nation: "🇮🇹", num: 1, skin: "#f1c27d" } }
+      ],
+
+      RB: [
+        { star: { name: "أشرف حكيمي", rating: 88, pos: "RB", club: "باريس سان جيرمان", nation: "🇲🇦", num: 2, skin: "#d99b66", stats: { PAC: 92, SHO: 79, PAS: 81, DRI: 82, DEF: 82, PHY: 81 } }, backup: { name: "أليكسيس سايليماكرز", rating: 80, pos: "RB", club: "إي سي ميلان", nation: "🇧🇪", num: 56, skin: "#f1c27d" } },
+        { star: { name: "ماركوس يورينتي", rating: 85, pos: "RB", club: "أتلتيكو مدريد", nation: "🇪🇸", num: 14, skin: "#e0ac69", stats: { PAC: 91, SHO: 79, PAS: 80, DRI: 82, DEF: 79, PHY: 83 } }, backup: { name: "جيوفاني دي لورينزو", rating: 82, pos: "RB", club: "نابولي", nation: "🇮🇹", num: 22, skin: "#f1c27d" } },
+        { star: { name: "جول كوندي", rating: 85, pos: "RB", club: "برشلونة", nation: "🇫🇷", num: 23, skin: "#8d5524", stats: { PAC: 82, SHO: 53, PAS: 74, DRI: 78, DEF: 83, PHY: 83 } }, backup: { name: "هيكتور فورت", rating: 72, pos: "RB", club: "برشلونة", nation: "🇪🇸", num: 32, skin: "#e0ac69" } },
+        { star: { name: "كونراد لايمر", rating: 85, pos: "RB", club: "بايرن ميونخ", nation: "🇦🇹", num: 27, skin: "#f1c27d", stats: { PAC: 86, SHO: 69, PAS: 78, DRI: 77, DEF: 81, PHY: 77 } }, backup: { name: "يوسيب ستانيشيتش", rating: 80, pos: "RB", club: "بايرن ميونخ", nation: "🇭🇷", num: 44, skin: "#f1c27d" } },
+        { star: { name: "ترينت أرنولد", rating: 84, pos: "RB", club: "ريال مدريد", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 12, skin: "#c68642", stats: { PAC: 75, SHO: 72, PAS: 89, DRI: 80, DEF: 77, PHY: 72 } }, backup: { name: "كونور برادلي", rating: 79, pos: "RB", club: "ليفربول", nation: "🇬🇧", num: 84, skin: "#f1c27d" } },
+        { star: { name: "يورين تيمبر", rating: 84, pos: "RB", club: "أرسنال", nation: "🇳🇱", num: 12, skin: "#e0ac69", stats: { PAC: 76, SHO: 48, PAS: 76, DRI: 78, DEF: 83, PHY: 78 } }, backup: { name: "بن وايت", rating: 81, pos: "RB", club: "أرسنال", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 4, skin: "#f1c27d" } },
+        { star: { name: "ريس جيمس", rating: 84, pos: "RB", club: "تشيلسي", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 24, skin: "#c68642", stats: { PAC: 76, SHO: 71, PAS: 83, DRI: 78, DEF: 83, PHY: 82 } }, backup: { name: "مالو غوستو", rating: 79, pos: "RB", club: "تشيلسي", nation: "🇫🇷", num: 27, skin: "#8d5524" } },
+        { star: { name: "بيدرو بورو", rating: 83, pos: "RB", club: "توتنهام", nation: "🇪🇸", num: 23, skin: "#e0ac69", stats: { PAC: 76, SHO: 73, PAS: 82, DRI: 79, DEF: 78, PHY: 75 } }, backup: { name: "نصير مزراوي", rating: 80, pos: "RB", club: "مانشستر يونايتد", nation: "🇲🇦", num: 3, skin: "#d99b66" } },
+        { star: { name: "ماتيوس نونيس", rating: 83, pos: "RB", club: "مانشستر سيتي", nation: "🇵🇹", num: 27, skin: "#d99b66", stats: { PAC: 87, SHO: 70, PAS: 80, DRI: 79, DEF: 78, PHY: 75 } }, backup: { name: "ريكو لويس", rating: 77, pos: "RB", club: "مانشستر سيتي", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 82, skin: "#c68642" } },
+        { star: { name: "دينزل دومفريس", rating: 83, pos: "RB", club: "ريال مدريد", nation: "🇳🇱", num: 2, skin: "#e0ac69", stats: { PAC: 82, SHO: 70, PAS: 74, DRI: 79, DEF: 78, PHY: 87 } }, backup: { name: "ديوغو دالوت", rating: 78, pos: "RB", club: "مانشستر يونايتد", nation: "🇵🇹", num: 20, skin: "#e0ac69" } },
+        { star: { name: "جوليان رايرسون", rating: 82, pos: "RB", club: "بوروسيا دورتموند", nation: "🇳🇴", num: 26, skin: "#f1c27d", stats: { PAC: 75, SHO: 63, PAS: 76, DRI: 77, DEF: 78, PHY: 82 } }, backup: { name: "ألكسندر باه", rating: 78, pos: "RB", club: "بنفيكا", nation: "🇩🇰", num: 6, skin: "#f1c27d" } },
+        { star: { name: "تينو ليفرامينتو", rating: 81, pos: "RB", club: "نيوكاسل يونايتد", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 21, skin: "#c68642", stats: { PAC: 82, SHO: 51, PAS: 73, DRI: 79, DEF: 78, PHY: 73 } }, backup: { name: "ألبرتو كوستا", rating: 78, pos: "RB", club: "بورتو", nation: "🇵🇹", num: 20, skin: "#e0ac69" } },
+        { star: { name: "ماتي كاش", rating: 81, pos: "RB", club: "أستون فيلا", nation: "🇵🇱", num: 2, skin: "#c68642", stats: { PAC: 70, SHO: 67, PAS: 75, DRI: 76, DEF: 78, PHY: 76 } }, backup: { name: "آرون وان بيساكا", rating: 78, pos: "RB", club: "أستون فيلا", nation: "🇨🇩", num: 29, skin: "#8d5524" } },
+        { star: { name: "جيريمي فريمبونغ", rating: 81, pos: "RB", club: "ليفربول", nation: "🇳🇱", num: 30, skin: "#8d5524", stats: { PAC: 94, SHO: 62, PAS: 74, DRI: 82, DEF: 72, PHY: 62 } }, backup: { name: "لويس هنريكي", rating: 77, pos: "RB", club: "إنتر ميلان", nation: "🇧🇷", num: 2, skin: "#d99b66" } }
+      ],
+
+      CB: [
+        { star: { name: "غابرييل ماغالهايس", rating: 89, pos: "CB", club: "أرسنال", nation: "🇧🇷", num: 6, skin: "#c68642", stats: { PAC: 64, SHO: 44, PAS: 64, DRI: 66, DEF: 91, PHY: 84 } }, backup: { name: "كريستيان موسكيرا", rating: 78, pos: "CB", club: "أرسنال", nation: "🇪🇸", num: 3, skin: "#e0ac69" } },
+        { star: { name: "ويليان باتشو", rating: 89, pos: "CB", club: "باريس سان جيرمان", nation: "🇪🇨", num: 51, skin: "#d99b66", stats: { PAC: 80, SHO: 34, PAS: 63, DRI: 65, DEF: 90, PHY: 86 } }, backup: { name: "إيليا زابارني", rating: 80, pos: "CB", club: "باريس سان جيرمان", nation: "🇺🇦", num: 6, skin: "#f1c27d" } },
+        { star: { name: "ويليام ساليبا", rating: 88, pos: "CB", club: "أرسنال", nation: "🇫🇷", num: 2, skin: "#8d5524", stats: { PAC: 77, SHO: 41, PAS: 68, DRI: 73, DEF: 90, PHY: 82 } }, backup: { name: "إيزري كونسا", rating: 84, pos: "CB", club: "أرسنال", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 4, skin: "#c68642" } },
+        { star: { name: "فيرجيل فان دايك", rating: 88, pos: "CB", club: "ليفربول", nation: "🇳🇱", num: 4, skin: "#c68642", stats: { PAC: 70, SHO: 60, PAS: 72, DRI: 70, DEF: 89, PHY: 85 } }, backup: { name: "جو غوميز", rating: 79, pos: "CB", club: "ليفربول", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 2, skin: "#c68642" } },
+        { star: { name: "ماركينيوس", rating: 87, pos: "CB", club: "باريس سان جيرمان", nation: "🇧🇷", num: 5, skin: "#d99b66", stats: { PAC: 74, SHO: 56, PAS: 75, DRI: 73, DEF: 89, PHY: 78 } }, backup: { name: "لوكاس هيرنانديز", rating: 81, pos: "CB", club: "باريس سان جيرمان", nation: "🇫🇷", num: 21, skin: "#f1c27d" } },
+        { star: { name: "روبن دياز", rating: 87, pos: "CB", club: "مانشستر سيتي", nation: "🇵🇹", num: 3, skin: "#e0ac69", stats: { PAC: 58, SHO: 44, PAS: 69, DRI: 69, DEF: 87, PHY: 83 } }, backup: { name: "عبد القادر خوصانوف", rating: 82, pos: "CB", club: "مانشستر سيتي", nation: "🇺🇿", num: 45, skin: "#e0ac69" } },
+        { star: { name: "دايوت أوباميكانو", rating: 87, pos: "CB", club: "بايرن ميونخ", nation: "🇫🇷", num: 2, skin: "#8d5524", stats: { PAC: 80, SHO: 45, PAS: 65, DRI: 75, DEF: 86, PHY: 83 } }, backup: { name: "كيم مين جاي", rating: 83, pos: "CB", club: "بايرن ميونخ", nation: "🇰🇷", num: 3, skin: "#e0ac69" } },
+        { star: { name: "يوناثان تاه", rating: 87, pos: "CB", club: "بايرن ميونخ", nation: "🇩🇪", num: 4, skin: "#f1c27d", stats: { PAC: 62, SHO: 38, PAS: 60, DRI: 63, DEF: 87, PHY: 86 } }, backup: { name: "هيروكي إيتو", rating: 78, pos: "CB", club: "بايرن ميونخ", nation: "🇯🇵", num: 21, skin: "#e0ac69" } },
+        { star: { name: "أليساندرو باستوني", rating: 86, pos: "CB", club: "إنتر ميلان", nation: "🇮🇹", num: 95, skin: "#f1c27d", stats: { PAC: 74, SHO: 47, PAS: 76, DRI: 78, DEF: 86, PHY: 82 } }, backup: { name: "مانويل أكانجي", rating: 83, pos: "CB", club: "إنتر ميلان", nation: "🇨🇭", num: 15, skin: "#f1c27d" } },
+        { star: { name: "بريمر", rating: 86, pos: "CB", club: "يوفنتوس", nation: "🇧🇷", num: 3, skin: "#d99b66", stats: { PAC: 85, SHO: 52, PAS: 59, DRI: 68, DEF: 87, PHY: 85 } }, backup: { name: "بيير كالولو", rating: 81, pos: "CB", club: "يوفنتوس", nation: "🇫🇷", num: 15, skin: "#8d5524" } },
+        { star: { name: "باو كوبارسي", rating: 86, pos: "CB", club: "برشلونة", nation: "🇪🇸", num: 5, skin: "#e0ac69", stats: { PAC: 78, SHO: 44, PAS: 69, DRI: 77, DEF: 85, PHY: 81 } }, backup: { name: "إيريك غارسيا", rating: 85, pos: "CB", club: "برشلونة", nation: "🇪🇸", num: 24, skin: "#e0ac69" } },
+        { star: { name: "يوشكو غفارديول", rating: 85, pos: "CB", club: "مانشستر سيتي", nation: "🇭🇷", num: 24, skin: "#f1c27d", stats: { PAC: 78, SHO: 70, PAS: 76, DRI: 77, DEF: 85, PHY: 82 } }, backup: { name: "فيتور ريس", rating: 76, pos: "CB", club: "مانشستر سيتي", nation: "🇧🇷", num: 4, skin: "#d99b66" } },
+        { star: { name: "نيكو شلوتربيك", rating: 87, pos: "CB", club: "بوروسيا دورتموند", nation: "🇩🇪", num: 4, skin: "#f1c27d", stats: { PAC: 81, SHO: 60, PAS: 76, DRI: 74, DEF: 86, PHY: 84 } }, backup: { name: "فالدمار أنتون", rating: 84, pos: "CB", club: "بوروسيا دورتموند", nation: "🇩🇪", num: 3, skin: "#f1c27d" } },
+        { star: { name: "جيانلوكا مانتشيني", rating: 84, pos: "CB", club: "روما", nation: "🇮🇹", num: 23, skin: "#f1c27d", stats: { PAC: 69, SHO: 50, PAS: 61, DRI: 66, DEF: 85, PHY: 82 } }, backup: { name: "ماريو هيرموسو", rating: 81, pos: "CB", club: "روما", nation: "🇪🇸", num: 22, skin: "#e0ac69" } },
+        { star: { name: "إيفان نديكا", rating: 83, pos: "CB", club: "روما", nation: "🇨🇮", num: 5, skin: "#8d5524", stats: { PAC: 74, SHO: 53, PAS: 69, DRI: 70, DEF: 83, PHY: 84 } }, backup: { name: "خاليدو كوليبالي", rating: 82, pos: "CB", club: "الهلال", nation: "🇸🇳", num: 3, skin: "#8d5524" } },
+        { star: { name: "إيبانيز", rating: 83, pos: "CB", club: "الأهلي", nation: "🇧🇷", num: 3, skin: "#d99b66", stats: { PAC: 87, SHO: 48, PAS: 58, DRI: 69, DEF: 83, PHY: 86 } }, backup: { name: "ميريه ديميرال", rating: 80, pos: "CB", club: "الأهلي", nation: "🇹🇷", num: 28, skin: "#f1c27d" } },
+        { star: { name: "ماكسانس لاكروا", rating: 82, pos: "CB", club: "تشيلسي", nation: "🇫🇷", num: 5, skin: "#8d5524", stats: { PAC: 86, SHO: 45, PAS: 61, DRI: 67, DEF: 83, PHY: 82 } }, backup: { name: "ليفي كولويل", rating: 80, pos: "CB", club: "تشيلسي", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 26, skin: "#c68642" } },
+        { star: { name: "إبراهيما كوناتي", rating: 84, pos: "CB", club: "ريال مدريد", nation: "🇫🇷", num: 5, skin: "#8d5524", stats: { PAC: 77, SHO: 34, PAS: 65, DRI: 68, DEF: 84, PHY: 85 } }, backup: { name: "أنطونيو روديغر", rating: 83, pos: "CB", club: "ريال مدريد", nation: "🇩🇪", num: 22, skin: "#8d5524" } },
+        { star: { name: "إيدير ميليتاو", rating: 84, pos: "CB", club: "ريال مدريد", nation: "🇧🇷", num: 3, skin: "#c68642", stats: { PAC: 79, SHO: 54, PAS: 71, DRI: 72, DEF: 85, PHY: 82 } }, backup: { name: "دين هويسين", rating: 81, pos: "CB", club: "ريال مدريد", nation: "🇪🇸", num: 24, skin: "#f1c27d" } },
+        { star: { name: "أمير رحمني", rating: 83, pos: "CB", club: "نابولي", nation: "🇽🇰", num: 13, skin: "#f1c27d", stats: { PAC: 75, SHO: 51, PAS: 61, DRI: 64, DEF: 84, PHY: 80 } }, backup: { name: "أليساندرو بونجورنو", rating: 81, pos: "CB", club: "نابولي", nation: "🇮🇹", num: 4, skin: "#f1c27d" } },
+        { star: { name: "ديفيد هانكو", rating: 83, pos: "CB", club: "أتلتيكو مدريد", nation: "🇸🇰", num: 17, skin: "#f1c27d", stats: { PAC: 77, SHO: 67, PAS: 74, DRI: 75, DEF: 83, PHY: 84 } }, backup: { name: "كريستيان روميرو", rating: 82, pos: "CB", club: "أتلتيكو مدريد", nation: "🇦🇷", num: 17, skin: "#e0ac69" } }
+      ],
+
+      LB: [
+        { star: { name: "نونو مينديز", rating: 89, pos: "LB", club: "باريس سان جيرمان", nation: "🇵🇹", num: 25, skin: "#8d5524", stats: { PAC: 94, SHO: 77, PAS: 80, DRI: 86, DEF: 84, PHY: 80 } }, backup: { name: "لوكاس دين", rating: 80, pos: "LB", club: "باريس سان جيرمان", nation: "🇫🇷", num: 12, skin: "#f1c27d" } },
+        { star: { name: "فيديريكو ديماركو", rating: 86, pos: "LB", club: "إنتر ميلان", nation: "🇮🇹", num: 32, skin: "#f1c27d", stats: { PAC: 81, SHO: 78, PAS: 85, DRI: 81, DEF: 80, PHY: 74 } }, backup: { name: "كارلوس أوغوستو", rating: 80, pos: "LB", club: "إنتر ميلان", nation: "🇧🇷", num: 30, skin: "#d99b66" } },
+        { star: { name: "مارك كوكوريا", rating: 86, pos: "LB", club: "ريال مدريد", nation: "🇪🇸", num: 3, skin: "#e0ac69", stats: { PAC: 75, SHO: 64, PAS: 79, DRI: 78, DEF: 84, PHY: 78 } }, backup: { name: "ألفارو كاريراس", rating: 81, pos: "LB", club: "ريال مدريد", nation: "🇪🇸", num: 18, skin: "#e0ac69" } },
+        { star: { name: "بييرو هينكابي", rating: 84, pos: "LB", club: "أرسنال", nation: "🇪🇨", num: 5, skin: "#d99b66", stats: { PAC: 83, SHO: 48, PAS: 71, DRI: 72, DEF: 84, PHY: 81 } }, backup: { name: "مايلز لويس سكيلي", rating: 78, pos: "LB", club: "أرسنال", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 49, skin: "#c68642" } },
+        { star: { name: "جواو كانسيلو", rating: 83, pos: "LB", club: "برشلونة", nation: "🇵🇹", num: 2, skin: "#d99b66", stats: { PAC: 84, SHO: 72, PAS: 84, DRI: 85, DEF: 77, PHY: 72 } }, backup: { name: "ألخاندرو بالدي", rating: 82, pos: "LB", club: "برشلونة", nation: "🇪🇸", num: 35, skin: "#e0ac69" } },
+        { star: { name: "نيكو أورايلي", rating: 83, pos: "LB", club: "مانشستر سيتي", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 33, skin: "#f1c27d", stats: { PAC: 83, SHO: 70, PAS: 78, DRI: 79, DEF: 81, PHY: 81 } }, backup: { name: "ريان آيت نوري", rating: 81, pos: "LB", club: "مانشستر سيتي", nation: "🇩🇿", num: 21, skin: "#e0ac69" } },
+        { star: { name: "ريكاردو كالافيوري", rating: 82, pos: "LB", club: "أرسنال", nation: "🇮🇹", num: 33, skin: "#f1c27d", stats: { PAC: 71, SHO: 68, PAS: 76, DRI: 77, DEF: 80, PHY: 78 } }, backup: { name: "ليوناردو سبيناتسولا", rating: 80, pos: "LB", club: "نابولي", nation: "🇮🇹", num: 37, skin: "#f1c27d" } },
+        { star: { name: "تيو هيرنانديز", rating: 82, pos: "LB", club: "الهلال", nation: "🇫🇷", num: 19, skin: "#f1c27d", stats: { PAC: 89, SHO: 78, PAS: 78, DRI: 82, DEF: 76, PHY: 83 } }, backup: { name: "أندرو روبرتسون", rating: 80, pos: "LB", club: "توتنهام", nation: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", num: 26, skin: "#f1c27d" } },
+        { star: { name: "ألفونسو ديفيز", rating: 82, pos: "LB", club: "بايرن ميونخ", nation: "🇨🇦", num: 19, skin: "#8d5524", stats: { PAC: 93, SHO: 66, PAS: 78, DRI: 84, DEF: 74, PHY: 76 } }, backup: { name: "ناثانيال براون", rating: 81, pos: "LB", club: "بايرن ميونخ", nation: "🇩🇪", num: 16, skin: "#c68642" } },
+        { star: { name: "لويس هول", rating: 83, pos: "LB", club: "نيوكاسل يونايتد", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 20, skin: "#f1c27d", stats: { PAC: 78, SHO: 64, PAS: 81, DRI: 82, DEF: 80, PHY: 68 } }, backup: { name: "دانيال سفينسون", rating: 79, pos: "LB", club: "بوروسيا دورتموند", nation: "🇸🇪", num: 24, skin: "#f1c27d" } },
+        { star: { name: "ميلوش كيركيز", rating: 81, pos: "LB", club: "ليفربول", nation: "🇭🇺", num: 6, skin: "#f1c27d", stats: { PAC: 84, SHO: 59, PAS: 75, DRI: 78, DEF: 76, PHY: 79 } }, backup: { name: "كوستاس تسيميكاس", rating: 76, pos: "LB", club: "ليفربول", nation: "🇬🇷", num: 21, skin: "#f1c27d" } }
+      ],
+
+      MID: [
+        { star: { name: "فيتينيا", rating: 90, pos: "MID", club: "باريس سان جيرمان", nation: "🇵🇹", num: 17, skin: "#e0ac69", stats: { PAC: 72, SHO: 81, PAS: 88, DRI: 91, DEF: 75, PHY: 70 } }, backup: { name: "فابيان رويز", rating: 86, pos: "MID", club: "باريس سان جيرمان", nation: "🇪🇸", num: 8, skin: "#e0ac69" } },
+        { star: { name: "بيدري غونزاليس", rating: 90, pos: "MID", club: "برشلونة", nation: "🇪🇸", num: 8, skin: "#e0ac69", stats: { PAC: 76, SHO: 75, PAS: 89, DRI: 91, DEF: 77, PHY: 75 } }, backup: { name: "فرينكي دي يونغ", rating: 86, pos: "MID", club: "برشلونة", nation: "🇳🇱", num: 21, skin: "#f1c27d" } },
+        { star: { name: "رودري هيرنانديز", rating: 90, pos: "MID", club: "برشلونة", nation: "🇪🇸", num: 16, skin: "#e0ac69", stats: { PAC: 62, SHO: 78, PAS: 86, DRI: 81, DEF: 85, PHY: 81 } }, backup: { name: "مارك كاسادو", rating: 78, pos: "MID", club: "برشلونة", nation: "🇪🇸", num: 17, skin: "#e0ac69" } },
+        { star: { name: "جود بيلينغهام", rating: 90, pos: "MID", club: "ريال مدريد", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 5, skin: "#c68642", stats: { PAC: 79, SHO: 86, PAS: 83, DRI: 88, DEF: 79, PHY: 85 } }, backup: { name: "أوريلين تشواميني", rating: 84, pos: "MID", club: "ريال مدريد", nation: "🇫🇷", num: 14, skin: "#d99b66" } },
+        { star: { name: "برونو فيرنانديز", rating: 89, pos: "MID", club: "مانشستر يونايتد", nation: "🇵🇹", num: 8, skin: "#e0ac69", stats: { PAC: 67, SHO: 85, PAS: 92, DRI: 85, DEF: 68, PHY: 75 } }, backup: { name: "يوري تيليمانس", rating: 85, pos: "MID", club: "مانشستر يونايتد", nation: "🇧🇪", num: 4, skin: "#f1c27d" } },
+        { star: { name: "جواو نيفيس", rating: 88, pos: "MID", club: "باريس سان جيرمان", nation: "🇵🇹", num: 87, skin: "#e0ac69", stats: { PAC: 72, SHO: 75, PAS: 84, DRI: 87, DEF: 86, PHY: 82 } }, backup: { name: "وارن زائير إيمري", rating: 83, pos: "MID", club: "باريس سان جيرمان", nation: "🇫🇷", num: 33, skin: "#d99b66" } },
+        { star: { name: "يوشوا كيميش", rating: 88, pos: "MID", club: "بايرن ميونخ", nation: "🇩🇪", num: 6, skin: "#f1c27d", stats: { PAC: 71, SHO: 73, PAS: 90, DRI: 84, DEF: 81, PHY: 79 } }, backup: { name: "ألكسندر بافلوفيتش", rating: 83, pos: "MID", club: "بايرن ميونخ", nation: "🇩🇪", num: 45, skin: "#f1c27d" } },
+        { star: { name: "ديكلان رايس", rating: 88, pos: "MID", club: "أرسنال", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 41, skin: "#f1c27d", stats: { PAC: 72, SHO: 75, PAS: 86, DRI: 81, DEF: 85, PHY: 84 } }, backup: { name: "مارتين زوبيميندي", rating: 84, pos: "MID", club: "أرسنال", nation: "🇪🇸", num: 36, skin: "#e0ac69" } },
+        { star: { name: "فيديريكو فالفيردي", rating: 87, pos: "MID", club: "ريال مدريد", nation: "🇺🇾", num: 15, skin: "#e0ac69", stats: { PAC: 90, SHO: 84, PAS: 83, DRI: 81, DEF: 81, PHY: 85 } }, backup: { name: "إدواردو كامافينغا", rating: 81, pos: "MID", club: "ريال مدريد", nation: "🇫🇷", num: 6, skin: "#8d5524" } },
+        { star: { name: "جمال موسيالا", rating: 87, pos: "MID", club: "بايرن ميونخ", nation: "🇩🇪", num: 42, skin: "#c68642", stats: { PAC: 79, SHO: 81, PAS: 79, DRI: 90, DEF: 62, PHY: 65 } }, backup: { name: "سيرج غنابري", rating: 83, pos: "MID", club: "بايرن ميونخ", nation: "🇩🇪", num: 7, skin: "#f1c27d" } },
+        { star: { name: "مارتن أوديغارد", rating: 86, pos: "MID", club: "أرسنال", nation: "🇳🇴", num: 8, skin: "#f1c27d", stats: { PAC: 65, SHO: 78, PAS: 88, DRI: 87, DEF: 66, PHY: 63 } }, backup: { name: "ميكيل ميرينو", rating: 83, pos: "MID", club: "أرسنال", nation: "🇪🇸", num: 23, skin: "#e0ac69" } },
+        { star: { name: "فلوريان فيرتز", rating: 86, pos: "MID", club: "ليفربول", nation: "🇩🇪", num: 7, skin: "#f1c27d", stats: { PAC: 77, SHO: 79, PAS: 86, DRI: 88, DEF: 54, PHY: 61 } }, backup: { name: "أليكسيس ماك أليستر", rating: 84, pos: "MID", club: "ليفربول", nation: "🇦🇷", num: 10, skin: "#e0ac69" } },
+        { star: { name: "نيكولو باريلا", rating: 87, pos: "MID", club: "إنتر ميلان", nation: "🇮🇹", num: 23, skin: "#f1c27d", stats: { PAC: 77, SHO: 78, PAS: 84, DRI: 86, DEF: 81, PHY: 72 } }, backup: { name: "هاكان تشالهان أوغلو", rating: 85, pos: "MID", club: "إنتر ميلان", nation: "🇹🇷", num: 20, skin: "#e0ac69" } },
+        { star: { name: "كيفين دي بروين", rating: 85, pos: "MID", club: "نابولي", nation: "🇧🇪", num: 11, skin: "#f1c27d", hair: "#d4af37", stats: { PAC: 59, SHO: 82, PAS: 89, DRI: 84, DEF: 66, PHY: 67 } }, backup: { name: "ستانيسلاف لوبوتكا", rating: 83, pos: "MID", club: "نابولي", nation: "🇸🇰", num: 68, skin: "#f1c27d" } },
+        { star: { name: "دومينيك سوبوسلاي", rating: 86, pos: "MID", club: "ليفربول", nation: "🇭🇺", num: 8, skin: "#f1c27d", stats: { PAC: 82, SHO: 83, PAS: 86, DRI: 84, DEF: 74, PHY: 77 } }, backup: { name: "رايان غرافنبيرخ", rating: 85, pos: "MID", club: "ليفربول", nation: "🇳🇱", num: 38, skin: "#c68642" } },
+        { star: { name: "برونو غيمارايش", rating: 86, pos: "MID", club: "أرسنال", nation: "🇧🇷", num: 39, skin: "#d99b66", stats: { PAC: 59, SHO: 75, PAS: 85, DRI: 84, DEF: 80, PHY: 80 } }, backup: { name: "إيبيريتشي إيزي", rating: 84, pos: "MID", club: "أرسنال", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 10, skin: "#c68642" } },
+        { star: { name: "ساندرو تونالي", rating: 85, pos: "MID", club: "توتنهام", nation: "🇮🇹", num: 8, skin: "#f1c27d", stats: { PAC: 79, SHO: 74, PAS: 82, DRI: 80, DEF: 81, PHY: 84 } }, backup: { name: "ديان كولوسيفسكي", rating: 81, pos: "MID", club: "توتنهام", nation: "🇸🇪", num: 21, skin: "#f1c27d" } },
+        { star: { name: "لوكا مودريتش", rating: 85, pos: "MID", club: "إي سي ميلان", nation: "🇭🇷", num: 14, skin: "#f1c27d", stats: { PAC: 65, SHO: 75, PAS: 87, DRI: 86, DEF: 73, PHY: 59 } }, backup: { name: "يوسف فوفانا", rating: 80, pos: "MID", club: "إي سي ميلان", nation: "🇫🇷", num: 19, skin: "#8d5524" } },
+        { star: { name: "أدريان رابيو", rating: 85, pos: "MID", club: "إي سي ميلان", nation: "🇫🇷", num: 25, skin: "#f1c27d", stats: { PAC: 81, SHO: 79, PAS: 81, DRI: 81, DEF: 78, PHY: 85 } }, backup: { name: "روبن لوفتوس تشيك", rating: 79, pos: "MID", club: "إي سي ميلان", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 8, skin: "#c68642" } },
+        { star: { name: "فيليكس نميشا", rating: 85, pos: "MID", club: "بوروسيا دورتموند", nation: "🇩🇪", num: 8, skin: "#f1c27d", stats: { PAC: 83, SHO: 78, PAS: 78, DRI: 84, DEF: 82, PHY: 88 } }, backup: { name: "مارسيل زابيتسر", rating: 81, pos: "MID", club: "بوروسيا دورتموند", nation: "🇦🇹", num: 7, skin: "#f1c27d" } },
+        { star: { name: "باولو ديبالا", rating: 85, pos: "MID", club: "روما", nation: "🇦🇷", num: 21, skin: "#e0ac69", stats: { PAC: 77, SHO: 84, PAS: 85, DRI: 86, DEF: 42, PHY: 62 } }, backup: { name: "لورينزو بيليغريني", rating: 78, pos: "MID", club: "روما", nation: "🇮🇹", num: 7, skin: "#f1c27d" } },
+        { star: { name: "كينان يلدز", rating: 84, pos: "MID", club: "يوفنتوس", nation: "🇹🇷", num: 10, skin: "#e0ac69", stats: { PAC: 85, SHO: 81, PAS: 79, DRI: 85, DEF: 59, PHY: 70 } }, backup: { name: "فرانسيسكو كونسيساو", rating: 80, pos: "MID", club: "يوفنتوس", nation: "🇵🇹", num: 7, skin: "#e0ac69" } },
+        { star: { name: "مورغان روجرز", rating: 84, pos: "MID", club: "تشيلسي", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 10, skin: "#c68642", stats: { PAC: 76, SHO: 82, PAS: 82, DRI: 84, DEF: 67, PHY: 78 } }, backup: { name: "إستيفاو ويليان", rating: 80, pos: "MID", club: "تشيلسي", nation: "🇧🇷", num: 41, skin: "#c68642" } }
+      ],
+
+      RW: [
+        { star: { name: "لامين يامال", rating: 90, pos: "RW", club: "برشلونة", nation: "🇪🇸", num: 10, skin: "#c68642", stats: { PAC: 86, SHO: 84, PAS: 87, DRI: 93, DEF: 38, PHY: 61 } }, backup: { name: "بيدرو نيتو", rating: 81, pos: "RW", club: "تشيلسي", nation: "🇵🇹", num: 7, skin: "#d99b66" } },
+        { star: { name: "مايكل أوليسه", rating: 90, pos: "RW", club: "بايرن ميونخ", nation: "🇫🇷", num: 17, skin: "#d99b66", stats: { PAC: 83, SHO: 82, PAS: 89, DRI: 91, DEF: 47, PHY: 69 } }, backup: { name: "كينغسلي كومان", rating: 83, pos: "RW", club: "النصر", nation: "🇫🇷", num: 11, skin: "#8d5524" } },
+        { star: { name: "عثمان ديمبيلي", rating: 90, pos: "RW", club: "باريس سان جيرمان", nation: "🇫🇷", num: 10, skin: "#8d5524", stats: { PAC: 90, SHO: 89, PAS: 83, DRI: 93, DEF: 55, PHY: 70 } }, backup: { name: "فيران توريس", rating: 84, pos: "RW", club: "باريس سان جيرمان", nation: "🇪🇸", num: 7, skin: "#e0ac69" } },
+        { star: { name: "بوكايو ساكا", rating: 87, pos: "RW", club: "أرسنال", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 7, skin: "#8d5524", stats: { PAC: 79, SHO: 82, PAS: 85, DRI: 87, DEF: 60, PHY: 73 } }, backup: { name: "نوني مادويكي", rating: 80, pos: "RW", club: "أرسنال", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 20, skin: "#8d5524" } },
+        { star: { name: "محمد صلاح", rating: 87, pos: "RW", club: "طرابزون سبور", nation: "🇪🇬", num: 11, skin: "#d99b66", stats: { PAC: 84, SHO: 83, PAS: 83, DRI: 86, DEF: 45, PHY: 72 } }, backup: { name: "ماتيو بوليتانو", rating: 80, pos: "RW", club: "نابولي", nation: "🇮🇹", num: 21, skin: "#f1c27d" } },
+        { star: { name: "ريان شرقي", rating: 86, pos: "RW", club: "مانشستر سيتي", nation: "🇫🇷", num: 10, skin: "#e0ac69", stats: { PAC: 74, SHO: 79, PAS: 85, DRI: 91, DEF: 41, PHY: 67 } }, backup: { name: "سافينيو", rating: 80, pos: "RW", club: "مانشستر سيتي", nation: "🇧🇷", num: 26, skin: "#d99b66" } },
+        { star: { name: "ديزيريه دويه", rating: 86, pos: "RW", club: "باريس سان جيرمان", nation: "🇫🇷", num: 14, skin: "#8d5524", stats: { PAC: 83, SHO: 81, PAS: 79, DRI: 90, DEF: 55, PHY: 80 } }, backup: { name: "إبراهيم مباي", rating: 76, pos: "RW", club: "باريس سان جيرمان", nation: "🇸🇳", num: 49, skin: "#8d5524" } },
+        { star: { name: "أنطوان سيمينيو", rating: 85, pos: "RW", club: "مانشستر سيتي", nation: "🇬🇭", num: 42, skin: "#8d5524", stats: { PAC: 82, SHO: 85, PAS: 79, DRI: 84, DEF: 46, PHY: 80 } }, backup: { name: "جاك غريليش", rating: 82, pos: "RW", club: "مانشستر سيتي", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 10, skin: "#f1c27d" } },
+        { star: { name: "براين مبيومو", rating: 84, pos: "RW", club: "مانشستر يونايتد", nation: "🇨🇲", num: 19, skin: "#8d5524", stats: { PAC: 89, SHO: 83, PAS: 78, DRI: 86, DEF: 49, PHY: 75 } }, backup: { name: "عماد ديالو", rating: 79, pos: "RW", club: "مانشستر يونايتد", nation: "🇨🇮", num: 16, skin: "#8d5524" } },
+        { star: { name: "يان ديوماندي", rating: 84, pos: "RW", club: "ريال مدريد", nation: "🇨🇮", num: 19, skin: "#8d5524", stats: { PAC: 93, SHO: 77, PAS: 75, DRI: 87, DEF: 47, PHY: 70 } }, backup: { name: "إبراهيم دياز", rating: 81, pos: "RW", club: "ريال مدريد", nation: "🇲🇦", num: 21, skin: "#d99b66" } },
+        { star: { name: "جون ماكغين", rating: 83, pos: "RW", club: "أستون فيلا", nation: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", num: 7, skin: "#f1c27d", stats: { PAC: 69, SHO: 80, PAS: 81, DRI: 82, DEF: 78, PHY: 84 } }, backup: { name: "إيميليانو بوينديا", rating: 80, pos: "RW", club: "أستون فيلا", nation: "🇦🇷", num: 10, skin: "#e0ac69" } },
+        { star: { name: "فيل فودين", rating: 84, pos: "RW", club: "مانشستر سيتي", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 47, skin: "#f1c27d", hair: "#d4af37", stats: { PAC: 77, SHO: 82, PAS: 82, DRI: 88, DEF: 57, PHY: 53 } }, backup: { name: "كلاوديو إتشيفيري", rating: 73, pos: "RW", club: "مانشستر سيتي", nation: "🇦🇷", num: 19, skin: "#e0ac69" } }
+      ],
+
+      LW: [
+        { star: { name: "فينيسيوس جونيور", rating: 89, pos: "LW", club: "ريال مدريد", nation: "🇧🇷", num: 7, skin: "#8d5524", stats: { PAC: 93, SHO: 85, PAS: 80, DRI: 91, DEF: 31, PHY: 71 } }, backup: { name: "أردا غولر", rating: 83, pos: "LW", club: "ريال مدريد", nation: "🇹🇷", num: 15, skin: "#f1c27d" } },
+        { star: { name: "خفيتشا كفاراتسخيليا", rating: 89, pos: "LW", club: "باريس سان جيرمان", nation: "🇬🇪", num: 7, skin: "#e0ac69", stats: { PAC: 86, SHO: 85, PAS: 84, DRI: 90, DEF: 59, PHY: 81 } }, backup: { name: "ميكا غودتس", rating: 78, pos: "LW", club: "باريس سان جيرمان", nation: "🇧🇪", num: 20, skin: "#f1c27d" } },
+        { star: { name: "رافينيا دياز", rating: 88, pos: "LW", club: "برشلونة", nation: "🇧🇷", num: 11, skin: "#c68642", stats: { PAC: 91, SHO: 86, PAS: 85, DRI: 87, DEF: 54, PHY: 76 } }, backup: { name: "أنتوني غوردون", rating: 82, pos: "LW", club: "برشلونة", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 18, skin: "#f1c27d" } },
+        { star: { name: "لويس دياز", rating: 88, pos: "LW", club: "بايرن ميونخ", nation: "🇨🇴", num: 14, skin: "#c68642", stats: { PAC: 82, SHO: 82, PAS: 83, DRI: 87, DEF: 44, PHY: 74 } }, backup: { name: "برايان ثاراغوزا", rating: 77, pos: "LW", club: "بايرن ميونخ", nation: "🇪🇸", num: 19, skin: "#e0ac69" } },
+        { star: { name: "برادلي باركولا", rating: 85, pos: "LW", club: "باريس سان جيرمان", nation: "🇫🇷", num: 29, skin: "#8d5524", stats: { PAC: 92, SHO: 76, PAS: 78, DRI: 84, DEF: 39, PHY: 67 } }, backup: { name: "ماغنيس أكليوش", rating: 81, pos: "LW", club: "باريس سان جيرمان", nation: "🇫🇷", num: 11, skin: "#8d5524" } },
+        { star: { name: "جيريمي دوكو", rating: 84, pos: "LW", club: "مانشستر سيتي", nation: "🇧🇪", num: 11, skin: "#8d5524", stats: { PAC: 91, SHO: 75, PAS: 78, DRI: 88, DEF: 40, PHY: 72 } }, backup: { name: "عمر مرموش", rating: 82, pos: "LW", club: "مانشستر سيتي", nation: "🇪🇬", num: 7, skin: "#d99b66" } },
+        { star: { name: "رودريغو غوس", rating: 84, pos: "LW", club: "ريال مدريد", nation: "🇧🇷", num: 11, skin: "#c68642", stats: { PAC: 87, SHO: 77, PAS: 79, DRI: 87, DEF: 33, PHY: 63 } }, backup: { name: "إندريك فيليبي", rating: 79, pos: "LW", club: "ريال مدريد", nation: "🇧🇷", num: 16, skin: "#c68642" } },
+        { star: { name: "رافاييل لياو", rating: 83, pos: "LW", club: "إي سي ميلان", nation: "🇵🇹", num: 10, skin: "#8d5524", stats: { PAC: 93, SHO: 79, PAS: 79, DRI: 83, DEF: 30, PHY: 73 } }, backup: { name: "كريستيان بوليسيتش", rating: 83, pos: "LW", club: "إي سي ميلان", nation: "🇺🇸", num: 11, skin: "#f1c27d" } },
+        { star: { name: "ماركوس راشفورد", rating: 82, pos: "LW", club: "مانشستر يونايتد", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 14, skin: "#c68642", stats: { PAC: 92, SHO: 83, PAS: 78, DRI: 81, DEF: 33, PHY: 68 } }, backup: { name: "باتريك دورغو", rating: 78, pos: "LW", club: "مانشستر يونايتد", nation: "🇩🇰", num: 13, skin: "#f1c27d" } },
+        { star: { name: "كودي غاكبو", rating: 82, pos: "LW", club: "ليفربول", nation: "🇳🇱", num: 18, skin: "#e0ac69", stats: { PAC: 77, SHO: 83, PAS: 80, DRI: 81, DEF: 47, PHY: 74 } }, backup: { name: "فيديريكو كييزا", rating: 80, pos: "LW", club: "ليفربول", nation: "🇮🇹", num: 14, skin: "#f1c27d" } }
+      ],
+
+      FWD: [
+        { star: { name: "كيليان مبابي", rating: 91, pos: "FWD", club: "ريال مدريد", nation: "🇫🇷", num: 10, skin: "#8d5524", stats: { PAC: 96, SHO: 91, PAS: 80, DRI: 92, DEF: 29, PHY: 76 } }, backup: { name: "غونسالو راموس", rating: 80, pos: "FWD", club: "إي سي ميلان", nation: "🇵🇹", num: 9, skin: "#e0ac69" } },
+        { star: { name: "إيرلينغ هالاند", rating: 91, pos: "FWD", club: "مانشستر سيتي", nation: "🇳🇴", num: 9, skin: "#f1c27d", hair: "#d4af37", stats: { PAC: 87, SHO: 92, PAS: 71, DRI: 80, DEF: 47, PHY: 89 } }, backup: { name: "بنيامين شيشكو", rating: 82, pos: "FWD", club: "مانشستر يونايتد", nation: "🇸🇮", num: 30, skin: "#f1c27d" } },
+        { star: { name: "هاري كين", rating: 90, pos: "FWD", club: "بايرن ميونخ", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 9, skin: "#f1c27d", stats: { PAC: 62, SHO: 94, PAS: 83, DRI: 82, DEF: 49, PHY: 83 } }, backup: { name: "ماتيس تيل", rating: 78, pos: "FWD", club: "توتنهام", nation: "🇫🇷", num: 11, skin: "#8d5524" } },
+        { star: { name: "ليونيل ميسي", rating: 89, pos: "FWD", club: "إنتر ميامي", nation: "🇦🇷", num: 10, skin: "#e0ac69", stats: { PAC: 76, SHO: 87, PAS: 89, DRI: 90, DEF: 33, PHY: 63 } }, backup: { name: "كريم بنزيما", rating: 82, pos: "FWD", club: "الهلال", nation: "🇫🇷", num: 9, skin: "#e0ac69" } },
+        { star: { name: "لاوتارو مارتينيز", rating: 87, pos: "FWD", club: "إنتر ميلان", nation: "🇦🇷", num: 10, skin: "#e0ac69", stats: { PAC: 80, SHO: 88, PAS: 76, DRI: 85, DEF: 51, PHY: 74 } }, backup: { name: "فرانشيسكو بيو إسبوزيتو", rating: 77, pos: "FWD", club: "إنتر ميلان", nation: "🇮🇹", num: 94, skin: "#f1c27d" } },
+        { star: { name: "ألكسندر إيزاك", rating: 86, pos: "FWD", club: "ليفربول", nation: "🇸🇪", num: 9, skin: "#f1c27d", stats: { PAC: 81, SHO: 87, PAS: 72, DRI: 82, DEF: 39, PHY: 72 } }, backup: { name: "هوغو إيكيتيكي", rating: 85, pos: "FWD", club: "ليفربول", nation: "🇫🇷", num: 22, skin: "#d99b66" } },
+        { star: { name: "فيكتور يوكيريس", rating: 86, pos: "FWD", club: "أرسنال", nation: "🇸🇪", num: 14, skin: "#f1c27d", stats: { PAC: 81, SHO: 87, PAS: 72, DRI: 78, DEF: 44, PHY: 87 } }, backup: { name: "غابرييل جيسوس", rating: 79, pos: "FWD", club: "أرسنال", nation: "🇧🇷", num: 9, skin: "#c68642" } },
+        { star: { name: "جوليان ألفاريز", rating: 86, pos: "FWD", club: "أتلتيكو مدريد", nation: "🇦🇷", num: 19, skin: "#e0ac69", stats: { PAC: 86, SHO: 86, PAS: 82, DRI: 87, DEF: 58, PHY: 77 } }, backup: { name: "ألكسندر سورلوث", rating: 83, pos: "FWD", club: "أتلتيكو مدريد", nation: "🇳🇴", num: 9, skin: "#f1c27d" } },
+        { star: { name: "ماركوس تورام", rating: 85, pos: "FWD", club: "إنتر ميلان", nation: "🇫🇷", num: 9, skin: "#8d5524", stats: { PAC: 86, SHO: 83, PAS: 75, DRI: 81, DEF: 50, PHY: 81 } }, backup: { name: "يوان بوني", rating: 78, pos: "FWD", club: "إنتر ميلان", nation: "🇨🇮", num: 13, skin: "#8d5524" } },
+        { star: { name: "كريستيانو رونالدو", rating: 84, pos: "FWD", club: "النصر", nation: "🇵🇹", num: 7, skin: "#e0ac69", stats: { PAC: 67, SHO: 88, PAS: 75, DRI: 78, DEF: 33, PHY: 75 } }, backup: { name: "جواو فيليكس", rating: 83, pos: "FWD", club: "النصر", nation: "🇵🇹", num: 79, skin: "#e0ac69" } },
+        { star: { name: "سيرهو غيراسي", rating: 85, pos: "FWD", club: "بوروسيا دورتموند", nation: "🇬🇳", num: 9, skin: "#8d5524", stats: { PAC: 72, SHO: 85, PAS: 75, DRI: 81, DEF: 45, PHY: 83 } }, backup: { name: "فابيو سيلفا", rating: 78, pos: "FWD", club: "بوروسيا دورتموند", nation: "🇵🇹", num: 17, skin: "#e0ac69" } },
+        { star: { name: "أولي واتكينز", rating: 83, pos: "FWD", club: "أستون فيلا", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 11, skin: "#c68642", stats: { PAC: 78, SHO: 82, PAS: 72, DRI: 78, DEF: 51, PHY: 76 } }, backup: { name: "داني ويلبيك", rating: 80, pos: "FWD", club: "تشيلسي", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 18, skin: "#c68642" } },
+        { star: { name: "دوني مالين", rating: 83, pos: "FWD", club: "روما", nation: "🇳🇱", num: 14, skin: "#c68642", stats: { PAC: 86, SHO: 83, PAS: 73, DRI: 85, DEF: 38, PHY: 68 } }, backup: { name: "يوسف النصيري", rating: 80, pos: "FWD", club: "الاتحاد", nation: "🇲🇦", num: 19, skin: "#d99b66" } },
+        { star: { name: "إيفان توني", rating: 83, pos: "FWD", club: "الأهلي", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 99, skin: "#f1c27d", stats: { PAC: 75, SHO: 84, PAS: 71, DRI: 77, DEF: 52, PHY: 84 } }, backup: { name: "فانغيليس بافليديس", rating: 82, pos: "FWD", club: "بنفيكا", nation: "🇬🇷", num: 14, skin: "#f1c27d" } },
+        { star: { name: "جواو بيدرو", rating: 83, pos: "FWD", club: "تشيلسي", nation: "🇧🇷", num: 20, skin: "#d99b66", stats: { PAC: 77, SHO: 83, PAS: 74, DRI: 84, DEF: 38, PHY: 74 } }, backup: { name: "ليام ديلاب", rating: 77, pos: "FWD", club: "تشيلسي", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 19, skin: "#f1c27d" } },
+        { star: { name: "باتريك شيك", rating: 83, pos: "FWD", club: "باير ليفركوزن", nation: "🇨🇿", num: 14, skin: "#f1c27d", stats: { PAC: 70, SHO: 83, PAS: 71, DRI: 81, DEF: 38, PHY: 78 } }, backup: { name: "فيكتور بونيفاس", rating: 76, pos: "FWD", club: "باير ليفركوزن", nation: "🇳🇬", num: 22, skin: "#8d5524" } }
+      ],
+
+      JOKER: {
+        trash: [
+          { name: "نيكولاس جاكسون", rating: 79, pos: "ST", club: "تشيلسي", nation: "🇸🇳", num: 15, skin: "#8d5524" },
+          { name: "ريتشارليسون", rating: 78, pos: "ST", club: "توتنهام", nation: "🇧🇷", num: 9, skin: "#d99b66" },
+          { name: "جوشوا زيركزي", rating: 77, pos: "ST", club: "مانشستر يونايتد", nation: "🇳🇱", num: 11, skin: "#e0ac69" },
+          { name: "ماسون ماونت", rating: 78, pos: "CAM", club: "مانشستر يونايتد", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 7, skin: "#f1c27d" },
+          { name: "لوك شو", rating: 79, pos: "LB", club: "مانشستر يونايتد", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 23, skin: "#f1c27d" }
+        ],
+        mid: [
+          { name: "عمر مرموش", rating: 82, pos: "LW", club: "مانشستر سيتي", nation: "🇪🇬", num: 7, skin: "#d99b66" },
+          { name: "كول بالمر", rating: 85, pos: "CAM", club: "تشيلسي", nation: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", num: 10, skin: "#e0ac69" },
+          { name: "إنزو فيرنانديز", rating: 86, pos: "CM", club: "تشيلسي", nation: "🇦🇷", num: 8, skin: "#e0ac69" },
+          { name: "سكوت ماكتوميناي", rating: 86, pos: "CM", club: "نابولي", nation: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", num: 8, skin: "#f1c27d" },
+          { name: "مويسيس كايسيدو", rating: 86, pos: "CDM", club: "تشيلسي", nation: "🇪🇨", num: 25, skin: "#d99b66" }
+        ],
+        premium: [
+          { name: 'دييغو مارادونا', rating: 95, pos: 'ICON', club: 'أساطير ICON', nation: '🇦🇷', num: 10, skin: '#d99b66' },
+          { name: 'بيليه (الجوهرة)', rating: 96, pos: 'ICON', club: 'أساطير ICON', nation: '🇧🇷', num: 10, skin: '#8d5524' },
+          { name: 'رونالدو الظاهرة R9', rating: 95, pos: 'ICON', club: 'أساطير ICON', nation: '🇧🇷', num: 9, skin: '#c68642' },
+          { name: 'زين الدين زيدان', rating: 94, pos: 'ICON', club: 'أساطير ICON', nation: '🇫🇷', num: 5, skin: '#e0ac69' },
+          { name: 'رونالدينيو', rating: 93, pos: 'ICON', club: 'أساطير ICON', nation: '🇧🇷', num: 10, skin: '#8d5524' },
+          { name: 'تييري هنري', rating: 93, pos: 'ICON', club: 'أساطير ICON', nation: '🇫🇷', num: 14, skin: '#8d5524' }
+        ]
+      }
+    };
+
+    /* ============================================================================
+       4. FORMATIONS CONFIG (5-A-SIDE vs 11-A-SIDE 4-3-3)
+    ============================================================================ */
+    const FORMATIONS = {
+      5: [
+        { pool: 'GK', code: 'GK', labelAr: 'حارس المرمى (GK)' },
+        { pool: 'CB', code: 'DEF', labelAr: 'المدافع (DEF)' },
+        { pool: 'MID', code: 'MID', labelAr: 'لاعب الوسط (MID)' },
+        { pool: 'FWD', code: 'FWD', labelAr: 'المهاجم (FWD)' }
+      ],
+      11: [
+        { pool: 'GK', code: 'GK', labelAr: 'حارس المرمى (GK)' },
+        { pool: 'RB', code: 'RB', labelAr: 'الظهير الأيمن (RB)' },
+        { pool: 'CB', code: 'CB1', labelAr: 'قلب الدفاع الأول (CB)' },
+        { pool: 'CB', code: 'CB2', labelAr: 'قلب الدفاع الثاني (CB)' },
+        { pool: 'LB', code: 'LB', labelAr: 'الظهير الأيسر (LB)' },
+        { pool: 'MID', code: 'CDM', labelAr: 'محور الوسط (CDM)' },
+        { pool: 'MID', code: 'CM1', labelAr: 'وسط أيمن (CM)' },
+        { pool: 'MID', code: 'CM2', labelAr: 'وسط أيسر (CM)' },
+        { pool: 'RW', code: 'RW', labelAr: 'الجناح الأيمن (RW)' },
+        { pool: 'LW', code: 'LW', labelAr: 'الجناح الأيسر (LW)' }
+      ]
+    };
+
+    let state = {
+      squadSize: 5, // 5 or 11
+      mode: 'ai',
+      difficulty: 'medium',
+      p1: { name: 'أنت (الكابتن)', coins: 0, squad: [] },
+      p2: { name: 'الكمبيوتر AI', coins: 0, squad: [] },
+      roundIdx: 0,
+      currentPair: null,
+      targetStatKey: null,
+      usedStatKeys: [],
+      isTiebreaker: false,
+      activeTurn: 1,
+      currentInputStr: '85',
+      p1Guess: null,
+      p2Guess: null,
+      jokerOpened: { p1: false, p2: false },
+      usedStarNames: new Set(),
+      timerSec: 0,
+      hintUsed: { 1: false, 2: false }
+    };
+
+    /* ============================================================================
+       5. LOBBY & SETUP HANDLERS
+    ============================================================================ */
+    function selectSquadSize(size) {
+      SoundFX.click();
+      state.squadSize = size;
+      document.getElementById('size5Btn').classList.toggle('active', size === 5);
+      document.getElementById('size11Btn').classList.toggle('active', size === 11);
+      updateLobbyJokerGuide();
+    }
+
+    function updateLobbyJokerGuide() {
+      const tiers = getJokerThresholds();
+      document.getElementById('lobbyJokerGuide').innerHTML = `
+        <div class="payout-item"><span>📦 صندوق TRASH</span><strong>0 – ${tiers.mid - 1} 🪙</strong></div>
+        <div class="payout-item"><span>💼 صندوق MID</span><strong>${tiers.mid} – ${tiers.premium - 1} 🪙</strong></div>
+        <div class="payout-item highlight"><span>👑 صندوق PREMIUM</span><strong style="color:var(--gold-primary);">${tiers.premium}+ 🪙</strong></div>
+      `;
+    }
+
+    function getJokerThresholds() {
+      return state.squadSize === 11 ? { mid: 25, premium: 50 } : { mid: 10, premium: 20 };
+    }
+
+    function selectGameMode(mode) {
+      SoundFX.click();
+      state.mode = mode;
+      document.getElementById('modeAI').classList.toggle('active', mode === 'ai');
+      document.getElementById('modePVP').classList.toggle('active', mode === 'pvp');
+      document.getElementById('aiDifficultyBox').classList.toggle('hidden', mode !== 'ai');
+      document.getElementById('inputP2Name').value = mode === 'ai' ? 'الكمبيوتر AI' : 'اللاعب الثاني';
+    }
+
+    function selectDifficulty(diff) {
+      SoundFX.click();
+      state.difficulty = diff;
+      ['easy', 'medium', 'hard'].forEach(d => {
+        const el = document.getElementById('diff' + d.charAt(0).toUpperCase() + d.slice(1));
+        el.classList.toggle('active', d === diff);
+      });
+    }
+
+    function startNewGame() {
+      SoundFX.reveal();
+      stopTimer();
+      clearInterval(matchTimer);
+      state.p1Perfects = 0;
+      const n1 = document.getElementById('inputP1Name').value.trim() || 'اللاعب 1';
+      const n2 = document.getElementById('inputP2Name').value.trim() || (state.mode === 'ai' ? 'الكمبيوتر AI' : 'اللاعب 2');
+
+      state.p1 = { name: n1, coins: 0, squad: [] };
+      state.p2 = { name: n2, coins: 0, squad: [] };
+      state.roundIdx = 0;
+      state.isTiebreaker = false;
+      state.jokerOpened = { p1: false, p2: false };
+      state.usedStarNames.clear();
+
+      document.getElementById('hdrP1Name').textContent = n1;
+      document.getElementById('hdrP2Name').textContent = n2;
+      updateHeaderCoins();
+
+      document.getElementById('headerScoreboard').classList.remove('hidden');
+      document.getElementById('btnViewSquads').classList.remove('hidden');
+
+      switchScreen('screenDraft');
+      setupRound(0, false);
+    }
+
+    function switchScreen(id) {
+      ['screenStart', 'screenDraft', 'screenJoker', 'screenMatch'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHeaderCoins() {
+      document.getElementById('hdrP1Coins').textContent = state.p1.coins;
+      document.getElementById('hdrP2Coins').textContent = state.p2.coins;
+    }
+
+    /* ============================================================================
+       6. DRAFT ROUNDS ENGINE
+    ============================================================================ */
+    function setupRound(roundIdx, isTiebreaker = false) {
+      state.roundIdx = roundIdx;
+      state.isTiebreaker = isTiebreaker;
+      state.activeTurn = 1;
+      state.p1Guess = null;
+      state.p2Guess = null;
+
+      const slots = FORMATIONS[state.squadSize];
+      const totalRounds = slots.length;
+      const slotObj = slots[roundIdx];
+
+      if (!isTiebreaker) {
+        state.usedStatKeys = [];
+        const pool = PLAYERS_DB[slotObj.pool];
+        let available = pool.filter(p => !state.usedStarNames.has(p.star.name));
+        if (available.length === 0) available = pool;
+        const chosen = available[Math.floor(Math.random() * available.length)];
+        state.usedStarNames.add(chosen.star.name);
+        state.currentPair = chosen;
+      }
+
+      const allStats = Object.keys(state.currentPair.star.stats);
+      const remStats = allStats.filter(k => !state.usedStatKeys.includes(k));
+      const statKey = remStats[Math.floor(Math.random() * remStats.length)];
+      state.targetStatKey = statKey;
+      state.usedStatKeys.push(statKey);
+
+      document.getElementById('roundBadge').textContent = `الجولة ${roundIdx + 1} من ${totalRounds}`;
+      document.getElementById('positionBadge').textContent = slotObj.labelAr;
+      document.getElementById('tiebreakerBadge').classList.toggle('hidden', !isTiebreaker);
+
+      // Render progress chips
+      const stepsHtml = slots.map((s, idx) => {
+        const cls = idx < roundIdx ? 'step-chip done' : (idx === roundIdx ? 'step-chip current' : 'step-chip');
+        return `<span class="${cls}">${s.code}</span>`;
+      }).join('') + `<span class="step-chip">🎩 JOK</span>`;
+      document.getElementById('stepsBar').innerHTML = stepsHtml;
+
+      // Render Star Card & SVG Portrait
+      const star = state.currentPair.star;
+      const backup = state.currentPair.backup;
+
+      document.getElementById('cardRating').textContent = star.rating;
+      document.getElementById('cardPos').textContent = slotObj.code;
+      document.getElementById('cardNation').textContent = star.nation;
+      document.getElementById('cardClub').textContent = star.club;
+      document.getElementById('cardAvatarBox').innerHTML = generatePlayerAvatarSVG(star, 120);
+      document.getElementById('cardName').textContent = star.name;
+
+      document.getElementById('targetStatAr').textContent = STAT_LABELS[statKey];
+      document.getElementById('targetStatEn').textContent = statKey;
+      document.getElementById('targetStatValue').textContent = '؟؟';
+
+      document.getElementById('backupAvatarSmall').innerHTML = generatePlayerAvatarSVG(backup, 42);
+      document.getElementById('backupName').textContent = `${backup.name} (${backup.rating})`;
+      document.getElementById('backupNation').textContent = backup.nation;
+
+      document.getElementById('privacyCurtain').classList.add('hidden');
+      document.getElementById('roundResultPanel').classList.add('hidden');
+      document.getElementById('guessInputPanel').classList.remove('hidden');
+      document.getElementById('activeGuesserTitle').textContent = `دور: ${state.p1.name}`;
+      state.hintUsed = { 1: false, 2: false };
+      resetHintUI();
+      setGuessValue(star.rating);
+      startTimer();
+      document.getElementById('starPlayerCard').classList.remove('pop');
+      void document.getElementById('starPlayerCard').offsetWidth;
+      document.getElementById('starPlayerCard').classList.add('pop');
+    }
+
+    function setGuessValue(val) {
+      const num = Math.max(1, Math.min(99, parseInt(val, 10) || 1));
+      state.currentInputStr = String(num);
+      document.getElementById('guessDisplayBox').textContent = state.currentInputStr;
+      document.getElementById('guessRangeSlider').value = num;
+    }
+
+    function adjustGuess(delta) {
+      SoundFX.click();
+      setGuessValue((parseInt(state.currentInputStr, 10) || 50) + delta);
+    }
+
+    function keypadPress(digit) {
+      SoundFX.click();
+      if (state.currentInputStr === '0' || state.currentInputStr.length >= 2) {
+        if (digit === '0') return;
+        state.currentInputStr = digit;
+      } else {
+        state.currentInputStr += digit;
+      }
+      const num = Math.max(1, Math.min(99, parseInt(state.currentInputStr, 10)));
+      state.currentInputStr = String(num);
+      document.getElementById('guessDisplayBox').textContent = state.currentInputStr;
+      document.getElementById('guessRangeSlider').value = num;
+    }
+
+    function keypadClear() {
+      SoundFX.click();
+      setGuessValue(1);
+    }
+
+    function keypadBackspace() {
+      SoundFX.click();
+      if (state.currentInputStr.length <= 1) setGuessValue(1);
+      else setGuessValue(state.currentInputStr.slice(0, -1));
+    }
+
+    function submitGuess() {
+      const val = parseInt(state.currentInputStr, 10);
+      if (isNaN(val) || val < 1 || val > 99) {
+        showToast('⚠️ أدخل رقماً بين 1 و 99');
+        return;
+      }
+      stopTimer();
+      SoundFX.click();
+
+      if (state.activeTurn === 1) {
+        state.p1Guess = val;
+        if (state.mode === 'ai') {
+          state.p2Guess = generateAIGuess(state.currentPair.star.stats[state.targetStatKey]);
+          evaluateRoundOutcome();
+        } else {
+          state.activeTurn = 2;
+          document.getElementById('guessInputPanel').classList.add('hidden');
+          document.getElementById('curtainPlayerName').textContent = state.p2.name;
+          document.getElementById('privacyCurtain').classList.remove('hidden');
+        }
+      } else {
+        state.p2Guess = val;
+        evaluateRoundOutcome();
+      }
+    }
+
+    function unlockPlayer2Input() {
+      SoundFX.click();
+      document.getElementById('privacyCurtain').classList.add('hidden');
+      document.getElementById('guessInputPanel').classList.remove('hidden');
+      document.getElementById('activeGuesserTitle').textContent = `دور: ${state.p2.name}`;
+      resetHintUI();
+      setGuessValue(state.currentPair.star.rating);
+      startTimer();
+    }
+
+    function generateAIGuess(actual) {
+      const spread = state.difficulty === 'easy' ? 11 : (state.difficulty === 'medium' ? 6 : 2);
+      const offset = Math.floor(Math.random() * (spread * 2 + 1)) - spread;
+      return Math.max(1, Math.min(99, actual + offset));
+    }
+
+    function calculateCoinsForDiff(diff) {
+      if (diff === 0) return 10;
+      if (diff === 1) return 7;
+      if (diff === 2) return 5;
+      if (diff === 3) return 3;
+      if (diff === 4) return 2;
+      if (diff === 5) return 1;
+      return 0;
+    }
+
+    function evaluateRoundOutcome() {
+      const actual = state.currentPair.star.stats[state.targetStatKey];
+      const diff1 = Math.abs(state.p1Guess - actual);
+      const diff2 = Math.abs(state.p2Guess - actual);
+
+      const coins1 = calculateCoinsForDiff(diff1);
+      const coins2 = calculateCoinsForDiff(diff2);
+      if (diff1 === 0) state.p1Perfects = (state.p1Perfects || 0) + 1;
+
+      state.p1.coins += coins1;
+      state.p2.coins += coins2;
+      updateHeaderCoins();
+
+      document.getElementById('targetStatValue').textContent = actual;
+      document.getElementById('guessInputPanel').classList.add('hidden');
+      document.getElementById('roundResultPanel').classList.remove('hidden');
+
+      document.getElementById('resStatName').textContent = `${STAT_LABELS[state.targetStatKey]} (${state.targetStatKey})`;
+      document.getElementById('resActualNumber').textContent = actual;
+
+      document.getElementById('resP1Name').textContent = state.p1.name;
+      document.getElementById('resP1Guess').textContent = state.p1Guess;
+      document.getElementById('resP1Diff').textContent = diff1 === 0 ? '0 (يا دوبك! 🤏)' : diff1;
+      document.getElementById('resP1CoinsWon').textContent = `+${coins1} 🪙`;
+
+      document.getElementById('resP2Name').textContent = state.p2.name;
+      document.getElementById('resP2Guess').textContent = state.p2Guess;
+      document.getElementById('resP2Diff').textContent = diff2 === 0 ? '0 (يا دوبك! 🤏)' : diff2;
+      document.getElementById('resP2CoinsWon').textContent = `+${coins2} 🪙`;
+
+      const star = state.currentPair.star;
+      const backup = state.currentPair.backup;
+      const slotCode = FORMATIONS[state.squadSize][state.roundIdx].code;
+
+      const p1Box = document.getElementById('p1ResBox');
+      const p2Box = document.getElementById('p2ResBox');
+      const p1Badge = document.getElementById('resP1Badge');
+      const p2Badge = document.getElementById('resP2Badge');
+      const headline = document.getElementById('resHeadline');
+      const nextBtn = document.getElementById('btnNextRound');
+
+      if (diff1 === diff2) {
+        SoundFX.tie();
+        headline.style.color = 'var(--gold-light)';
+        headline.textContent = `⚖️ تعادل في البعد (${diff1})! حصل كل لاعب على كوينزاته وسنكسر التعادل بطاقة أخرى لنفس النجم!`;
+        p1Box.className = 'res-player-card winner';
+        p2Box.className = 'res-player-card winner';
+        p1Badge.textContent = 'تعادل ⚖️';
+        p2Badge.textContent = 'تعادل ⚖️';
+        document.getElementById('resP1CardWon').textContent = 'كسر تعادل...';
+        document.getElementById('resP2CardWon').textContent = 'كسر تعادل...';
+        nextBtn.textContent = '🔥 ابدأ كسر التعادل الآن';
+        nextBtn.dataset.action = 'tiebreaker';
+      } else {
+        if (coins1 > 0 || coins2 > 0) SoundFX.coin();
+        else SoundFX.reveal();
+
+        const p1Wins = diff1 < diff2;
+        const winnerName = p1Wins ? state.p1.name : state.p2.name;
+        headline.style.color = 'var(--success)';
+        headline.textContent = `🏆 ${winnerName} الأقرب للرقم وفاز ببطاقة ${star.name}!`;
+
+        if (p1Wins) {
+          state.p1.squad.push({ ...star, slotCode, isStar: true });
+          state.p2.squad.push({ ...backup, slotCode, isStar: false });
+          p1Box.className = 'res-player-card winner';
+          p2Box.className = 'res-player-card';
+          p1Badge.className = 'badge-gold';
+          p1Badge.textContent = 'الفائز ⭐';
+          p2Badge.className = 'badge-pos';
+          p2Badge.textContent = 'البديل';
+          document.getElementById('resP1CardWon').textContent = `+ ${star.name} (${star.rating})`;
+          document.getElementById('resP2CardWon').textContent = `+ ${backup.name} (${backup.rating})`;
+        } else {
+          state.p2.squad.push({ ...star, slotCode, isStar: true });
+          state.p1.squad.push({ ...backup, slotCode, isStar: false });
+          p2Box.className = 'res-player-card winner';
+          p1Box.className = 'res-player-card';
+          p2Badge.className = 'badge-gold';
+          p2Badge.textContent = 'الفائز ⭐';
+          p1Badge.className = 'badge-pos';
+          p1Badge.textContent = 'البديل';
+          document.getElementById('resP1CardWon').textContent = `+ ${backup.name} (${backup.rating})`;
+          document.getElementById('resP2CardWon').textContent = `+ ${star.name} (${star.rating})`;
+        }
+
+        const totalRounds = FORMATIONS[state.squadSize].length;
+        if (state.roundIdx < totalRounds - 1) {
+          nextBtn.textContent = 'الجولة التالية ⬅️';
+          nextBtn.dataset.action = 'next';
+        } else {
+          nextBtn.textContent = 'الانتقال لمتجر صناديق الجوكر 🎩';
+          nextBtn.dataset.action = 'joker';
+        }
+      }
+    }
+
+    function proceedAfterResult() {
+      SoundFX.click();
+      const action = document.getElementById('btnNextRound').dataset.action;
+      if (action === 'tiebreaker') setupRound(state.roundIdx, true);
+      else if (action === 'next') setupRound(state.roundIdx + 1, false);
+      else if (action === 'joker') enterJokerShop();
+    }
+
+    /* ============================================================================
+       7. JOKER PACK SHOP
+    ============================================================================ */
+    function enterJokerShop() {
+      switchScreen('screenJoker');
+      const t = getJokerThresholds();
+
+      document.getElementById('jokerTiersShowcase').innerHTML = `
+        <div class="card-panel" style="text-align:center; border-color:#b45309;">
+          <div style="font-size:32px;">📦</div>
+          <strong style="color:#f59e0b; font-size:17px;">صندوق TRASH</strong>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">0 – ${t.mid - 1} كوينز 🪙</div>
+        </div>
+        <div class="card-panel" style="text-align:center; border-color:#94a3b8;">
+          <div style="font-size:32px;">💼</div>
+          <strong style="color:#e2e8f0; font-size:17px;">صندوق MID</strong>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">${t.mid} – ${t.premium - 1} كوين 🪙</div>
+        </div>
+        <div class="card-panel" style="text-align:center; border-color:var(--gold-primary);">
+          <div style="font-size:32px;">👑</div>
+          <strong style="color:var(--gold-light); font-size:17px;">صندوق PREMIUM</strong>
+          <div style="font-size:12px; color:var(--gold-light); margin-top:4px;">${t.premium}+ كوين 🪙</div>
+        </div>
+      `;
+
+      document.getElementById('jokerP1Name').textContent = state.p1.name;
+      document.getElementById('jokerP2Name').textContent = state.p2.name;
+      document.getElementById('jokerP1Coins').textContent = state.p1.coins;
+      document.getElementById('jokerP2Coins').textContent = state.p2.coins;
+
+      renderJokerButtons(1, state.p1.coins);
+      renderJokerButtons(2, state.p2.coins);
+
+      document.getElementById('jokerP1ActionArea').classList.remove('hidden');
+      document.getElementById('jokerP1ResultCard').classList.add('hidden');
+      document.getElementById('jokerP2ActionArea').classList.remove('hidden');
+      document.getElementById('jokerP2ResultCard').classList.add('hidden');
+      document.getElementById('startMatchWrapper').classList.add('hidden');
+
+      if (state.mode === 'ai') {
+        document.getElementById('jokerP2Buttons').innerHTML = `<p style="font-size:12px; color:var(--text-muted); padding:20px 0;">الكمبيوتر ينتظر فتح صندوقك أولاً...</p>`;
+      }
+    }
+
+    function getMaxEligibleTier(coins) {
+      const t = getJokerThresholds();
+      if (coins >= t.premium) return 'premium';
+      if (coins >= t.mid) return 'mid';
+      return 'trash';
+    }
+
+    function renderJokerButtons(playerNum, coins) {
+      const t = getJokerThresholds();
+      const tiers = [
+        { key: 'premium', label: `👑 فتح صندوق PREMIUM (${t.premium}+ 🪙)`, min: t.premium, cls: 'btn-gold' },
+        { key: 'mid', label: `💼 فتح صندوق MID (${t.mid}–${t.premium - 1} 🪙)`, min: t.mid, cls: 'btn-dark' },
+        { key: 'trash', label: `📦 فتح صندوق TRASH (0–${t.mid - 1} 🪙)`, min: 0, cls: 'btn-dark' }
+      ];
+
+      document.getElementById(`jokerP${playerNum}Buttons`).innerHTML = tiers.map(item => {
+        const unlocked = coins >= item.min;
+        if (!unlocked) {
+          return `<button class="btn-dark" disabled style="padding:11px; font-size:12px;">${item.label} 🔒</button>`;
+        }
+        return `<button class="${item.cls}" style="padding:12px; font-size:13px;" onclick="openJokerPack(${playerNum}, '${item.key}')">${item.label}</button>`;
+      }).join('');
+    }
+
+    function openJokerPack(playerNum, tierKey) {
+      if (playerNum === 1 && state.jokerOpened.p1) return;
+      if (playerNum === 2 && state.jokerOpened.p2) return;
+
+      SoundFX.coin();
+      const player = playerNum === 1 ? state.p1 : state.p2;
+      const pool = PLAYERS_DB.JOKER[tierKey];
+      const otherNames = (playerNum === 1 ? state.p2.squad : state.p1.squad).map(p => p.name);
+      let candidates = pool.filter(p => !otherNames.includes(p.name));
+      if (candidates.length === 0) candidates = pool;
+
+      const jokerCard = {
+        ...candidates[Math.floor(Math.random() * candidates.length)],
+        slotCode: state.squadSize === 11 ? 'ST' : 'JOKER',
+        isStar: tierKey !== 'trash',
+        isJoker: true
+      };
+      player.squad.push(jokerCard);
+
+      if (playerNum === 1) state.jokerOpened.p1 = true;
+      else state.jokerOpened.p2 = true;
+
+      const tierClass = tierKey === 'premium' ? 'icon-tier' : (tierKey === 'mid' ? 'mid-tier' : 'trash-tier');
+      document.getElementById(`jokerP${playerNum}ActionArea`).classList.add('hidden');
+      const resEl = document.getElementById(`jokerP${playerNum}ResultCard`);
+      resEl.classList.remove('hidden');
+      resEl.innerHTML = `
+        <div class="fut-shield ${tierClass}" style="max-width:220px; padding:14px;">
+          <div class="fut-top">
+            <div style="text-align:right;">
+              <div class="fut-ovr" style="font-size:28px;">${jokerCard.rating}</div>
+              <div class="fut-pos" style="font-size:11px;">${jokerCard.pos}</div>
+            </div>
+            <span class="fut-club-tag" style="font-size:10px;">${jokerCard.club}</span>
+          </div>
+          <div class="avatar-wrapper" style="width:90px; height:90px;">${generatePlayerAvatarSVG(jokerCard, 90)}</div>
+          <div class="fut-name" style="font-size:16px; margin-bottom:4px; padding-bottom:6px;">${jokerCard.name}</div>
+          <div style="font-size:16px;">${jokerCard.nation}</div>
+        </div>
+      `;
+
+      if (state.mode === 'ai' && playerNum === 1 && !state.jokerOpened.p2) {
+        const aiTier = getMaxEligibleTier(state.p2.coins);
+        setTimeout(() => openJokerPack(2, aiTier), 700);
+      }
+
+      if (state.jokerOpened.p1 && state.jokerOpened.p2) {
+        document.getElementById('startMatchWrapper').classList.remove('hidden');
+      }
+    }
+
+    /* ============================================================================
+       8. MATCH SIMULATION & DUAL PITCH RENDERING (5-A-SIDE & 11-A-SIDE 4-3-3)
+    ============================================================================ */
+    // كيميستري: لاعبون من نفس النادي (+0.4 لكل زوج إضافي) ونفس المنتخب (+0.15) — بحد أقصى +3
+    function calcChemistry(squad) {
+      const clubs = {}, nats = {};
+      squad.forEach(p => {
+        if (p.club && p.club !== 'أساطير ICON') clubs[p.club] = (clubs[p.club] || 0) + 1;
+        if (p.nation) nats[p.nation] = (nats[p.nation] || 0) + 1;
+      });
+      let c = 0;
+      Object.values(clubs).forEach(n => { if (n > 1) c += (n - 1) * 0.4; });
+      Object.values(nats).forEach(n => { if (n > 1) c += (n - 1) * 0.15; });
+      return Math.min(3, Math.round(c * 10) / 10);
+    }
+
+    function calculateSquadOvr(squad) {
+      if (!squad.length) return 80;
+      const avg = squad.reduce((acc, p) => acc + p.rating, 0) / squad.length;
+      return Math.round((avg + calcChemistry(squad)) * 10) / 10;
+    }
+
+    function goToMatchSimulation() {
+      SoundFX.whistle();
+      switchScreen('screenMatch');
+
+      const ovr1 = calculateSquadOvr(state.p1.squad);
+      const ovr2 = calculateSquadOvr(state.p2.squad);
+
+      document.getElementById('matchP1Name').textContent = state.p1.name;
+      document.getElementById('matchP2Name').textContent = state.p2.name;
+      document.getElementById('matchP1Ovr').textContent = ovr1;
+      document.getElementById('matchP2Ovr').textContent = ovr2;
+      document.getElementById('matchP1Goals').textContent = '0';
+      document.getElementById('matchP2Goals').textContent = '0';
+      document.getElementById('matchStatusPill').innerHTML = `⏱️ جاري محاكاة المباراة... <strong id="matchClock">1'</strong>`;
+      document.getElementById('matchWinnerBanner').classList.add('hidden');
+      document.getElementById('playAgainBar').classList.add('hidden');
+      document.getElementById('pitchModeLabel').textContent = state.squadSize === 11 ? '11 ضد 11 (4-3-3)' : '5 ضد 5';
+
+      renderPitchFormation(1, ovr1);
+      renderPitchFormation(2, ovr2);
+      run90MinuteSimulation(ovr1, ovr2);
+    }
+
+    function buildMiniPitchCard(p) {
+      const cls = p.isJoker ? 'mini-pitch-card joker' : (p.isStar ? 'mini-pitch-card' : 'mini-pitch-card backup');
+      return `
+        <div class="${cls}">
+          <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:900;">
+            <span style="color:var(--gold-light);">${p.rating}</span>
+            <span style="color:var(--text-muted);">${p.slotCode}</span>
+          </div>
+          <div style="width:42px; height:42px; margin:3px auto; border-radius:50%; overflow:hidden;">
+            ${generatePlayerAvatarSVG(p, 42)}
+          </div>
+          <div class="mini-card-name">${p.name}</div>
+        </div>
+      `;
+    }
+
+    function renderPitchFormation(playerNum, ovr) {
+      const player = playerNum === 1 ? state.p1 : state.p2;
+      document.getElementById(`pitchP${playerNum}Title`).textContent = `تشكيلة ${player.name}`;
+      document.getElementById(`pitchP${playerNum}Stats`).textContent = `القوة: ${ovr} | ⚡ كيميستري +${calcChemistry(player.squad)} | 🪙 ${player.coins}`;
+
+      const sq = player.squad;
+      const container = document.getElementById(`pitchP${playerNum}Formation`);
+
+      if (state.squadSize === 5) {
+        container.innerHTML = `<div class="pitch-line-row">${sq.map(buildMiniPitchCard).join('')}</div>`;
+      } else {
+        // 4-3-3 Lines: FWD (RW, ST/JOKER, LW) -> MID (CDM, CM1, CM2) -> DEF (RB, CB1, CB2, LB) -> GK
+        const gk = [sq[0]];
+        const def = [sq[1], sq[2], sq[3], sq[4]];
+        const mid = [sq[5], sq[6], sq[7]];
+        const fwd = [sq[8], sq[10], sq[9]]; // RW, ST(Joker), LW
+
+        container.innerHTML = `
+          <div class="pitch-line-row">${fwd.filter(Boolean).map(buildMiniPitchCard).join('')}</div>
+          <div class="pitch-line-row">${mid.filter(Boolean).map(buildMiniPitchCard).join('')}</div>
+          <div class="pitch-line-row">${def.filter(Boolean).map(buildMiniPitchCard).join('')}</div>
+          <div class="pitch-line-row">${gk.filter(Boolean).map(buildMiniPitchCard).join('')}</div>
+        `;
+      }
+    }
+
+    function pickScorer(squad) {
+      const weights = squad.map(p => {
+        if (['FWD', 'RW', 'LW', 'ST', 'JOKER'].includes(p.slotCode)) return 45 + (p.rating - 75);
+        if (['MID', 'CM1', 'CM2', 'CDM'].includes(p.slotCode)) return 26 + (p.rating - 75);
+        if (['DEF', 'RB', 'LB', 'CB1', 'CB2'].includes(p.slotCode)) return 10;
+        return 1;
+      });
+      const sum = weights.reduce((a, b) => a + b, 0);
+      let r = Math.random() * sum;
+      for (let i = 0; i < squad.length; i++) {
+        if (r < weights[i]) return squad[i];
+        r -= weights[i];
+      }
+      return squad[squad.length - 1];
+    }
+
+    let matchTimer = null;
+    let lastResultText = '';
+
+    function addFeedRow(html, cls = '') {
+      const row = document.createElement('div');
+      row.className = `feed-item ${cls}`;
+      row.innerHTML = html;
+      document.getElementById('matchEventsFeed').prepend(row);
+    }
+
+    function run90MinuteSimulation(ovr1, ovr2) {
+      clearInterval(matchTimer);
+      const feed = document.getElementById('matchEventsFeed');
+      feed.innerHTML = '';
+      addFeedRow(`<span>⚽ صافرة البداية! انطلاق القمة الكروية</span><strong style="color:var(--gold-primary);">1'</strong>`);
+
+      const p1Prob = Math.max(0.24, Math.min(0.76, 0.5 + (ovr1 - ovr2) * 0.05));
+      const totalGoals = Math.floor(Math.random() * 5) + 3;
+      const statsMap = {};
+      [...state.p1.squad, ...state.p2.squad].forEach(p => {
+        statsMap[p.name] = { player: p, goals: 0, assists: 0, score: p.rating * 0.1 };
+      });
+
+      const events = [];
+      const usedMins = new Set([1, 45, 90]);
+      for (let i = 0; i < totalGoals; i++) {
+        let m = Math.floor(Math.random() * 85) + 3;
+        while (usedMins.has(m)) m = Math.floor(Math.random() * 85) + 3;
+        usedMins.add(m);
+
+        const isP1 = Math.random() < p1Prob;
+        const sq = isP1 ? state.p1.squad : state.p2.squad;
+        const scorer = pickScorer(sq);
+        let assister = pickScorer(sq);
+        if (assister.name === scorer.name) assister = sq[Math.min(2, sq.length - 1)];
+
+        statsMap[scorer.name].goals++;
+        statsMap[scorer.name].score += 4.5;
+        if (assister && assister.name !== scorer.name) {
+          statsMap[assister.name].assists++;
+          statsMap[assister.name].score += 2.2;
+        }
+        events.push({ min: m, team: isP1 ? 1 : 2, scorer, assister: assister.name !== scorer.name ? assister : null });
+      }
+      events.sort((a, b) => a.min - b.min);
+
+      let g1 = 0, g2 = 0, idx = 0, curMin = 1, halfShown = false;
+      matchTimer = setInterval(() => {
+        curMin += 3;
+        const clock = document.getElementById('matchClock');
+        if (clock) clock.textContent = `${Math.min(90, curMin)}'`;
+
+        if (!halfShown && curMin >= 45) {
+          halfShown = true;
+          addFeedRow(`<span>⏸️ نهاية الشوط الأول ${g1} - ${g2}</span><strong style="color:var(--gold-primary);">45'</strong>`);
+        }
+
+        while (idx < events.length && events[idx].min <= curMin) {
+          const ev = events[idx];
+          if (ev.team === 1) { g1++; document.getElementById('matchP1Goals').textContent = g1; }
+          else { g2++; document.getElementById('matchP2Goals').textContent = g2; }
+
+          SoundFX.goal();
+          const tName = ev.team === 1 ? state.p1.name : state.p2.name;
+          addFeedRow(`
+            <div>
+              <strong>⚽ هدف! ${ev.scorer.name}</strong>
+              ${ev.assister ? `<div style="font-size:11px; color:var(--text-muted);">صناعة: ${ev.assister.name}</div>` : ''}
+            </div>
+            <div style="text-align:left;">
+              <strong style="color:var(--gold-primary); display:block;">${ev.min}'</strong>
+              <span style="font-size:10px; color:var(--text-muted);">${tName}</span>
+            </div>`, ev.team === 1 ? 'goal-p1' : 'goal-p2');
+          idx++;
+        }
+
+        if (curMin >= 90) {
+          clearInterval(matchTimer);
+          SoundFX.whistle();
+          document.getElementById('matchStatusPill').innerHTML = `🏁 نهاية الوقت الأصلي (90')`;
+          if (g1 === g2) runPenaltyShootout(g1, g2, statsMap);
+          else finishMatch(g1, g2, null, statsMap);
+        }
+      }, 220);
+    }
+
+    function runPenaltyShootout(g1, g2, statsMap) {
+      addFeedRow(`<strong style="color:var(--gold-light);">🥅 تعادل ${g1}-${g2}! نذهب إلى ركلات الترجيح</strong>`);
+      const k1 = [...state.p1.squad].sort((a, b) => b.rating - a.rating);
+      const k2 = [...state.p2.squad].sort((a, b) => b.rating - a.rating);
+      let s1 = 0, s2 = 0, t1 = 0, t2 = 0, turn = 1;
+
+      function step() {
+        const sq = turn === 1 ? k1 : k2;
+        const taken = turn === 1 ? t1 : t2;
+        const shooter = sq[taken % sq.length];
+        const scored = Math.random() < Math.max(0.55, Math.min(0.9, 0.72 + (shooter.rating - 85) * 0.01));
+        if (turn === 1) { t1++; if (scored) s1++; } else { t2++; if (scored) s2++; }
+
+        if (scored) SoundFX.goal(); else SoundFX.tie();
+        addFeedRow(`<span>${scored ? '✅ سجّل' : '❌ أضاع'} ${shooter.name}</span><strong>${s1} - ${s2}</strong>`, scored ? 'pen-goal' : 'pen-miss');
+        document.getElementById('matchStatusPill').innerHTML = `🥅 ركلات الترجيح: <strong>${s1} - ${s2}</strong>`;
+
+        const rem1 = Math.max(0, 5 - t1), rem2 = Math.max(0, 5 - t2);
+        let over;
+        if (t1 < 5 || t2 < 5) over = s1 > s2 + rem2 || s2 > s1 + rem1;
+        else over = t1 === t2 && s1 !== s2;
+        if (!over && t1 + t2 >= 30) { if (s1 === s2) s1++; over = true; }
+
+        turn = turn === 1 ? 2 : 1;
+        if (over) finishMatch(g1, g2, { s1, s2 }, statsMap);
+        else setTimeout(step, 650);
+      }
+      setTimeout(step, 700);
+    }
+
+    function finishMatch(g1, g2, pens, statsMap) {
+      SoundFX.whistle();
+      document.getElementById('matchStatusPill').innerHTML = `🏁 نهاية المباراة`;
+
+      const motm = Object.values(statsMap).sort((a, b) => b.score - a.score)[0];
+      document.getElementById('motmName').textContent = `${motm.player.name} (${motm.player.rating})`;
+      document.getElementById('motmStats').textContent = `${motm.goals} أهداف • ${motm.assists} أسيست`;
+
+      const banner = document.getElementById('matchWinnerBanner');
+      const title = document.getElementById('matchWinnerTitle');
+      const sub = document.getElementById('matchWinnerSubtitle');
+      banner.classList.remove('hidden');
+
+      let outcome; // 'w' | 'd' | 'l' من منظور اللاعب الأول
+      if (pens) {
+        const p1Won = pens.s1 > pens.s2;
+        outcome = p1Won ? 'w' : 'l';
+        const winner = p1Won ? state.p1.name : state.p2.name;
+        title.textContent = `🏆 الفائز بركلات الترجيح: ${winner}!`;
+        sub.textContent = `انتهى الوقت الأصلي ${g1} - ${g2}، وحُسمت المباراة ${pens.s1} - ${pens.s2} بركلات الترجيح.`;
+      } else if (g1 > g2) {
+        outcome = 'w';
+        title.textContent = `🏆 الفائز: ${state.p1.name}!`;
+        sub.textContent = `انتصار مستحق بنتيجة ${g1} - ${g2}!`;
+      } else {
+        outcome = 'l';
+        title.textContent = `🏆 الفائز: ${state.p2.name}!`;
+        sub.textContent = `تفوق المنافس بنتيجة ${g2} - ${g1}!`;
+      }
+
+      lastResultText = `🤏 لعبة يا دوبك\n${state.p1.name} ${g1} - ${g2} ${state.p2.name}` +
+        (pens ? ` (ركلات الترجيح ${pens.s1} - ${pens.s2})` : '') +
+        `\n🪙 ${state.p1.coins} مقابل ${state.p2.coins} | 🤏 يا دوبك ×${state.p1Perfects || 0}\n🏅 رجل المباراة: ${motm.player.name}`;
+
+      if (state.mode === 'ai') {
+        const s = loadStats();
+        s.played++;
+        if (outcome === 'w') s.wins++; else s.losses++;
+        s.perfects += state.p1Perfects || 0;
+        s.bestCoins = Math.max(s.bestCoins, state.p1.coins);
+        saveStats(s);
+      }
+      document.getElementById('playAgainBar').classList.remove('hidden');
+      if (window.rashdyMatchEnd && state.mode === 'ai') rashdyMatchEnd({ result: outcome === 'w' ? 'win' : 'loss', gf: g1, ga: g2 });
+    }
+
+    function shareResult() {
+      SoundFX.click();
+      const text = lastResultText || 'لعبة يا دوبك 🤏';
+      const done = () => showToast('📋 تم نسخ النتيجة!');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => legacyCopy(text, done));
+      } else legacyCopy(text, done);
+    }
+
+    function legacyCopy(text, cb) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        cb();
+      } catch (e) { showToast('تعذّر النسخ'); }
+    }
+
+    /* ============================================================================
+       9. MODALS & NAVIGATION
+    ============================================================================ */
+    function toggleSquadDrawer(show) {
+      SoundFX.click();
+      const modal = document.getElementById('squadModal');
+      if (!show) { modal.classList.add('hidden'); return; }
+
+      const renderList = (player) => `
+        <div style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <strong style="color:var(--gold-light);">${player.name}</strong>
+            <span class="coin-badge">🪙 ${player.coins}</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            ${player.squad.length ? player.squad.map(buildMiniPitchCard).join('') : '<span style="font-size:12px; color:var(--text-muted);">لا يوجد لاعبون بعد</span>'}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('squadModalBody').innerHTML = renderList(state.p1) + renderList(state.p2);
+      modal.classList.remove('hidden');
+    }
+
+    function toggleRulesModal(show) {
+      SoundFX.click();
+      document.getElementById('rulesModal').classList.toggle('hidden', !show);
+    }
+
+    function returnToLobby() {
+      SoundFX.click();
+      stopTimer();
+      clearInterval(matchTimer);
+      renderStats();
+      document.getElementById('headerScoreboard').classList.add('hidden');
+      document.getElementById('btnViewSquads').classList.add('hidden');
+      switchScreen('screenStart');
+    }
+
+    function confirmReturnHome() {
+      if (!document.getElementById('screenStart').classList.contains('hidden')) return;
+      const matchDone = !document.getElementById('screenMatch').classList.contains('hidden') &&
+                        !document.getElementById('playAgainBar').classList.contains('hidden');
+      if (!matchDone && !confirm('الخروج للقائمة الرئيسية؟ سيضيع تقدّم المباراة الحالية.')) return;
+      returnToLobby();
+    }
+
+    /* ============================================================================
+       10. V2 FEATURES: TIMER • HINT • STATS • KEYBOARD
+    ============================================================================ */
+    let guessTimer = null;
+
+    function selectTimer(sec) {
+      SoundFX.click();
+      state.timerSec = sec;
+      [0, 15, 30].forEach(s => document.getElementById('timer' + s).classList.toggle('active', s === sec));
+    }
+
+    function stopTimer() {
+      clearInterval(guessTimer);
+      guessTimer = null;
+      const wrap = document.getElementById('timerBarWrap');
+      if (wrap) wrap.classList.add('hidden');
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (!state.timerSec) return;
+      const wrap = document.getElementById('timerBarWrap');
+      const bar = document.getElementById('timerBar');
+      wrap.classList.remove('hidden');
+      let remaining = state.timerSec;
+      const total = state.timerSec;
+      bar.style.width = '100%';
+      bar.style.backgroundColor = 'var(--success)';
+      guessTimer = setInterval(() => {
+        remaining -= 0.1;
+        const pct = Math.max(0, remaining / total);
+        bar.style.width = (pct * 100) + '%';
+        bar.style.backgroundColor = pct < 0.25 ? 'var(--danger)' : (pct < 0.5 ? 'var(--gold-primary)' : 'var(--success)');
+        if (remaining <= 0) {
+          stopTimer();
+          showToast('⏰ انتهى الوقت! تم تأكيد تخمينك الحالي');
+          submitGuess();
+        }
+      }, 100);
+    }
+
+    function resetHintUI() {
+      document.getElementById('hintText').textContent = '';
+      document.getElementById('btnHint').disabled = false;
+    }
+
+    function useHint() {
+      const turn = state.activeTurn;
+      if (state.hintUsed[turn]) return;
+      const player = turn === 1 ? state.p1 : state.p2;
+      if (player.coins < 2) { showToast('تحتاج 2 🪙 على الأقل لاستخدام التلميح'); return; }
+      player.coins -= 2;
+      updateHeaderCoins();
+      const actual = state.currentPair.star.stats[state.targetStatKey];
+      const width = 10;
+      const lo = Math.max(1, actual - Math.floor(Math.random() * (width + 1)));
+      const hi = Math.min(99, lo + width);
+      state.hintUsed[turn] = true;
+      document.getElementById('hintText').textContent = `💡 الرقم بين ${lo} و ${hi}`;
+      document.getElementById('btnHint').disabled = true;
+      SoundFX.coin();
+    }
+
+    /* ---- Persistent stats (localStorage, safe) ---- */
+    const STATS_KEY = 'yaDobakStats_v2';
+    const STATS_DEFAULT = { played: 0, wins: 0, losses: 0, perfects: 0, bestCoins: 0 };
+
+    function loadStats() {
+      try { return Object.assign({}, STATS_DEFAULT, JSON.parse(localStorage.getItem(STATS_KEY) || '{}')); }
+      catch (e) { return Object.assign({}, STATS_DEFAULT); }
+    }
+    function saveStats(s) {
+      try { localStorage.setItem(STATS_KEY, JSON.stringify(s)); } catch (e) { /* ignore */ }
+    }
+    function resetStats() {
+      if (!confirm('تصفير كل الإحصائيات؟')) return;
+      saveStats(Object.assign({}, STATS_DEFAULT));
+      renderStats();
+    }
+    function renderStats() {
+      const s = loadStats();
+      const tiles = [
+        ['🎮', 'مباريات', s.played], ['🏆', 'انتصارات', s.wins], ['💔', 'هزائم', s.losses],
+        ['🤏', 'يا دوبك!', s.perfects], ['🪙', 'أعلى كوينز', s.bestCoins],
+        ['📈', 'نسبة الفوز', s.played ? Math.round(s.wins / s.played * 100) + '%' : '—']
+      ];
+      document.getElementById('statsGrid').innerHTML = tiles.map(([ic, label, v]) =>
+        `<div class="stat-tile"><b>${v}</b><span>${ic} ${label}</span></div>`).join('');
+    }
+
+    /* ---- Keyboard support ---- */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['squadModal', 'rulesModal'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        return;
+      }
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' && e.target.type === 'text') return;
+      if (document.getElementById('screenDraft').classList.contains('hidden')) return;
+
+      const inputOpen = !document.getElementById('guessInputPanel').classList.contains('hidden');
+      const resultOpen = !document.getElementById('roundResultPanel').classList.contains('hidden');
+
+      if (inputOpen) {
+        if (/^[0-9]$/.test(e.key)) keypadPress(e.key);
+        else if (e.key === 'Backspace') keypadBackspace();
+        else if (e.key === 'Enter' && tag !== 'BUTTON') submitGuess();
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowRight') adjustGuess(1);
+        else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') adjustGuess(-1);
+      } else if (resultOpen && e.key === 'Enter' && tag !== 'BUTTON') {
+        proceedAfterResult();
+      }
+    });
+
+    // Initialize on load
+    updateLobbyJokerGuide();
+    renderStats();
+  </script>
+</body>
+</html>

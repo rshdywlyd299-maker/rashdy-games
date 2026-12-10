@@ -1,0 +1,3272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="stylesheet" href="/games/bridge.css">
+<script src="/rashdy-db.js?v=10"></script>
+<script src="/games/bridge.js?v=10"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حرب الجواسيس الكروية | Football Spy War</title>
+  <style>
+    :root {
+      --bg-950: #040c08;
+      --bg-900: #071710;
+      --bg-800: #0c2419;
+      --bg-700: #133626;
+      --surface: rgba(8, 22, 16, 0.9);
+      --surface-strong: rgba(11, 30, 22, 0.96);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-emerald: rgba(16, 185, 129, 0.35);
+      --border-amber: rgba(245, 158, 11, 0.42);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-dark: #059669;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --rose: #ef4444;
+      --rose-bright: #fb7185;
+      --sky: #38bdf8;
+      --indigo: #818cf8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-950);
+      color: var(--text-main);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.12), transparent 45%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(16, 185, 129, 0.025) 0px,
+          rgba(16, 185, 129, 0.025) 40px,
+          rgba(0, 0, 0, 0.16) 40px,
+          rgba(0, 0, 0, 0.16) 80px
+        );
+      line-height: 1.5;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button:not(:disabled) {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container-main {
+      width: 100%;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container-main {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .panel-emerald {
+      border-color: var(--border-emerald);
+    }
+
+    .panel-amber {
+      border-color: var(--border-amber);
+    }
+
+    /* الشريط العلوي */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 17, 12, 0.94);
+      border-bottom: 1px solid var(--border-emerald);
+      padding: 10px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      padding: 4px;
+      text-align: right;
+      color: var(--text-main);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), #0f766e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 20px;
+      }
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 11px;
+      color: var(--emerald-bright);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    /* شريط الحالة */
+    .status-strip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border-emerald);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .status-strip {
+        font-size: 13px;
+      }
+    }
+
+    .status-badge {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--emerald-bright);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .link-amber {
+      background: transparent;
+      border: none;
+      color: var(--amber-bright);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      padding: 4px;
+    }
+
+    .main-area {
+      padding-top: 16px;
+      padding-bottom: 92px;
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* شاشة الإعداد */
+    .setup-card {
+      padding: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .setup-card {
+        padding: 28px;
+      }
+    }
+
+    .setup-hero {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid var(--border-amber);
+      color: var(--amber-bright);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .setup-heading {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .setup-heading {
+        font-size: 34px;
+      }
+    }
+
+    .setup-heading span {
+      color: var(--emerald-bright);
+    }
+
+    .setup-desc {
+      margin: 0 auto;
+      max-width: 680px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .field-box {
+      background: rgba(4, 12, 8, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--emerald-bright);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--amber-bright);
+      font-weight: 700;
+    }
+
+    .text-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--emerald-bright);
+    }
+
+    .option-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .option-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .opt-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .opt-btn.active-emerald {
+      background: var(--emerald);
+      color: #04120b;
+      border-color: var(--emerald-bright);
+      font-weight: 900;
+    }
+
+    .opt-btn.active-amber {
+      background: var(--amber);
+      color: #160d01;
+      border-color: var(--amber-bright);
+      font-weight: 900;
+    }
+
+    .setup-footer {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .setup-footer {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), #0d9488);
+      color: #03110a;
+      border: 1px solid var(--emerald-bright);
+      border-radius: 16px;
+      padding: 13px 24px;
+      font-size: 15px;
+      font-weight: 900;
+      box-shadow: 0 10px 24px -8px rgba(16, 185, 129, 0.45);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #e11d48, #9f1239);
+      color: #ffffff;
+      border: 1px solid var(--rose-bright);
+      border-radius: 14px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 900;
+      transition: filter 0.14s ease;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #160c01;
+      border: 1px solid var(--amber-bright);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: var(--amber-bright);
+    }
+
+    /* شبكات اللاعبين */
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .players-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .players-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .players-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .player-card {
+      background: linear-gradient(160deg, #13291f 0%, #09150f 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: right;
+      color: var(--text-main);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .player-card.clickable:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald-bright);
+      box-shadow: 0 10px 20px -8px rgba(16, 185, 129, 0.35);
+    }
+
+    .player-card.is-spy-pick {
+      border-color: var(--amber-bright);
+      background: linear-gradient(160deg, #3b2306 0%, #190e02 100%);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+    }
+
+    .player-card.is-selected-elim {
+      border-color: var(--rose);
+      background: linear-gradient(160deg, #3a0f15 0%, #180508 100%);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.32);
+    }
+
+    .player-card.is-suspect-armed {
+      border-color: var(--amber-bright);
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.32);
+    }
+
+    .player-card.is-inspected-spy {
+      border-color: var(--rose-bright);
+    }
+
+    .player-card.is-inspected-innocent {
+      border-color: var(--sky);
+    }
+
+    .player-card.is-eliminated {
+      opacity: 0.34;
+      filter: grayscale(100%);
+      cursor: not-allowed;
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .card-rating {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .pos-tag {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+    }
+
+    .pos-GK { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .pos-DEF { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+    .pos-MID { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .pos-ATT { background: rgba(244, 63, 94, 0.18); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+
+    .card-hero-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .card-names {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-name-ar {
+      font-size: 13px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-name-en {
+      font-size: 10px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-meta {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 10px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card-meta-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    /* لوحة المهام التخريبية */
+    .sabotage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .sabotage-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .sabotage-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .sabotage-option {
+      background: rgba(4, 12, 8, 0.8);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: right;
+      color: var(--text-main);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .sabotage-option.selected {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--amber-bright);
+    }
+
+    /* شريط التصفية السفلي */
+    .elim-footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: rgba(6, 17, 12, 0.96);
+      border-top: 1px solid var(--border-emerald);
+      padding: 10px 14px;
+    }
+
+    .elim-footer-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* لوحة المباراة */
+    .scoreboard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .team-col {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .team-name {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .team-name {
+        font-size: 20px;
+      }
+    }
+
+    .score-box {
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 18px;
+      text-align: center;
+      min-width: 132px;
+    }
+
+    .score-digits {
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    @media (min-width: 640px) {
+      .score-digits {
+        font-size: 44px;
+      }
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .stats-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .poss-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+      display: flex;
+      margin-top: 6px;
+    }
+
+    .commentary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .comment-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.42);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .comment-item {
+        font-size: 13px;
+      }
+    }
+
+    .comment-item.ev-goal {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #d1fae5;
+    }
+
+    .comment-item.ev-sabotage {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #ffe4e6;
+    }
+
+    .comment-item.ev-clean {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(125, 211, 252, 0.35);
+      color: #e0f2fe;
+    }
+
+    /* النوافذ المنبثقة */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface-strong);
+      border: 1.5px solid var(--border-emerald);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      max-width: 92vw;
+    }
+
+    .toast-box.visible {
+      opacity: 1;
+    }
+
+    .toast-inner {
+      background: rgba(9, 25, 18, 0.98);
+      border: 1px solid var(--emerald-bright);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+  </style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/rashdy-db.js"></script>
+</head>
+<body>
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="container-main topbar-inner">
+      <button type="button" id="brandHomeBtn" class="brand-btn">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="#ffffff" stroke-width="2" />
+            <polygon points="12,7 16.5,10.5 14.8,16 9.2,16 7.5,10.5" fill="#ffffff" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">حرب الجواسيس الكروية</h1>
+          <p class="brand-sub">Football Spy War • 100% أوف لاين • تصفية إلى 5 • 5 ضد 5</p>
+        </div>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" id="openRulesBtn" class="btn-ghost">📜 القواعد</button>
+        <button type="button" id="toggleSoundBtn" class="btn-ghost" style="color: var(--emerald-bright);">🔊 الصوت: يعمل</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط الحالة الموحد -->
+  <div class="container-main">
+    <div class="status-strip">
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <span id="statusPhaseBadge" class="status-badge">الإعداد</span>
+        <span id="statusBannerText" style="color: var(--text-main); font-weight: 700;">
+          جاهز لبدء التحدي الكروي بدون إنترنت. اضبط إعداداتك واضغط «بدء التحدي».
+        </span>
+      </div>
+      <button type="button" id="resetToSetupBtn" class="link-amber">إعادة ضبط</button>
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container-main main-area">
+    <!-- 1. شاشة الإعداد -->
+    <section id="view-setup">
+      <div class="panel panel-emerald setup-card">
+        <div class="setup-hero">
+          <span class="pill-amber">⚽ استخبارات التشكيلات ومهام التخريب • وضع أوف لاين كامل</span>
+          <h2 class="setup-heading">حرب الجواسيس <span>الكروية</span></h2>
+          <p class="setup-desc">
+            ازرع جاسوساً في تشكيلة خصمك بمهمة تخريبية محددة، واستفد من تلميحك وكارت المشتبه به لتصفية فريقك إلى <strong>5 لاعبين</strong> قبل انطلاق مواجهة الـ 5 ضد 5.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="field-box">
+            <span class="field-label">نظام المواجهة</span>
+            <div class="option-row-2">
+              <button type="button" id="modeAiBtn" data-mode="AI" class="mode-option-btn opt-btn active-emerald">🤖 ضد الذكاء الاصطناعي</button>
+              <button type="button" id="modePvpBtn" data-mode="PVP" class="mode-option-btn opt-btn">👥 لاعبان (نفس الجهاز)</button>
+            </div>
+          </div>
+
+          <div class="field-box">
+            <label for="coach1NameInput" class="field-label">اسم المدرب الأول</label>
+            <input id="coach1NameInput" type="text" maxlength="22" value="الكابتن زياد" class="text-input" />
+          </div>
+
+          <div class="field-box">
+            <label for="coach2NameInput" class="field-label">اسم المدرب الثاني / الخصم</label>
+            <input id="coach2NameInput" type="text" maxlength="22" value="المدرب الذكي" class="text-input" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field-box">
+            <div class="field-label">
+              <span>عدد لاعبي التشكيلة</span>
+              <span class="field-hint">يُصفّى إلى 5</span>
+            </div>
+            <div class="option-row-2">
+              <button type="button" id="squad10Btn" data-squad-size="10" class="squad-size-btn opt-btn active-emerald">10 ← 5 لاعبين</button>
+              <button type="button" id="squad8Btn" data-squad-size="8" class="squad-size-btn opt-btn">8 ← 5 لاعبين</button>
+            </div>
+          </div>
+
+          <div class="field-box">
+            <div class="field-label">
+              <span>غموض التلميحات</span>
+              <span class="field-hint">حقيقية 100%</span>
+            </div>
+            <div class="option-row-3">
+              <button type="button" data-ambiguity="MEDIUM" class="ambiguity-btn opt-btn">متوسط</button>
+              <button type="button" data-ambiguity="HIGH" class="ambiguity-btn opt-btn active-amber">غامض</button>
+              <button type="button" data-ambiguity="EXTREME" class="ambiguity-btn opt-btn">شديد الغموض</button>
+            </div>
+          </div>
+
+          <div class="field-box">
+            <div class="field-label">
+              <span>المؤثرات الصوتية</span>
+              <span style="font-size: 11px; color: var(--text-dim);">Web Audio</span>
+            </div>
+            <button type="button" id="setupSoundToggleBtn" class="btn-ghost" style="width: 100%; padding: 10px;">
+              🔊 الصوت مفعّل
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="grid-template-columns: 1fr;">
+          <div class="field-box">
+            <div class="field-label">
+              <span>مصدر اللاعبين</span>
+              <span class="field-hint" id="poolHint"></span>
+            </div>
+            <div class="option-row-3">
+              <button type="button" data-pool="WORLD" class="pool-btn opt-btn">🌍 عالمي فقط</button>
+              <button type="button" data-pool="MIXED" class="pool-btn opt-btn active-emerald">⚽ عالمي + مصري</button>
+              <button type="button" data-pool="EGYPT" class="pool-btn opt-btn">🏟️ الدوري المصري فقط</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="setup-footer">
+          <div style="font-size: 12px; color: var(--text-muted);">
+            قاعدة بيانات محلية تضم <strong id="totalPlayersCount" style="color: var(--emerald-bright); font-weight: 900;">190+</strong> لاعب وأسطورة (منهم <strong id="egyptPoolCount" style="color: var(--amber-bright); font-weight: 900;">0</strong> لاعب مرتبط بالدوري المصري) في مراكز <strong style="color: var(--amber-bright);">GK / DEF / MID / ATT</strong>.
+          </div>
+          <button type="button" id="startChallengeBtn" class="btn-primary">
+            بدء التحدي ⚔️⚽
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. شاشة تمرير الجهاز السرية للاعبين -->
+    <section id="view-handoff" class="hidden" style="max-width: 520px; margin: 24px auto;">
+      <div class="panel panel-amber" style="padding: 24px; text-align: center;">
+        <div style="width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 16px; background: rgba(245, 158, 11, 0.16); border: 1px solid var(--border-amber); display: flex; align-items: center; justify-content: center; font-size: 26px;">
+          🔐
+        </div>
+        <div style="font-size: 11px; font-weight: 800; color: var(--amber-bright); margin-bottom: 4px;">
+          خطوة سرية • لا تكشف اختياراتك للخصم
+        </div>
+        <h2 id="handoffTitle" style="margin: 0 0 8px; font-size: 22px; font-weight: 900;">مرّر الجهاز</h2>
+        <p id="handoffDescription" style="margin: 0 0 18px; font-size: 13px; color: var(--text-muted);"></p>
+        <button type="button" id="handoffContinueBtn" class="btn-amber" style="width: 100%; padding: 13px; font-size: 14px;">
+          إظهار الشاشة السرية 👁️
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. شاشة زرع الجاسوس -->
+    <section id="view-plantSpy" class="hidden section-stack">
+      <div class="panel" style="padding: 18px; border-color: rgba(244, 63, 94, 0.35);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
+              <span style="background: rgba(244, 63, 94, 0.2); color: #fda4af; padding: 2px 9px; border-radius: 7px; font-size: 11px; font-weight: 900;">مرحلة زرع الجاسوس</span>
+              <span id="plantActorLabel" style="font-size: 12px; font-weight: 700; color: var(--text-muted);"></span>
+            </div>
+            <h2 style="margin: 0; font-size: 20px; font-weight: 900;">
+              اختر جاسوساً في تشكيلة <span id="plantTargetLabel" style="color: var(--amber-bright);">الخصم</span>
+            </h2>
+            <p style="margin: 4px 0 0; font-size: 12px; color: var(--text-muted);">
+              اختر لاعباً لزرعه كجاسوس، ويمكنك تعديل مهمته التخريبية قبل التأكيد.
+            </p>
+          </div>
+          <div id="plantStepIndicator" style="background: rgba(0, 0, 0, 0.45); border: 1px solid var(--border); padding: 8px 14px; border-radius: 12px; font-size: 12px; font-weight: 800; color: var(--amber-bright);">
+            1) اختر لاعباً من القائمة
+          </div>
+        </div>
+      </div>
+
+      <div id="sabotageBox" class="hidden panel panel-amber" style="padding: 18px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
+          <h3 style="margin: 0; font-size: 15px; font-weight: 900; color: var(--amber-bright);">
+            🎯 مهمة الجاسوس المختار: <span id="pickedSpyNameDisplay" style="color: #ffffff;"></span>
+          </h3>
+          <span style="font-size: 11px; color: var(--text-dim);">تُفعّل إذا بقي ضمن الخماسي النهائي</span>
+        </div>
+
+        <div id="sabotageOptionsList" class="sabotage-grid"></div>
+
+        <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+          <button type="button" id="confirmSpyPlantBtn" disabled class="btn-danger">
+            تأكيد زرع الجاسوس 🕵️‍♂️
+          </button>
+        </div>
+      </div>
+
+      <div id="plantOpponentGrid" class="players-grid"></div>
+    </section>
+
+    <!-- 4. شاشة التصفية وكارت المشتبه به -->
+    <section id="view-eliminate" class="hidden section-stack">
+      <div class="panel panel-emerald" style="padding: 16px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span id="elimCoachBadge" class="status-badge"></span>
+              <span id="elimRoundInfo" style="font-size: 12px; font-weight: 700; color: var(--text-dim);"></span>
+            </div>
+            <h2 style="margin: 4px 0 0; font-size: 19px; font-weight: 900;">
+              استبعد <span id="elimRequiredCountText" style="color: var(--rose-bright);">2</span> من تشكيلتك
+            </h2>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 14px; background: rgba(0, 0, 0, 0.5); border: 1px solid var(--border); padding: 8px 16px; border-radius: 14px; text-align: center;">
+            <div>
+              <div style="font-size: 10px; color: var(--text-dim);">المتاح الآن</div>
+              <div id="elimRemainingNow" style="font-size: 16px; font-weight: 900; color: var(--emerald-bright);">10</div>
+            </div>
+            <div style="width: 1px; height: 26px; background: var(--border);"></div>
+            <div>
+              <div style="font-size: 10px; color: var(--text-dim);">الهدف النهائي</div>
+              <div style="font-size: 16px; font-weight: 900; color: var(--amber-bright);">5</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="option-row-2" style="grid-template-columns: 1fr; gap: 10px; margin-top: 12px;">
+          <div style="display: grid; grid-template-columns: 1fr; gap: 10px;" class="elim-tools-grid">
+            <div style="background: rgba(49, 46, 129, 0.35); border: 1px solid rgba(129, 140, 248, 0.38); border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 22px; flex-shrink: 0;">💡</span>
+              <div>
+                <div style="font-size: 11px; font-weight: 900; color: #c7d2fe;">تلميح الجاسوس في تشكيلتك:</div>
+                <div id="elimClueDisplay" style="font-size: 13px; font-weight: 900; color: #ffffff; margin-top: 2px;"></div>
+              </div>
+            </div>
+
+            <div style="background: rgba(120, 53, 15, 0.32); border: 1px solid var(--border-amber); border-radius: 14px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 22px; flex-shrink: 0;">🔍</span>
+                <div>
+                  <div style="font-size: 13px; font-weight: 900; color: var(--amber-bright);">كارت المشتبه به</div>
+                  <div id="suspectCardSubtext" style="font-size: 11px; color: var(--text-muted);">متاح مرة واحدة</div>
+                </div>
+              </div>
+              <button type="button" id="toggleSuspectCardBtn" class="btn-amber" style="flex-shrink: 0;">
+                استخدام الكارت
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="suspectModeAlert" class="hidden" style="margin-top: 10px; background: rgba(245, 158, 11, 0.18); border: 1px solid var(--amber-bright); color: #fef3c7; border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <span>🔍 اضغط على لاعب متاح في تشكيلتك لفحصه: هل هو مشتبه به (جاسوس) أم غير مشتبه به؟</span>
+          <button type="button" id="cancelSuspectModeBtn" class="btn-ghost" style="padding: 4px 10px; font-size: 11px;">إلغاء</button>
+        </div>
+      </div>
+
+      <div id="elimSquadGrid" class="players-grid"></div>
+
+      <div class="elim-footer-bar">
+        <div class="elim-footer-inner">
+          <div style="font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+            <span style="color: var(--text-dim);">المحددون:</span>
+            <span id="elimSelectedSummary" style="font-weight: 800; color: var(--rose-bright); margin-right: 4px;">لا أحد</span>
+          </div>
+          <button type="button" id="confirmEliminationBtn" disabled class="btn-danger" style="flex-shrink: 0; padding: 10px 18px;">
+            تأكيد الاستبعاد (<span id="elimCounterBadge">0/2</span>)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. شاشة كشف الجواسيس ومباراة 5 ضد 5 والملخص -->
+    <section id="view-match" class="hidden section-stack">
+      <div id="spyRevealCard" class="panel panel-amber" style="padding: 20px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;">
+          <div>
+            <div style="font-size: 11px; font-weight: 800; color: var(--amber-bright);">كشف الاستخبارات قبل صافرة البداية</div>
+            <h2 style="margin: 2px 0 0; font-size: 20px; font-weight: 900;">موقف الجواسيس في التشكيلتين النهائيتين (5 ضد 5)</h2>
+          </div>
+          <button type="button" id="startSimMatchBtn" class="btn-primary">
+            انطلاق المباراة (90') ⚽
+          </button>
+        </div>
+        <div id="spyRevealGrid" class="grid-3" style="grid-template-columns: 1fr;"></div>
+      </div>
+
+      <div id="liveMatchBoard" class="hidden panel panel-emerald" style="padding: 20px;">
+        <div class="scoreboard-top">
+          <div class="team-col">
+            <h3 id="boardTeam1Name" class="team-name"></h3>
+            <div id="boardTeam1SpyTag" style="display: inline-block; margin-top: 4px; background: rgba(255,255,255,0.08); padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;"></div>
+          </div>
+
+          <div class="score-box">
+            <div id="boardMinuteTag" style="font-size: 12px; font-weight: 900; color: var(--amber-bright);">0'</div>
+            <div class="score-digits">
+              <span id="boardScore1">0</span> - <span id="boardScore2">0</span>
+            </div>
+            <div id="boardHalfTag" style="font-size: 11px; font-weight: 800; color: var(--emerald-bright);">في انتظار البداية</div>
+          </div>
+
+          <div class="team-col">
+            <h3 id="boardTeam2Name" class="team-name"></h3>
+            <div id="boardTeam2SpyTag" style="display: inline-block; margin-top: 4px; background: rgba(255,255,255,0.08); padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;"></div>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div style="display: flex; justify-content: space-between;">
+              <span id="statPoss1Val" style="color: var(--emerald-bright);">50%</span>
+              <span style="color: var(--text-muted);">الاستحواذ</span>
+              <span id="statPoss2Val" style="color: var(--amber-bright);">50%</span>
+            </div>
+            <div class="poss-bar">
+              <div id="statPoss1Bar" style="width: 50%; background: var(--emerald); height: 100%; transition: width 0.25s ease;"></div>
+              <div id="statPoss2Bar" style="width: 50%; background: var(--amber); height: 100%; transition: width 0.25s ease;"></div>
+            </div>
+          </div>
+
+          <div class="stat-box" style="display: flex; align-items: center; justify-content: space-between;">
+            <span id="statShots1Val" style="color: var(--emerald-bright); font-size: 15px;">0</span>
+            <span style="color: var(--text-muted);">التسديدات</span>
+            <span id="statShots2Val" style="color: var(--amber-bright); font-size: 15px;">0</span>
+          </div>
+
+          <div class="stat-box" style="display: flex; align-items: center; justify-content: space-between;">
+            <span id="statAcc1Val" style="color: var(--emerald-bright); font-size: 15px;">85%</span>
+            <span style="color: var(--text-muted);">دقة التمرير</span>
+            <span id="statAcc2Val" style="color: var(--amber-bright); font-size: 15px;">85%</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px;">
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <button type="button" id="matchPlayPauseBtn" class="btn-ghost">⏸️ إيقاف مؤقت</button>
+            <button type="button" data-speed="1" class="speed-btn opt-btn active-emerald" style="padding: 7px 11px;">1x</button>
+            <button type="button" data-speed="2" class="speed-btn opt-btn" style="padding: 7px 11px;">2x</button>
+            <button type="button" data-speed="4" class="speed-btn opt-btn" style="padding: 7px 11px;">4x</button>
+          </div>
+          <button type="button" id="matchFastForwardBtn" class="btn-amber">إنهاء المباراة فوراً ⏩</button>
+        </div>
+      </div>
+
+      <div id="matchCommentaryPanel" class="hidden panel" style="padding: 18px;">
+        <h4 style="margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 900;">
+          🎙️ أحداث المباراة وتأثير الجواسيس
+        </h4>
+        <div id="matchCommentaryList" class="commentary-list"></div>
+      </div>
+
+      <div id="matchSummaryPanel" class="hidden panel" style="padding: 22px; border: 2px solid var(--emerald-bright);">
+        <div style="text-align: center; margin-bottom: 16px;">
+          <div style="font-size: 42px;">🏆</div>
+          <h2 id="summaryWinnerTitle" style="margin: 4px 0 6px; font-size: 24px; font-weight: 900;"></h2>
+          <p id="summarySubtitle" style="margin: 0 auto; max-width: 680px; font-size: 13px; color: var(--text-muted);"></p>
+        </div>
+
+        <div id="summarySpyBreakdown" class="option-row-2" style="grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px;"></div>
+        <div id="summarySquadsBreakdown" class="option-row-2" style="grid-template-columns: 1fr; gap: 10px;"></div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px;">
+          <button type="button" id="exportPngBtn" class="btn-amber" style="padding: 12px 18px; font-size: 13px;">
+            تصدير بطاقة النتيجة PNG 📸
+          </button>
+          <button type="button" id="playAgainSameBtn" class="btn-primary">
+            تحدٍ جديد 🔄
+          </button>
+          <button type="button" id="backToSetupSummaryBtn" class="btn-ghost" style="padding: 12px 18px; font-size: 13px;">
+            الإعدادات ⚙️
+          </button>
+        </div>
+
+        <div id="pngFallbackPreviewWrap" class="hidden" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); text-align: center;">
+          <p style="margin: 0 0 8px; font-size: 12px; font-weight: 800; color: var(--amber-bright);">
+            معاينة بطاقة النتيجة (يمكنك حفظها بالضغط المطول أو النقر بزر الفأرة الأيمن):
+          </p>
+          <img id="pngFallbackImg" alt="بطاقة نتيجة المباراة" style="max-width: 100%; width: 560px; border-radius: 16px; border: 1px solid var(--border);" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة نتيجة كارت المشتبه به -->
+  <div id="suspectResultModal" class="hidden modal-backdrop">
+    <div id="suspectResultCard" class="modal-card" style="text-align: center;">
+      <div id="suspectResultIcon" style="width: 58px; height: 58px; margin: 0 auto 10px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 28px; background: rgba(255,255,255,0.08);">🔍</div>
+      <div style="font-size: 11px; font-weight: 800; color: var(--text-dim);">نتيجة كارت المشتبه به</div>
+      <h3 id="suspectResultPlayerName" style="margin: 4px 0 10px; font-size: 22px; font-weight: 900;"></h3>
+      <div id="suspectResultVerdict" style="padding: 10px 14px; border-radius: 14px; font-size: 15px; font-weight: 900; margin-bottom: 10px;"></div>
+      <p id="suspectResultText" style="margin: 0 0 16px; font-size: 13px; color: var(--text-muted);"></p>
+      <button type="button" id="closeSuspectResultBtn" class="btn-ghost" style="width: 100%; background: #ffffff; color: #050d09; padding: 11px;">
+        متابعة
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة القواعد -->
+  <div id="rulesModal" class="hidden modal-backdrop">
+    <div class="modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px;">
+        <h3 style="margin: 0; font-size: 17px; font-weight: 900;">📜 قواعد حرب الجواسيس الكروية</h3>
+        <button type="button" id="closeRulesBtn" class="btn-ghost" style="padding: 4px 10px;">✕</button>
+      </div>
+      <ul style="margin: 0 0 16px; padding-right: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-muted);">
+        <li><strong style="color: var(--emerald-bright);">التصفية إلى 5 لاعبين:</strong> يبدأ كل مدرب بـ 10 لاعبين (جولات 2 ثم 2 ثم 1) أو 8 لاعبين (جولات 1 ثم 1 ثم 1) ليصل كل طرف إلى 5 لاعبين.</li>
+        <li><strong style="color: var(--rose-bright);">زرع الجاسوس:</strong> يزرع كل مدرب جاسوساً في تشكيلة الخصم بمهمة تخريبية (الامتناع عن الأسيست، فقدان الكرة في الوسط، إضاعة فرصة محققة، تمريرات خاطئة، أو مخاطرة التمرير الخلفي).</li>
+        <li><strong style="color: #a5b4fc;">التلميح:</strong> تلميح صادق 100% مستمد من بيانات الجاسوس الفعلية ودرجة الغموض المختارة.</li>
+        <li><strong style="color: var(--amber-bright);">كارت المشتبه به:</strong> متاح مرة واحدة لكل مدرب لفحص لاعب وكشف هل هو مشتبه به أم غير مشتبه به.</li>
+      </ul>
+      <button type="button" id="okRulesBtn" class="btn-primary" style="width: 100%;">فهمت</button>
+    </div>
+  </div>
+
+  <!-- إشعار خفيف -->
+  <div id="toastBox" class="toast-box">
+    <div id="toastMsg" class="toast-inner"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // إضافة تخطيط عمودين للشاشات المتوسطة في أدوات التصفية وكشف الجواسيس
+      const styleSheet = document.createElement('style');
+      styleSheet.textContent = `
+        @media (min-width: 768px) {
+          .elim-tools-grid { grid-template-columns: 1.4fr 1fr !important; }
+          #spyRevealGrid { grid-template-columns: repeat(2, 1fr) !important; }
+          #summarySpyBreakdown { grid-template-columns: repeat(2, 1fr) !important; }
+          #summarySquadsBreakdown { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+      `;
+      document.head.appendChild(styleSheet);
+
+      // =====================================================================
+      // 1. مهام التخريب المتاحة للجواسيس
+      // =====================================================================
+      const SABOTAGE_MISSIONS = [
+        {
+          id: 'sab_no_assist',
+          type: 'no_assist',
+          label: 'الامتناع عن صناعة الأهداف',
+          desc: 'يرفض تمرير الكرة الحاسمة في الثلث الأخير ويفضّل التمرير للخلف.',
+          penalty: 2.2,
+        },
+        {
+          id: 'sab_turnover_mid',
+          type: 'turnover_mid',
+          label: 'فقدان الكرة في وسط الملعب',
+          desc: 'يفقد الكرة تحت ضغط بسيط في وسط الملعب ويمنح الخصم هجمة مرتدة.',
+          penalty: 2.5,
+        },
+        {
+          id: 'sab_miss_sitter',
+          type: 'miss_sitter',
+          label: 'إضاعة الفرص المحققة',
+          desc: 'يتباطأ أو يبالغ في التسديد أمام المرمى ويضيع فرصاً سهلة.',
+          penalty: 2.4,
+        },
+        {
+          id: 'sab_bad_pass',
+          type: 'bad_pass',
+          label: 'تمريرات خاطئة متكررة',
+          desc: 'يرسل تمريرات مقطوعة ترفع من خطورة هجمات الفريق المنافس.',
+          penalty: 2.0,
+        },
+        {
+          id: 'sab_backpass_risk',
+          type: 'backpass_risk',
+          label: 'مخاطرة التمرير الخلفي للخطر',
+          desc: 'يعيد الكرة بقوة أو دون انتباه نحو منطقة الجزاء تحت الضغط.',
+          penalty: 2.6,
+        },
+      ];
+
+      // =====================================================================
+      // 2. قاعدة بيانات 194 لاعباً وأسطورة في مراكز GK / DEF / MID / ATT
+      // =====================================================================
+      const RAW_PLAYERS = [
+        // --- حراس مرمى (GK - 24) ---
+        { id: 'courtois', name: 'تيبو كورتوا', nameEn: 'Thibaut Courtois', pos: 'GK', tier: 'Legend', rating: 91, clubs: ['جينك', 'أتلتيكو مدريد', 'تشيلسي', 'ريال مدريد'], leagues: ['إسبانيا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['لوكا مودريتش', 'توني كروس', 'فينيسيوس جونيور'], traits: ['shot_stopper'] },
+        { id: 'alisson', name: 'أليسون بيكر', nameEn: 'Alisson Becker', pos: 'GK', tier: 'Icon', rating: 90, clubs: ['إنترناسيونال', 'روما', 'ليفربول'], leagues: ['إيطاليا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 1, mates: ['فيرجيل فان دايك', 'محمد صلاح', 'نيمار'], traits: ['shot_stopper', 'playmaker'] },
+        { id: 'neuer', name: 'مانويل نوير', nameEn: 'Manuel Neuer', pos: 'GK', tier: 'Legend', rating: 92, clubs: ['شالكه', 'بايرن ميونخ'], leagues: ['ألمانيا'], ucl: true, wc: true, intlTrophies: 1, mates: ['توماس مولر', 'فيليب لام', 'توني كروس'], traits: ['shot_stopper', 'playmaker'] },
+        { id: 'terstegen', name: 'مارك أندريه تير شتيغن', nameEn: 'Marc-Andre ter Stegen', pos: 'GK', tier: 'Star', rating: 89, clubs: ['بوروسيا مونشنغلادباخ', 'برشلونة'], leagues: ['ألمانيا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['سيرجيو بوسكيتس', 'روبرت ليفاندوفسكي', 'بيدري'], traits: ['shot_stopper', 'playmaker'] },
+        { id: 'oblak', name: 'يان أوبلاك', nameEn: 'Jan Oblak', pos: 'GK', tier: 'Icon', rating: 89, clubs: ['بنفيكا', 'أتلتيكو مدريد'], leagues: ['البرتغال', 'إسبانيا'], ucl: false, wc: false, intlTrophies: 0, mates: ['دييغو غودين', 'أنطوان غريزمان', 'كوكي'], traits: ['shot_stopper'] },
+        { id: 'donnarumma', name: 'جانلويجي دوناروما', nameEn: 'Gianluigi Donnarumma', pos: 'GK', tier: 'Star', rating: 89, clubs: ['ميلان', 'باريس سان جيرمان'], leagues: ['إيطاليا', 'فرنسا'], ucl: false, wc: false, intlTrophies: 1, mates: ['كيليان مبابي', 'ماركينيوس', 'أشرف حكيمي'], traits: ['shot_stopper'] },
+        { id: 'martinez', name: 'إيميليانو مارتينيز', nameEn: 'Emiliano Martinez', pos: 'GK', tier: 'Star', rating: 87, clubs: ['أرسنال', 'أستون فيلا'], leagues: ['إنجلترا'], ucl: false, wc: true, intlTrophies: 3, mates: ['ليونيل ميسي', 'أليكسيس ماك أليستر', 'جوليان ألفاريز'], traits: ['shot_stopper'] },
+        { id: 'buffon', name: 'جانلويجي بوفون', nameEn: 'Gianluigi Buffon', pos: 'GK', tier: 'Legend', rating: 93, clubs: ['بارما', 'يوفنتوس', 'باريس سان جيرمان'], leagues: ['إيطاليا', 'فرنسا'], ucl: false, wc: true, intlTrophies: 1, mates: ['جورجيو كيليني', 'أندريا بيرلو', 'ليوناردو بونوتشي'], traits: ['shot_stopper'] },
+        { id: 'casillas', name: 'إيكر كاسياس', nameEn: 'Iker Casillas', pos: 'GK', tier: 'Legend', rating: 92, clubs: ['ريال مدريد', 'بورتو'], leagues: ['إسبانيا', 'البرتغال'], ucl: true, wc: true, intlTrophies: 3, mates: ['سيرجيو راموس', 'تشابي ألونسو', 'راؤول غونزاليس'], traits: ['shot_stopper'] },
+        { id: 'cech', name: 'بيتر تشيك', nameEn: 'Petr Cech', pos: 'GK', tier: 'Icon', rating: 90, clubs: ['رين', 'تشيلسي', 'أرسنال'], leagues: ['فرنسا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['جون تيري', 'فرانك لامبارد', 'ديدييه دروغبا'], traits: ['shot_stopper'] },
+        { id: 'vandersar', name: 'إدوين فان دير سار', nameEn: 'Edwin van der Sar', pos: 'GK', tier: 'Icon', rating: 90, clubs: ['أياكس', 'يوفنتوس', 'مانشستر يونايتد'], leagues: ['هولندا', 'إيطاليا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['ريو فيرديناند', 'بول سكولز', 'واين روني'], traits: ['shot_stopper', 'playmaker'] },
+        { id: 'schmeichel', name: 'بيتر شمايكل', nameEn: 'Peter Schmeichel', pos: 'GK', tier: 'Legend', rating: 91, clubs: ['بروندبي', 'مانشستر يونايتد', 'سبورتينغ لشبونة'], leagues: ['إنجلترا', 'البرتغال'], ucl: true, wc: false, intlTrophies: 1, mates: ['بول سكولز', 'ريان غيغز', 'إريك كانتونا'], traits: ['shot_stopper'] },
+        { id: 'kahn', name: 'أوليفر كان', nameEn: 'Oliver Kahn', pos: 'GK', tier: 'Legend', rating: 91, clubs: ['كارلسروه', 'بايرن ميونخ'], leagues: ['ألمانيا'], ucl: true, wc: false, intlTrophies: 1, mates: ['مايكل بالاك', 'لوسيو', 'بيكسنتي ليزارازو'], traits: ['shot_stopper'] },
+        { id: 'dida', name: 'ديدا', nameEn: 'Dida', pos: 'GK', tier: 'Icon', rating: 87, clubs: ['كروزيرو', 'ميلان'], leagues: ['إيطاليا'], ucl: true, wc: true, intlTrophies: 2, mates: ['باولو مالديني', 'كاكا', 'أندريا بيرلو'], traits: ['shot_stopper'] },
+        { id: 'ederson', name: 'إيدرسون مورايس', nameEn: 'Ederson', pos: 'GK', tier: 'Star', rating: 89, clubs: ['بنفيكا', 'مانشستر سيتي'], leagues: ['البرتغال', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 1, mates: ['كيفين دي بروين', 'إيرلينغ هالاند', 'رودري'], traits: ['playmaker', 'shot_stopper'] },
+        { id: 'maignan', name: 'مايك ماينيان', nameEn: 'Mike Maignan', pos: 'GK', tier: 'Star', rating: 88, clubs: ['ليل', 'ميلان'], leagues: ['فرنسا', 'إيطاليا'], ucl: false, wc: false, intlTrophies: 1, mates: ['ثيو هيرنانديز', 'كيليان مبابي', 'أنطوان غريزمان'], traits: ['shot_stopper', 'playmaker'] },
+        { id: 'szczesny', name: 'فويتشيك تشيزني', nameEn: 'Wojciech Szczesny', pos: 'GK', tier: 'Star', rating: 86, clubs: ['أرسنال', 'روما', 'يوفنتوس', 'برشلونة'], leagues: ['إنجلترا', 'إيطاليا', 'إسبانيا'], ucl: false, wc: false, intlTrophies: 0, mates: ['جورجيو كيليني', 'روبرت ليفاندوفسكي'], traits: ['shot_stopper'] },
+        { id: 'sommer', name: 'يان سومر', nameEn: 'Yann Sommer', pos: 'GK', tier: 'Star', rating: 86, clubs: ['بازل', 'بوروسيا مونشنغلادباخ', 'بايرن ميونخ', 'إنتر ميلان'], leagues: ['ألمانيا', 'إيطاليا'], ucl: false, wc: false, intlTrophies: 0, mates: ['أليساندرو باستوني', 'لاوتارو مارتينيز'], traits: ['shot_stopper'] },
+        { id: 'bounou', name: 'ياسين بونو', nameEn: 'Yassine Bounou', pos: 'GK', tier: 'Star', rating: 86, clubs: ['خيرونا', 'إشبيلية', 'الهلال'], leagues: ['إسبانيا'], ucl: false, wc: false, intlTrophies: 0, mates: ['أشرف حكيمي', 'نيمار'], traits: ['shot_stopper'] },
+        { id: 'onana', name: 'أندريه أونانا', nameEn: 'Andre Onana', pos: 'GK', tier: 'Star', rating: 84, clubs: ['أياكس', 'إنتر ميلان', 'مانشستر يونايتد'], leagues: ['هولندا', 'إيطاليا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['برونو فرنانديز', 'ماتياس دي ليخت'], traits: ['playmaker', 'shot_stopper'] },
+        { id: 'barthez', name: 'فابيان بارتيز', nameEn: 'Fabien Barthez', pos: 'GK', tier: 'Icon', rating: 87, clubs: ['مارسيليا', 'موناكو', 'مانشستر يونايتد'], leagues: ['فرنسا', 'إنجلترا'], ucl: true, wc: true, intlTrophies: 2, mates: ['زين الدين زيدان', 'تييري هنري'], traits: ['shot_stopper'] },
+        { id: 'seaman', name: 'ديفيد سيمان', nameEn: 'David Seaman', pos: 'GK', tier: 'Icon', rating: 88, clubs: ['كوينز بارك رينجرز', 'أرسنال', 'مانشستر سيتي'], leagues: ['إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['تييري هنري', 'باتريك فييرا'], traits: ['shot_stopper'] },
+        { id: 'toldo', name: 'فرانشيسكو تولدو', nameEn: 'Francesco Toldo', pos: 'GK', tier: 'Icon', rating: 87, clubs: ['فيورنتينا', 'إنتر ميلان'], leagues: ['إيطاليا'], ucl: true, wc: false, intlTrophies: 0, mates: ['خافيير زانيتي', 'روي كوستا'], traits: ['shot_stopper'] },
+        { id: 'valdes', name: 'فيكتور فالديز', nameEn: 'Victor Valdes', pos: 'GK', tier: 'Icon', rating: 88, clubs: ['برشلونة', 'مانشستر يونايتد', 'ميدلزبره'], leagues: ['إسبانيا', 'إنجلترا'], ucl: true, wc: true, intlTrophies: 2, mates: ['ليونيل ميسي', 'تشافي هيرنانديز', 'أندريس إنييستا'], traits: ['shot_stopper', 'playmaker'] },
+
+        // --- مدافعون (DEF - 56) ---
+        { id: 'vandijk', name: 'فيرجيل فان دايك', nameEn: 'Virgil van Dijk', pos: 'DEF', tier: 'Icon', rating: 90, clubs: ['غرونينغن', 'سلتيك', 'ساوثهامبتون', 'ليفربول'], leagues: ['إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['أليسون بيكر', 'محمد صلاح', 'ترينت ألكسندر أرنولد'], traits: ['ball_winner'] },
+        { id: 'ramos', name: 'سيرجيو راموس', nameEn: 'Sergio Ramos', pos: 'DEF', tier: 'Legend', rating: 91, clubs: ['إشبيلية', 'ريال مدريد', 'باريس سان جيرمان'], leagues: ['إسبانيا', 'فرنسا'], ucl: true, wc: true, intlTrophies: 3, mates: ['لوكا مودريتش', 'توني كروس', 'كريم بنزيما'], traits: ['ball_winner'] },
+        { id: 'maldini', name: 'باولو مالديني', nameEn: 'Paolo Maldini', pos: 'DEF', tier: 'Legend', rating: 94, clubs: ['ميلان'], leagues: ['إيطاليا'], ucl: true, wc: false, intlTrophies: 0, mates: ['أليساندرو نيستا', 'أندريا بيرلو', 'كاكا'], traits: ['ball_winner'] },
+        { id: 'nesta', name: 'أليساندرو نيستا', nameEn: 'Alessandro Nesta', pos: 'DEF', tier: 'Legend', rating: 91, clubs: ['لاتسيو', 'ميلان'], leagues: ['إيطاليا'], ucl: true, wc: true, intlTrophies: 1, mates: ['باولو مالديني', 'أندريا بيرلو', 'جينارو غاتوزو'], traits: ['ball_winner'] },
+        { id: 'cannavaro', name: 'فابيو كانافارو', nameEn: 'Fabio Cannavaro', pos: 'DEF', tier: 'Legend', rating: 90, clubs: ['نابولي', 'بارما', 'إنتر ميلان', 'يوفنتوس', 'ريال مدريد'], leagues: ['إيطاليا', 'إسبانيا'], ucl: false, wc: true, intlTrophies: 1, mates: ['جانلويجي بوفون', 'ليليان تورام'], traits: ['ball_winner'] },
+        { id: 'puyol', name: 'كارليس بويول', nameEn: 'Carles Puyol', pos: 'DEF', tier: 'Legend', rating: 90, clubs: ['برشلونة'], leagues: ['إسبانيا'], ucl: true, wc: true, intlTrophies: 2, mates: ['تشافي هيرنانديز', 'أندريس إنييستا', 'ليونيل ميسي'], traits: ['ball_winner'] },
+        { id: 'pique', name: 'جيرارد بيكيه', nameEn: 'Gerard Pique', pos: 'DEF', tier: 'Icon', rating: 88, clubs: ['مانشستر يونايتد', 'برشلونة'], leagues: ['إنجلترا', 'إسبانيا'], ucl: true, wc: true, intlTrophies: 2, mates: ['سيرجيو بوسكيتس', 'ليونيل ميسي', 'جوردي ألبا'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'chiellini', name: 'جورجيو كيليني', nameEn: 'Giorgio Chiellini', pos: 'DEF', tier: 'Icon', rating: 89, clubs: ['فيورنتينا', 'يوفنتوس'], leagues: ['إيطاليا'], ucl: false, wc: false, intlTrophies: 1, mates: ['جانلويجي بوفون', 'ليوناردو بونوتشي'], traits: ['ball_winner'] },
+        { id: 'bonucci', name: 'ليوناردو بونوتشي', nameEn: 'Leonardo Bonucci', pos: 'DEF', tier: 'Star', rating: 87, clubs: ['إنتر ميلان', 'يوفنتوس', 'ميلان', 'يونيون برلين'], leagues: ['إيطاليا', 'ألمانيا'], ucl: false, wc: false, intlTrophies: 1, mates: ['جانلويجي بوفون', 'جورجيو كيليني'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'godin', name: 'دييغو غودين', nameEn: 'Diego Godin', pos: 'DEF', tier: 'Star', rating: 88, clubs: ['فياريال', 'أتلتيكو مدريد', 'إنتر ميلان', 'كالياري'], leagues: ['إسبانيا', 'إيطاليا'], ucl: false, wc: false, intlTrophies: 1, mates: ['يان أوبلاك', 'أنطوان غريزمان', 'لويس سواريز'], traits: ['ball_winner'] },
+        { id: 'terry', name: 'جون تيري', nameEn: 'John Terry', pos: 'DEF', tier: 'Icon', rating: 89, clubs: ['تشيلسي', 'أستون فيلا'], leagues: ['إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['فرانك لامبارد', 'بيتر تشيك', 'ديدييه دروغبا'], traits: ['ball_winner'] },
+        { id: 'ferdinand', name: 'ريو فيرديناند', nameEn: 'Rio Ferdinand', pos: 'DEF', tier: 'Icon', rating: 89, clubs: ['وست هام', 'ليدز يونايتد', 'مانشستر يونايتد', 'كوينز بارك رينجرز'], leagues: ['إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['نيمانيا فيديتش', 'واين روني', 'بول سكولز'], traits: ['ball_winner'] },
+        { id: 'vidic', name: 'نيمانيا فيديتش', nameEn: 'Nemanja Vidic', pos: 'DEF', tier: 'Icon', rating: 89, clubs: ['سبارتاك موسكو', 'مانشستر يونايتد', 'إنتر ميلان'], leagues: ['إنجلترا', 'إيطاليا'], ucl: true, wc: false, intlTrophies: 0, mates: ['ريو فيرديناند', 'واين روني', 'مايكل كاريك'], traits: ['ball_winner'] },
+        { id: 'trent', name: 'ترينت ألكسندر أرنولد', nameEn: 'Trent Alexander-Arnold', pos: 'DEF', tier: 'Star', rating: 87, clubs: ['ليفربول'], leagues: ['إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['فيرجيل فان دايك', 'محمد صلاح', 'أندي روبرتسون'], traits: ['playmaker'] },
+        { id: 'robertson', name: 'أندي روبرتسون', nameEn: 'Andrew Robertson', pos: 'DEF', tier: 'Star', rating: 86, clubs: ['دندي يونايتد', 'هال سيتي', 'ليفربول'], leagues: ['إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['فيرجيل فان دايك', 'محمد صلاح', 'ترينت ألكسندر أرنولد'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'hakimi', name: 'أشرف حكيمي', nameEn: 'Achraf Hakimi', pos: 'DEF', tier: 'Star', rating: 87, clubs: ['ريال مدريد', 'بوروسيا دورتموند', 'إنتر ميلان', 'باريس سان جيرمان'], leagues: ['إسبانيا', 'ألمانيا', 'إيطاليا', 'فرنسا'], ucl: true, wc: false, intlTrophies: 0, mates: ['كيليان مبابي', 'جانلويجي دوناروما', 'إيرلينغ هالاند'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'davies', name: 'ألفونسو ديفيز', nameEn: 'Alphonso Davies', pos: 'DEF', tier: 'Star', rating: 86, clubs: ['فانكوفر وايتكابس', 'بايرن ميونخ'], leagues: ['ألمانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['جمال موسيالا', 'جوشوا كيميش', 'هاري كين'], traits: ['playmaker'] },
+        { id: 'marcelo', name: 'مارسيلو', nameEn: 'Marcelo', pos: 'DEF', tier: 'Icon', rating: 89, clubs: ['فلومينينسي', 'ريال مدريد', 'أولمبياكوس'], leagues: ['إسبانيا'], ucl: true, wc: false, intlTrophies: 1, mates: ['كريستيانو رونالدو', 'لوكا مودريتش', 'كريم بنزيما'], traits: ['playmaker'] },
+        { id: 'carvajal', name: 'داني كارفاخال', nameEn: 'Dani Carvajal', pos: 'DEF', tier: 'Star', rating: 87, clubs: ['ريال مدريد', 'باير ليفركوزن'], leagues: ['إسبانيا', 'ألمانيا'], ucl: true, wc: false, intlTrophies: 2, mates: ['لوكا مودريتش', 'توني كروس', 'رودري'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'alaba', name: 'دافيد ألابا', nameEn: 'David Alaba', pos: 'DEF', tier: 'Star', rating: 87, clubs: ['بايرن ميونخ', 'ريال مدريد'], leagues: ['ألمانيا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['توني كروس', 'جود بيلينغهام', 'توماس مولر'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'rudiger', name: 'أنطونيو روديغر', nameEn: 'Antonio Rudiger', pos: 'DEF', tier: 'Star', rating: 88, clubs: ['شتوتغارت', 'روما', 'تشيلسي', 'ريال مدريد'], leagues: ['ألمانيا', 'إيطاليا', 'إنجلترا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['جود بيلينغهام', 'فينيسيوس جونيور', 'نغولو كانتي'], traits: ['ball_winner'] },
+        { id: 'rubendias', name: 'روبن دياز', nameEn: 'Ruben Dias', pos: 'DEF', tier: 'Star', rating: 88, clubs: ['بنفيكا', 'مانشستر سيتي'], leagues: ['البرتغال', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 1, mates: ['رودري', 'كيفين دي بروين', 'برونو فرنانديز'], traits: ['ball_winner'] },
+        { id: 'saliba', name: 'ويليام ساليبا', nameEn: 'William Saliba', pos: 'DEF', tier: 'Star', rating: 88, clubs: ['سانت إتيان', 'نيس', 'مارسيليا', 'أرسنال'], leagues: ['فرنسا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['مارتن أوديغارد', 'ديكلان رايس', 'بوكايو ساكا'], traits: ['ball_winner'] },
+        { id: 'thiagosilva', name: 'تياغو سيلفا', nameEn: 'Thiago Silva', pos: 'DEF', tier: 'Icon', rating: 89, clubs: ['فلومينينسي', 'ميلان', 'باريس سان جيرمان', 'تشيلسي'], leagues: ['إيطاليا', 'فرنسا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 1, mates: ['نيمار', 'نغولو كانتي', 'ماركينيوس'], traits: ['ball_winner'] },
+        { id: 'cafu', name: 'كافو', nameEn: 'Cafu', pos: 'DEF', tier: 'Legend', rating: 92, clubs: ['ساو باولو', 'روما', 'ميلان'], leagues: ['إيطاليا'], ucl: true, wc: true, intlTrophies: 4, mates: ['باولو مالديني', 'كاكا', 'أندريا بيرلو'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'robertocarlos', name: 'روبرتو كارلوس', nameEn: 'Roberto Carlos', pos: 'DEF', tier: 'Legend', rating: 91, clubs: ['بالميراس', 'إنتر ميلان', 'ريال مدريد', 'فنربخشة'], leagues: ['إيطاليا', 'إسبانيا'], ucl: true, wc: true, intlTrophies: 3, mates: ['رونالدو نازاريو', 'زين الدين زيدان', 'راؤول غونزاليس'], traits: ['playmaker', 'finisher'] },
+        { id: 'lahm', name: 'فيليب لام', nameEn: 'Philipp Lahm', pos: 'DEF', tier: 'Legend', rating: 92, clubs: ['شتوتغارت', 'بايرن ميونخ'], leagues: ['ألمانيا'], ucl: true, wc: true, intlTrophies: 1, mates: ['مانويل نوير', 'توماس مولر', 'توني كروس'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'kompany', name: 'فينسنت كومباني', nameEn: 'Vincent Kompany', pos: 'DEF', tier: 'Icon', rating: 89, clubs: ['أندرلخت', 'هامبورغ', 'مانشستر سيتي'], leagues: ['ألمانيا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['كيفين دي بروين', 'دافيد سيلفا', 'سيرجيو أغويرو'], traits: ['ball_winner'] },
+        { id: 'thuram', name: 'ليليان تورام', nameEn: 'Lilian Thuram', pos: 'DEF', tier: 'Icon', rating: 90, clubs: ['موناكو', 'بارما', 'يوفنتوس', 'برشلونة'], leagues: ['فرنسا', 'إيطاليا', 'إسبانيا'], ucl: false, wc: true, intlTrophies: 2, mates: ['زين الدين زيدان', 'تييري هنري', 'جانلويجي بوفون'], traits: ['ball_winner'] },
+        { id: 'desailly', name: 'مارسيل ديسايي', nameEn: 'Marcel Desailly', pos: 'DEF', tier: 'Icon', rating: 90, clubs: ['نانت', 'مارسيليا', 'ميلان', 'تشيلسي'], leagues: ['فرنسا', 'إيطاليا', 'إنجلترا'], ucl: true, wc: true, intlTrophies: 2, mates: ['زين الدين زيدان', 'باولو مالديني'], traits: ['ball_winner'] },
+        { id: 'varane', name: 'رافائيل فاران', nameEn: 'Raphael Varane', pos: 'DEF', tier: 'Star', rating: 88, clubs: ['لانس', 'ريال مدريد', 'مانشستر يونايتد', 'كومو'], leagues: ['فرنسا', 'إسبانيا', 'إنجلترا', 'إيطاليا'], ucl: true, wc: true, intlTrophies: 2, mates: ['سيرجيو راموس', 'كيليان مبابي', 'كريم بنزيما'], traits: ['ball_winner'] },
+        { id: 'hummels', name: 'ماتس هوملز', nameEn: 'Mats Hummels', pos: 'DEF', tier: 'Star', rating: 88, clubs: ['بايرن ميونخ', 'بوروسيا دورتموند', 'روما'], leagues: ['ألمانيا', 'إيطاليا'], ucl: false, wc: true, intlTrophies: 1, mates: ['مانويل نوير', 'روبرت ليفاندوفسكي', 'جود بيلينغهام'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'boateng', name: 'جيروم بواتينغ', nameEn: 'Jerome Boateng', pos: 'DEF', tier: 'Star', rating: 87, clubs: ['هامبورغ', 'مانشستر سيتي', 'بايرن ميونخ', 'ليون'], leagues: ['ألمانيا', 'إنجلترا', 'فرنسا'], ucl: true, wc: true, intlTrophies: 1, mates: ['مانويل نوير', 'توماس مولر', 'روبرت ليفاندوفسكي'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'azpilicueta', name: 'سيزار أزبيليكويتا', nameEn: 'Cesar Azpilicueta', pos: 'DEF', tier: 'Star', rating: 85, clubs: ['أوساسونا', 'مارسيليا', 'تشيلسي', 'أتلتيكو مدريد'], leagues: ['إسبانيا', 'فرنسا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 1, mates: ['نغولو كانتي', 'إيدن هازارد', 'كوكي'], traits: ['ball_winner'] },
+        { id: 'walker', name: 'كايل ووكر', nameEn: 'Kyle Walker', pos: 'DEF', tier: 'Star', rating: 86, clubs: ['توتنهام', 'مانشستر سيتي', 'ميلان'], leagues: ['إنجلترا', 'إيطاليا'], ucl: true, wc: false, intlTrophies: 0, mates: ['كيفين دي بروين', 'إيرلينغ هالاند', 'هاري كين'], traits: ['ball_winner'] },
+        { id: 'gvardiol', name: 'يوشكو غفارديول', nameEn: 'Josko Gvardiol', pos: 'DEF', tier: 'Star', rating: 86, clubs: ['دينامو زغرب', 'لايبزيغ', 'مانشستر سيتي'], leagues: ['ألمانيا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['لوكا مودريتش', 'إيرلينغ هالاند', 'رودري'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'marquinhos', name: 'ماركينيوس', nameEn: 'Marquinhos', pos: 'DEF', tier: 'Star', rating: 88, clubs: ['روما', 'باريس سان جيرمان'], leagues: ['إيطاليا', 'فرنسا'], ucl: false, wc: false, intlTrophies: 1, mates: ['نيمار', 'كيليان مبابي', 'تياغو سيلفا'], traits: ['ball_winner'] },
+        { id: 'kimmich', name: 'جوشوا كيميش', nameEn: 'Joshua Kimmich', pos: 'DEF', tier: 'Star', rating: 89, clubs: ['شتوتغارت', 'بايرن ميونخ'], leagues: ['ألمانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['مانويل نوير', 'توماس مولر', 'جمال موسيالا'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'theo', name: 'ثيو هيرنانديز', nameEn: 'Theo Hernandez', pos: 'DEF', tier: 'Star', rating: 87, clubs: ['أتلتيكو مدريد', 'ريال مدريد', 'ميلان'], leagues: ['إسبانيا', 'إيطاليا'], ucl: true, wc: false, intlTrophies: 1, mates: ['مايك ماينيان', 'كيليان مبابي', 'أنطوان غريزمان'], traits: ['playmaker'] },
+        { id: 'bastoni', name: 'أليساندرو باستوني', nameEn: 'Alessandro Bastoni', pos: 'DEF', tier: 'Star', rating: 88, clubs: ['أتالانتا', 'إنتر ميلان'], leagues: ['إيطاليا'], ucl: false, wc: false, intlTrophies: 1, mates: ['يان سومر', 'لاوتارو مارتينيز', 'نيكولو باريلا'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'kounde', name: 'جول كوندي', nameEn: 'Jules Kounde', pos: 'DEF', tier: 'Star', rating: 86, clubs: ['بوردو', 'إشبيلية', 'برشلونة'], leagues: ['إسبانيا'], ucl: false, wc: false, intlTrophies: 1, mates: ['روبرت ليفاندوفسكي', 'بيدري', 'لامين يامال'], traits: ['ball_winner'] },
+        { id: 'araujo', name: 'رونالد أراوخو', nameEn: 'Ronald Araujo', pos: 'DEF', tier: 'Star', rating: 87, clubs: ['برشلونة'], leagues: ['إسبانيا'], ucl: false, wc: false, intlTrophies: 0, mates: ['روبرت ليفاندوفسكي', 'بيدري', 'دييغو غودين'], traits: ['ball_winner'] },
+        { id: 'mascherano', name: 'خافيير ماسكيرانو', nameEn: 'Javier Mascherano', pos: 'DEF', tier: 'Icon', rating: 88, clubs: ['وست هام', 'ليفربول', 'برشلونة'], leagues: ['إنجلترا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 2, mates: ['ليونيل ميسي', 'تشافي هيرنانديز', 'ستيفن جيرارد'], traits: ['ball_winner'] },
+        { id: 'lucio', name: 'لوسيو', nameEn: 'Lucio', pos: 'DEF', tier: 'Icon', rating: 89, clubs: ['باير ليفركوزن', 'بايرن ميونخ', 'إنتر ميلان'], leagues: ['ألمانيا', 'إيطاليا'], ucl: true, wc: true, intlTrophies: 2, mates: ['مايكل بالاك', 'أوليفر كان', 'صامويل إيتو'], traits: ['ball_winner'] },
+        { id: 'stam', name: 'ياب ستام', nameEn: 'Jaap Stam', pos: 'DEF', tier: 'Icon', rating: 89, clubs: ['آيندهوفن', 'مانشستر يونايتد', 'لاتسيو', 'ميلان'], leagues: ['هولندا', 'إنجلترا', 'إيطاليا'], ucl: true, wc: false, intlTrophies: 0, mates: ['بول سكولز', 'أليساندرو نيستا', 'كلارنس سيدورف'], traits: ['ball_winner'] },
+        { id: 'carvalho', name: 'ريكاردو كارفاليو', nameEn: 'Ricardo Carvalho', pos: 'DEF', tier: 'Icon', rating: 88, clubs: ['بورتو', 'تشيلسي', 'ريال مدريد'], leagues: ['البرتغال', 'إنجلترا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 1, mates: ['كريستيانو رونالدو', 'جون تيري', 'فرانك لامبارد'], traits: ['ball_winner'] },
+        { id: 'alba', name: 'جوردي ألبا', nameEn: 'Jordi Alba', pos: 'DEF', tier: 'Star', rating: 86, clubs: ['فالنسيا', 'برشلونة', 'إنتر ميامي'], leagues: ['إسبانيا'], ucl: true, wc: false, intlTrophies: 2, mates: ['ليونيل ميسي', 'سيرجيو بوسكيتس', 'أندريس إنييستا'], traits: ['playmaker'] },
+        { id: 'danialves', name: 'داني ألفيس', nameEn: 'Dani Alves', pos: 'DEF', tier: 'Icon', rating: 89, clubs: ['إشبيلية', 'برشلونة', 'يوفنتوس', 'باريس سان جيرمان'], leagues: ['إسبانيا', 'إيطاليا', 'فرنسا'], ucl: true, wc: false, intlTrophies: 4, mates: ['ليونيل ميسي', 'تشافي هيرنانديز', 'نيمار'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'deligt', name: 'ماتياس دي ليخت', nameEn: 'Matthijs de Ligt', pos: 'DEF', tier: 'Star', rating: 86, clubs: ['أياكس', 'يوفنتوس', 'بايرن ميونخ', 'مانشستر يونايتد'], leagues: ['هولندا', 'إيطاليا', 'ألمانيا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['فيرجيل فان دايك', 'فرينكي دي يونغ', 'جمال موسيالا'], traits: ['ball_winner'] },
+        { id: 'pepe', name: 'بيبي', nameEn: 'Pepe', pos: 'DEF', tier: 'Icon', rating: 88, clubs: ['ماريتيمو', 'بورتو', 'ريال مدريد', 'بشيكتاش'], leagues: ['البرتغال', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 2, mates: ['كريستيانو رونالدو', 'سيرجيو راموس', 'لوكا مودريتش'], traits: ['ball_winner'] },
+        { id: 'koulibaly', name: 'خاليدو كوليبالي', nameEn: 'Kalidou Koulibaly', pos: 'DEF', tier: 'Star', rating: 85, clubs: ['ميتز', 'جينك', 'نابولي', 'تشيلسي', 'الهلال'], leagues: ['إيطاليا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 1, mates: ['نغولو كانتي', 'إدوارد ميندي', 'فيكتور أوسيمين'], traits: ['ball_winner'] },
+        { id: 'salgado', name: 'ميشيل سالغادو', nameEn: 'Michel Salgado', pos: 'DEF', tier: 'Star', rating: 85, clubs: ['سلتا فيغو', 'ريال مدريد', 'بلاكبيرن روفرز'], leagues: ['إسبانيا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['إيكر كاسياس', 'راؤول غونزاليس', 'زين الدين زيدان'], traits: ['ball_winner'] },
+        { id: 'bronckhorst', name: 'جيوفاني فان برونكهورست', nameEn: 'Giovanni van Bronckhorst', pos: 'DEF', tier: 'Icon', rating: 86, clubs: ['رينجرز', 'أرسنال', 'برشلونة', 'فينورد'], leagues: ['إنجلترا', 'إسبانيا', 'هولندا'], ucl: true, wc: false, intlTrophies: 0, mates: ['تييري هنري', 'رونالدينيو', 'صامويل إيتو'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'chivu', name: 'كريستيان كيفو', nameEn: 'Cristian Chivu', pos: 'DEF', tier: 'Star', rating: 85, clubs: ['أياكس', 'روما', 'إنتر ميلان'], leagues: ['هولندا', 'إيطاليا'], ucl: true, wc: false, intlTrophies: 0, mates: ['صامويل إيتو', 'ويسلي شنايدر', 'خافيير زانيتي'], traits: ['ball_winner'] },
+        { id: 'zanetti', name: 'خافيير زانيتي', nameEn: 'Javier Zanetti', pos: 'DEF', tier: 'Legend', rating: 90, clubs: ['بانفيلد', 'إنتر ميلان'], leagues: ['إيطاليا'], ucl: true, wc: false, intlTrophies: 0, mates: ['صامويل إيتو', 'ويسلي شنايدر'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'vertonghen', name: 'يان فيرتونخن', nameEn: 'Jan Vertonghen', pos: 'DEF', tier: 'Star', rating: 85, clubs: ['أياكس', 'توتنهام', 'بنفيكا'], leagues: ['هولندا', 'إنجلترا', 'البرتغال'], ucl: false, wc: false, intlTrophies: 0, mates: ['هاري كين', 'سون هيونغ مين'], traits: ['ball_winner'] },
+
+        // --- لاعبو وسط (MID - 58) ---
+        { id: 'debruyne', name: 'كيفين دي بروين', nameEn: 'Kevin De Bruyne', pos: 'MID', tier: 'Legend', rating: 91, clubs: ['جينك', 'تشيلسي', 'فيردر بريمن', 'فولفسبورغ', 'مانشستر سيتي'], leagues: ['إنجلترا', 'ألمانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['إيرلينغ هالاند', 'رودري', 'إيدن هازارد'], traits: ['playmaker'] },
+        { id: 'modric', name: 'لوكا مودريتش', nameEn: 'Luka Modric', pos: 'MID', tier: 'Legend', rating: 91, clubs: ['دينامو زغرب', 'توتنهام', 'ريال مدريد'], leagues: ['إنجلترا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['توني كروس', 'سيرجيو راموس', 'غاريث بيل'], traits: ['playmaker'] },
+        { id: 'kroos', name: 'توني كروس', nameEn: 'Toni Kroos', pos: 'MID', tier: 'Legend', rating: 90, clubs: ['بايرن ميونخ', 'باير ليفركوزن', 'ريال مدريد'], leagues: ['ألمانيا', 'إسبانيا'], ucl: true, wc: true, intlTrophies: 1, mates: ['لوكا مودريتش', 'توماس مولر', 'جود بيلينغهام'], traits: ['playmaker'] },
+        { id: 'xavi', name: 'تشافي هيرنانديز', nameEn: 'Xavi Hernandez', pos: 'MID', tier: 'Legend', rating: 93, clubs: ['برشلونة'], leagues: ['إسبانيا'], ucl: true, wc: true, intlTrophies: 3, mates: ['أندريس إنييستا', 'ليونيل ميسي', 'سيرجيو بوسكيتس'], traits: ['playmaker'] },
+        { id: 'iniesta', name: 'أندريس إنييستا', nameEn: 'Andres Iniesta', pos: 'MID', tier: 'Legend', rating: 93, clubs: ['برشلونة'], leagues: ['إسبانيا'], ucl: true, wc: true, intlTrophies: 3, mates: ['تشافي هيرنانديز', 'ليونيل ميسي', 'سيرجيو بوسكيتس'], traits: ['playmaker'] },
+        { id: 'busquets', name: 'سيرجيو بوسكيتس', nameEn: 'Sergio Busquets', pos: 'MID', tier: 'Icon', rating: 89, clubs: ['برشلونة', 'إنتر ميامي'], leagues: ['إسبانيا'], ucl: true, wc: true, intlTrophies: 2, mates: ['ليونيل ميسي', 'تشافي هيرنانديز', 'أندريس إنييستا'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'rodri', name: 'رودري', nameEn: 'Rodri', pos: 'MID', tier: 'Legend', rating: 91, clubs: ['فياريال', 'أتلتيكو مدريد', 'مانشستر سيتي'], leagues: ['إسبانيا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 2, mates: ['كيفين دي بروين', 'إيرلينغ هالاند', 'داني كارفاخال'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'bellingham', name: 'جود بيلينغهام', nameEn: 'Jude Bellingham', pos: 'MID', tier: 'Star', rating: 90, clubs: ['برمنغهام سيتي', 'بوروسيا دورتموند', 'ريال مدريد'], leagues: ['إنجلترا', 'ألمانيا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['فينيسيوس جونيور', 'توني كروس', 'هاري كين'], traits: ['playmaker', 'finisher'] },
+        { id: 'pedri', name: 'بيدري', nameEn: 'Pedri', pos: 'MID', tier: 'Star', rating: 88, clubs: ['لاس بالماس', 'برشلونة'], leagues: ['إسبانيا'], ucl: false, wc: false, intlTrophies: 1, mates: ['روبرت ليفاندوفسكي', 'لامين يامال', 'غافي'], traits: ['playmaker'] },
+        { id: 'gavi', name: 'غافي', nameEn: 'Gavi', pos: 'MID', tier: 'Star', rating: 85, clubs: ['برشلونة'], leagues: ['إسبانيا'], ucl: false, wc: false, intlTrophies: 1, mates: ['بيدري', 'روبرت ليفاندوفسكي', 'لامين يامال'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'valverde', name: 'فيديريكو فالفيردي', nameEn: 'Federico Valverde', pos: 'MID', tier: 'Star', rating: 88, clubs: ['ديبورتيفو لاكورونيا', 'ريال مدريد'], leagues: ['إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['لوكا مودريتش', 'جود بيلينغهام', 'فينيسيوس جونيور'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'kante', name: 'نغولو كانتي', nameEn: 'N’Golo Kante', pos: 'MID', tier: 'Icon', rating: 89, clubs: ['كاين', 'ليستر سيتي', 'تشيلسي', 'الاتحاد'], leagues: ['فرنسا', 'إنجلترا'], ucl: true, wc: true, intlTrophies: 2, mates: ['إيدن هازارد', 'كيليان مبابي', 'رياض محرز'], traits: ['ball_winner'] },
+        { id: 'casemiro', name: 'كاسيميرو', nameEn: 'Casemiro', pos: 'MID', tier: 'Icon', rating: 89, clubs: ['ساو باولو', 'بورتو', 'ريال مدريد', 'مانشستر يونايتد'], leagues: ['البرتغال', 'إسبانيا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 1, mates: ['لوكا مودريتش', 'توني كروس', 'برونو فرنانديز'], traits: ['ball_winner'] },
+        { id: 'bruno', name: 'برونو فرنانديز', nameEn: 'Bruno Fernandes', pos: 'MID', tier: 'Star', rating: 88, clubs: ['نوفارا', 'أودينيزي', 'سامبدوريا', 'سبورتينغ لشبونة', 'مانشستر يونايتد'], leagues: ['إيطاليا', 'البرتغال', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 1, mates: ['كريستيانو رونالدو', 'كاسيميرو', 'روبن دياز'], traits: ['playmaker'] },
+        { id: 'gundogan', name: 'إلكاي غوندوغان', nameEn: 'Ilkay Gundogan', pos: 'MID', tier: 'Star', rating: 88, clubs: ['بوخوم', 'نورنبرغ', 'بوروسيا دورتموند', 'مانشستر سيتي', 'برشلونة'], leagues: ['ألمانيا', 'إنجلترا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['كيفين دي بروين', 'إيرلينغ هالاند', 'روبرت ليفاندوفسكي'], traits: ['playmaker', 'finisher'] },
+        { id: 'zidane', name: 'زين الدين زيدان', nameEn: 'Zinedine Zidane', pos: 'MID', tier: 'Legend', rating: 95, clubs: ['كان', 'بوردو', 'يوفنتوس', 'ريال مدريد'], leagues: ['فرنسا', 'إيطاليا', 'إسبانيا'], ucl: true, wc: true, intlTrophies: 2, mates: ['تييري هنري', 'رونالدو نازاريو', 'راؤول غونزاليس'], traits: ['playmaker'] },
+        { id: 'pirlo', name: 'أندريا بيرلو', nameEn: 'Andrea Pirlo', pos: 'MID', tier: 'Legend', rating: 91, clubs: ['بريشيا', 'إنتر ميلان', 'ميلان', 'يوفنتوس'], leagues: ['إيطاليا'], ucl: true, wc: true, intlTrophies: 1, mates: ['جانلويجي بوفون', 'جورجيو كيليني', 'كاكا'], traits: ['playmaker'] },
+        { id: 'gattuso', name: 'جينارو غاتوزو', nameEn: 'Gennaro Gattuso', pos: 'MID', tier: 'Icon', rating: 87, clubs: ['بيروجيا', 'رينجرز', 'ميلان'], leagues: ['إيطاليا'], ucl: true, wc: true, intlTrophies: 1, mates: ['أندريا بيرلو', 'باولو مالديني', 'كاكا'], traits: ['ball_winner'] },
+        { id: 'seedorf', name: 'كلارنس سيدورف', nameEn: 'Clarence Seedorf', pos: 'MID', tier: 'Icon', rating: 89, clubs: ['أياكس', 'سامبدوريا', 'ريال مدريد', 'إنتر ميلان', 'ميلان'], leagues: ['هولندا', 'إيطاليا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['كاكا', 'أندريا بيرلو', 'باولو مالديني'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'kaka', name: 'كاكا', nameEn: 'Kaka', pos: 'MID', tier: 'Legend', rating: 91, clubs: ['ساو باولو', 'ميلان', 'ريال مدريد'], leagues: ['إيطاليا', 'إسبانيا'], ucl: true, wc: true, intlTrophies: 2, mates: ['أندريا بيرلو', 'باولو مالديني', 'كريستيانو رونالدو'], traits: ['playmaker', 'finisher'] },
+        { id: 'gerrard', name: 'ستيفن جيرارد', nameEn: 'Steven Gerrard', pos: 'MID', tier: 'Legend', rating: 91, clubs: ['ليفربول'], leagues: ['إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['تشابي ألونسو', 'فرناندو توريس', 'خافيير ماسكيرانو'], traits: ['playmaker', 'finisher'] },
+        { id: 'lampard', name: 'فرانك لامبارد', nameEn: 'Frank Lampard', pos: 'MID', tier: 'Legend', rating: 90, clubs: ['وست هام', 'تشيلسي', 'مانشستر سيتي'], leagues: ['إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['جون تيري', 'ديدييه دروغبا', 'بيتر تشيك'], traits: ['finisher', 'playmaker'] },
+        { id: 'scholes', name: 'بول سكولز', nameEn: 'Paul Scholes', pos: 'MID', tier: 'Legend', rating: 91, clubs: ['مانشستر يونايتد'], leagues: ['إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['ريو فيرديناند', 'واين روني', 'إدوين فان دير سار'], traits: ['playmaker'] },
+        { id: 'xabialonso', name: 'تشابي ألونسو', nameEn: 'Xabi Alonso', pos: 'MID', tier: 'Icon', rating: 90, clubs: ['ريال سوسيداد', 'ليفربول', 'ريال مدريد', 'بايرن ميونخ'], leagues: ['إسبانيا', 'إنجلترا', 'ألمانيا'], ucl: true, wc: true, intlTrophies: 3, mates: ['ستيفن جيرارد', 'سيرجيو راموس', 'توماس مولر'], traits: ['playmaker'] },
+        { id: 'ozil', name: 'مسعود أوزيل', nameEn: 'Mesut Ozil', pos: 'MID', tier: 'Icon', rating: 89, clubs: ['شالكه', 'فيردر بريمن', 'ريال مدريد', 'أرسنال', 'فنربخشة'], leagues: ['ألمانيا', 'إسبانيا', 'إنجلترا'], ucl: false, wc: true, intlTrophies: 1, mates: ['كريستيانو رونالدو', 'كريم بنزيما', 'توماس مولر'], traits: ['playmaker'] },
+        { id: 'yaya', name: 'يايا توريه', nameEn: 'Yaya Toure', pos: 'MID', tier: 'Icon', rating: 89, clubs: ['بيفيرين', 'ميتالورغ', 'أولمبياكوس', 'موناكو', 'برشلونة', 'مانشستر سيتي'], leagues: ['فرنسا', 'إسبانيا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 1, mates: ['كيفين دي بروين', 'دافيد سيلفا', 'ليونيل ميسي'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'davidsilva', name: 'دافيد سيلفا', nameEn: 'David Silva', pos: 'MID', tier: 'Icon', rating: 89, clubs: ['إيبار', 'سلتا فيغو', 'فالنسيا', 'مانشستر سيتي', 'ريال سوسيداد'], leagues: ['إسبانيا', 'إنجلترا'], ucl: false, wc: true, intlTrophies: 3, mates: ['كيفين دي بروين', 'سيرجيو أغويرو', 'يايا توريه'], traits: ['playmaker'] },
+        { id: 'fabregas', name: 'سيسك فابريغاس', nameEn: 'Cesc Fabregas', pos: 'MID', tier: 'Icon', rating: 88, clubs: ['أرسنال', 'برشلونة', 'تشيلسي', 'موناكو', 'كومو'], leagues: ['إنجلترا', 'إسبانيا', 'فرنسا', 'إيطاليا'], ucl: false, wc: true, intlTrophies: 3, mates: ['تييري هنري', 'ليونيل ميسي', 'دييغو كوستا'], traits: ['playmaker'] },
+        { id: 'ballack', name: 'مايكل بالاك', nameEn: 'Michael Ballack', pos: 'MID', tier: 'Icon', rating: 89, clubs: ['كايزرسلاوترن', 'باير ليفركوزن', 'بايرن ميونخ', 'تشيلسي'], leagues: ['ألمانيا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['أوليفر كان', 'فرانك لامبارد', 'جون تيري'], traits: ['playmaker', 'finisher'] },
+        { id: 'vieira', name: 'باتريك فييرا', nameEn: 'Patrick Vieira', pos: 'MID', tier: 'Legend', rating: 91, clubs: ['كان', 'ميلان', 'أرسنال', 'يوفنتوس', 'إنتر ميلان', 'مانشستر سيتي'], leagues: ['فرنسا', 'إيطاليا', 'إنجلترا'], ucl: false, wc: true, intlTrophies: 2, mates: ['تييري هنري', 'زين الدين زيدان', 'ديفيد سيمان'], traits: ['ball_winner'] },
+        { id: 'verratti', name: 'ماركو فيراتي', nameEn: 'Marco Verratti', pos: 'MID', tier: 'Star', rating: 87, clubs: ['بيسكارا', 'باريس سان جيرمان', 'العربي'], leagues: ['فرنسا'], ucl: false, wc: false, intlTrophies: 1, mates: ['كيليان مبابي', 'نيمار', 'تياغو سيلفا'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'tchouameni', name: 'أوريلين تشواميني', nameEn: 'Aurelien Tchouameni', pos: 'MID', tier: 'Star', rating: 86, clubs: ['بوردو', 'موناكو', 'ريال مدريد'], leagues: ['فرنسا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 1, mates: ['جود بيلينغهام', 'فينيسيوس جونيور', 'كيليان مبابي'], traits: ['ball_winner'] },
+        { id: 'camavinga', name: 'إدواردو كامافينغا', nameEn: 'Eduardo Camavinga', pos: 'MID', tier: 'Star', rating: 86, clubs: ['رين', 'ريال مدريد'], leagues: ['فرنسا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['جود بيلينغهام', 'فينيسيوس جونيور', 'لوكا مودريتش'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'odegaard', name: 'مارتن أوديغارد', nameEn: 'Martin Odegaard', pos: 'MID', tier: 'Star', rating: 89, clubs: ['سترومسغودست', 'ريال مدريد', 'ريال سوسيداد', 'أرسنال'], leagues: ['إسبانيا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['إيرلينغ هالاند', 'ويليام ساليبا', 'بوكايو ساكا'], traits: ['playmaker'] },
+        { id: 'rice', name: 'ديكلان رايس', nameEn: 'Declan Rice', pos: 'MID', tier: 'Star', rating: 88, clubs: ['وست هام', 'أرسنال'], leagues: ['إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['ويليام ساليبا', 'مارتن أوديغارد', 'هاري كين'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'wirtz', name: 'فلوريان فيرتز', nameEn: 'Florian Wirtz', pos: 'MID', tier: 'Star', rating: 88, clubs: ['باير ليفركوزن'], leagues: ['ألمانيا'], ucl: false, wc: false, intlTrophies: 0, mates: ['تشابي ألونسو', 'جمال موسيالا'], traits: ['playmaker', 'finisher'] },
+        { id: 'musiala', name: 'جمال موسيالا', nameEn: 'Jamal Musiala', pos: 'MID', tier: 'Star', rating: 88, clubs: ['تشيلسي', 'بايرن ميونخ'], leagues: ['ألمانيا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['توماس مولر', 'هاري كين', 'ألفونسو ديفيز'], traits: ['playmaker', 'finisher'] },
+        { id: 'barella', name: 'نيكولو باريلا', nameEn: 'Nicolo Barella', pos: 'MID', tier: 'Star', rating: 88, clubs: ['كالياري', 'إنتر ميلان'], leagues: ['إيطاليا'], ucl: false, wc: false, intlTrophies: 1, mates: ['أليساندرو باستوني', 'لاوتارو مارتينيز', 'يان سومر'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'koke', name: 'كوكي', nameEn: 'Koke', pos: 'MID', tier: 'Star', rating: 85, clubs: ['أتلتيكو مدريد'], leagues: ['إسبانيا'], ucl: false, wc: false, intlTrophies: 0, mates: ['أنطوان غريزمان', 'يان أوبلاك', 'دييغو غودين'], traits: ['playmaker'] },
+        { id: 'frenkie', name: 'فرينكي دي يونغ', nameEn: 'Frenkie de Jong', pos: 'MID', tier: 'Star', rating: 87, clubs: ['فيلم تو', 'أياكس', 'برشلونة'], leagues: ['هولندا', 'إسبانيا'], ucl: false, wc: false, intlTrophies: 0, mates: ['بيدري', 'روبرت ليفاندوفسكي', 'ماتياس دي ليخت'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'ze_roberto', name: 'زي روبرتو', nameEn: 'Ze Roberto', pos: 'MID', tier: 'Icon', rating: 88, clubs: ['بورتوغيزا', 'ريال مدريد', 'باير ليفركوزن', 'بايرن ميونخ'], leagues: ['إسبانيا', 'ألمانيا'], ucl: false, wc: false, intlTrophies: 2, mates: ['مايكل بالاك', 'لوسيو', 'أوليفر كان'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'nedved', name: 'بافيل نيدفيد', nameEn: 'Pavel Nedved', pos: 'MID', tier: 'Icon', rating: 91, clubs: ['سبارتا براغ', 'لاتسيو', 'يوفنتوس'], leagues: ['إيطاليا'], ucl: false, wc: false, intlTrophies: 0, mates: ['جانلويجي بوفون', 'زين الدين زيدان'], traits: ['finisher', 'playmaker'] },
+        { id: 'matthaus', name: 'لوثار ماتيوس', nameEn: 'Lothar Matthaus', pos: 'MID', tier: 'Legend', rating: 93, clubs: ['بوروسيا مونشنغلادباخ', 'بايرن ميونخ', 'إنتر ميلان'], leagues: ['ألمانيا', 'إيطاليا'], ucl: false, wc: true, intlTrophies: 2, mates: ['يورغن كلينسمان'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'gullit', name: 'رود خوليت', nameEn: 'Ruud Gullit', pos: 'MID', tier: 'Legend', rating: 93, clubs: ['هارلم', 'فينورد', 'آيندهوفن', 'ميلان', 'سامبدوريا', 'تشيلسي'], leagues: ['هولندا', 'إيطاليا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 1, mates: ['ماركو فان باستن', 'باولو مالديني', 'فرانك ريكارد'], traits: ['playmaker', 'finisher'] },
+        { id: 'rijkaard', name: 'فرانك ريكارد', nameEn: 'Frank Rijkaard', pos: 'MID', tier: 'Legend', rating: 91, clubs: ['أياكس', 'ريال سرقسطة', 'ميلان'], leagues: ['هولندا', 'إسبانيا', 'إيطاليا'], ucl: true, wc: false, intlTrophies: 1, mates: ['ماركو فان باستن', 'رود خوليت', 'باولو مالديني'], traits: ['ball_winner'] },
+        { id: 'hagi', name: 'جورجي هاجي', nameEn: 'Gheorghe Hagi', pos: 'MID', tier: 'Icon', rating: 89, clubs: ['ستيوا بوخارست', 'ريال مدريد', 'بريشيا', 'برشلونة', 'غلطة سراي'], leagues: ['إسبانيا', 'إيطاليا'], ucl: false, wc: false, intlTrophies: 0, mates: ['ديدييه دروغبا'], traits: ['playmaker', 'finisher'] },
+        { id: 'deco', name: 'ديكو', nameEn: 'Deco', pos: 'MID', tier: 'Icon', rating: 88, clubs: ['بورتو', 'برشلونة', 'تشيلسي'], leagues: ['البرتغال', 'إسبانيا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['ريكاردو كارفاليو', 'رونالدينيو', 'صامويل إيتو'], traits: ['playmaker'] },
+        { id: 'vitinha', name: 'فيتينيا', nameEn: 'Vitinha', pos: 'MID', tier: 'Star', rating: 86, clubs: ['بورتو', 'ولفرهامبتون', 'باريس سان جيرمان'], leagues: ['البرتغال', 'إنجلترا', 'فرنسا'], ucl: false, wc: false, intlTrophies: 0, mates: ['كيليان مبابي', 'برونو فرنانديز', 'روبن دياز'], traits: ['playmaker'] },
+        { id: 'macallister', name: 'أليكسيس ماك أليستر', nameEn: 'Alexis Mac Allister', pos: 'MID', tier: 'Star', rating: 87, clubs: ['أرجنتينوس جونيورز', 'برايتون', 'ليفربول'], leagues: ['إنجلترا'], ucl: false, wc: true, intlTrophies: 3, mates: ['ليونيل ميسي', 'إيميليانو مارتينيز', 'محمد صلاح'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'maradona', name: 'دييغو مارادونا', nameEn: 'Diego Maradona', pos: 'MID', tier: 'Legend', rating: 96, clubs: ['أرجنتينوس جونيورز', 'بوكا جونيورز', 'برشلونة', 'نابولي', 'إشبيلية'], leagues: ['إسبانيا', 'إيطاليا'], ucl: false, wc: true, intlTrophies: 1, mates: ['كاريكا'], traits: ['playmaker', 'finisher'] },
+        { id: 'neesken', name: 'يوهان نيسكينز', nameEn: 'Johan Neeskens', pos: 'MID', tier: 'Legend', rating: 90, clubs: ['أياكس', 'برشلونة'], leagues: ['هولندا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['يوهان كرويف'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'muller', name: 'توماس مولر', nameEn: 'Thomas Muller', pos: 'MID', tier: 'Icon', rating: 89, clubs: ['بايرن ميونخ'], leagues: ['ألمانيا'], ucl: true, wc: true, intlTrophies: 1, mates: ['مانويل نوير', 'توني كروس', 'روبرت ليفاندوفسكي'], traits: ['playmaker', 'finisher'] },
+        { id: 'moussa_dembele', name: 'موسى ديمبيلي', nameEn: 'Mousa Dembele', pos: 'MID', tier: 'Star', rating: 86, clubs: ['فيلم تو', 'ألكمار', 'فولهام', 'توتنهام'], leagues: ['هولندا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['هاري كين', 'سون هيونغ مين', 'يان فيرتونخن'], traits: ['ball_winner', 'playmaker'] },
+        { id: 'kovacic', name: 'ماتيو كوفاتشيتش', nameEn: 'Mateo Kovacic', pos: 'MID', tier: 'Star', rating: 85, clubs: ['دينامو زغرب', 'إنتر ميلان', 'ريال مدريد', 'تشيلسي', 'مانشستر سيتي'], leagues: ['إيطاليا', 'إسبانيا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['لوكا مودريتش', 'كيفين دي بروين', 'نغولو كانتي'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'szoboszlai', name: 'دومينيك سوبوسلاي', nameEn: 'Dominik Szoboszlai', pos: 'MID', tier: 'Star', rating: 85, clubs: ['سالزبورغ', 'لايبزيغ', 'ليفربول'], leagues: ['ألمانيا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['محمد صلاح', 'فيرجيل فان دايك', 'يوشكو غفارديول'], traits: ['playmaker', 'finisher'] },
+        { id: 'carrick', name: 'مايكل كاريك', nameEn: 'Michael Carrick', pos: 'MID', tier: 'Star', rating: 86, clubs: ['وست هام', 'توتنهام', 'مانشستر يونايتد'], leagues: ['إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['بول سكولز', 'ريو فيرديناند', 'واين روني'], traits: ['playmaker', 'ball_winner'] },
+        { id: 'giggs', name: 'ريان غيغز', nameEn: 'Ryan Giggs', pos: 'MID', tier: 'Legend', rating: 90, clubs: ['مانشستر يونايتد'], leagues: ['إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['بول سكولز', 'بيتر شمايكل', 'واين روني'], traits: ['playmaker', 'finisher'] },
+        { id: 'sneijder', name: 'ويسلي شنايدر', nameEn: 'Wesley Sneijder', pos: 'MID', tier: 'Icon', rating: 89, clubs: ['أياكس', 'ريال مدريد', 'إنتر ميلان', 'غلطة سراي'], leagues: ['هولندا', 'إسبانيا', 'إيطاليا'], ucl: true, wc: false, intlTrophies: 0, mates: ['صامويل إيتو', 'خافيير زانيتي', 'آرين روبن'], traits: ['playmaker', 'finisher'] },
+
+        // --- مهاجمون (ATT - 54) ---
+        { id: 'messi', name: 'ليونيل ميسي', nameEn: 'Lionel Messi', pos: 'ATT', tier: 'Legend', rating: 96, clubs: ['برشلونة', 'باريس سان جيرمان', 'إنتر ميامي'], leagues: ['إسبانيا', 'فرنسا'], ucl: true, wc: true, intlTrophies: 4, mates: ['تشافي هيرنانديز', 'أندريس إنييستا', 'لويس سواريز'], traits: ['finisher', 'playmaker'] },
+        { id: 'ronaldo', name: 'كريستيانو رونالدو', nameEn: 'Cristiano Ronaldo', pos: 'ATT', tier: 'Legend', rating: 95, clubs: ['سبورتينغ لشبونة', 'مانشستر يونايتد', 'ريال مدريد', 'يوفنتوس', 'النصر'], leagues: ['البرتغال', 'إنجلترا', 'إسبانيا', 'إيطاليا'], ucl: true, wc: false, intlTrophies: 2, mates: ['لوكا مودريتش', 'كريم بنزيما', 'مارسيلو'], traits: ['finisher'] },
+        { id: 'salah', name: 'محمد صلاح', nameEn: 'Mohamed Salah', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['المقاولون العرب', 'بازل', 'تشيلسي', 'فيورنتينا', 'روما', 'ليفربول'], leagues: ['إنجلترا', 'إيطاليا'], ucl: true, wc: false, intlTrophies: 0, mates: ['فيرجيل فان دايك', 'ترينت ألكسندر أرنولد', 'أليسون بيكر'], traits: ['finisher', 'playmaker'] },
+        { id: 'mbappe', name: 'كيليان مبابي', nameEn: 'Kylian Mbappe', pos: 'ATT', tier: 'Icon', rating: 92, clubs: ['موناكو', 'باريس سان جيرمان', 'ريال مدريد'], leagues: ['فرنسا', 'إسبانيا'], ucl: false, wc: true, intlTrophies: 1, mates: ['نيمار', 'أشرف حكيمي', 'جود بيلينغهام'], traits: ['finisher'] },
+        { id: 'haaland', name: 'إيرلينغ هالاند', nameEn: 'Erling Haaland', pos: 'ATT', tier: 'Icon', rating: 91, clubs: ['مولده', 'سالزبورغ', 'بوروسيا دورتموند', 'مانشستر سيتي'], leagues: ['ألمانيا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['كيفين دي بروين', 'رودري', 'جود بيلينغهام'], traits: ['finisher'] },
+        { id: 'vinicius', name: 'فينيسيوس جونيور', nameEn: 'Vinicius Junior', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['فلامنغو', 'ريال مدريد'], leagues: ['إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['جود بيلينغهام', 'لوكا مودريتش', 'كريم بنزيما'], traits: ['finisher', 'playmaker'] },
+        { id: 'lewandowski', name: 'روبرت ليفاندوفسكي', nameEn: 'Robert Lewandowski', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['ليخ بوزنان', 'بوروسيا دورتموند', 'بايرن ميونخ', 'برشلونة'], leagues: ['ألمانيا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['توماس مولر', 'مانويل نوير', 'بيدري'], traits: ['finisher'] },
+        { id: 'benzema', name: 'كريم بنزيما', nameEn: 'Karim Benzema', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['ليون', 'ريال مدريد', 'الاتحاد'], leagues: ['فرنسا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 1, mates: ['كريستيانو رونالدو', 'لوكا مودريتش', 'فينيسيوس جونيور'], traits: ['finisher', 'playmaker'] },
+        { id: 'kane', name: 'هاري كين', nameEn: 'Harry Kane', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['توتنهام', 'بايرن ميونخ'], leagues: ['إنجلترا', 'ألمانيا'], ucl: false, wc: false, intlTrophies: 0, mates: ['سون هيونغ مين', 'جمال موسيالا', 'جود بيلينغهام'], traits: ['finisher', 'playmaker'] },
+        { id: 'neymar', name: 'نيمار', nameEn: 'Neymar Jr', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['سانتوس', 'برشلونة', 'باريس سان جيرمان', 'الهلال'], leagues: ['إسبانيا', 'فرنسا'], ucl: true, wc: false, intlTrophies: 1, mates: ['ليونيل ميسي', 'لويس سواريز', 'كيليان مبابي'], traits: ['playmaker', 'finisher'] },
+        { id: 'suarez', name: 'لويس سواريز', nameEn: 'Luis Suarez', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['غرونينغن', 'أياكس', 'ليفربول', 'برشلونة', 'أتلتيكو مدريد', 'إنتر ميامي'], leagues: ['هولندا', 'إنجلترا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 1, mates: ['ليونيل ميسي', 'نيمار', 'دييغو غودين'], traits: ['finisher'] },
+        { id: 'griezmann', name: 'أنطوان غريزمان', nameEn: 'Antoine Griezmann', pos: 'ATT', tier: 'Star', rating: 88, clubs: ['ريال سوسيداد', 'أتلتيكو مدريد', 'برشلونة'], leagues: ['إسبانيا'], ucl: false, wc: true, intlTrophies: 1, mates: ['دييغو غودين', 'كوكي', 'كيليان مبابي'], traits: ['playmaker', 'finisher'] },
+        { id: 'lautaro', name: 'لاوتارو مارتينيز', nameEn: 'Lautaro Martinez', pos: 'ATT', tier: 'Star', rating: 88, clubs: ['راسينغ كلوب', 'إنتر ميلان'], leagues: ['إيطاليا'], ucl: false, wc: true, intlTrophies: 3, mates: ['ليونيل ميسي', 'نيكولو باريلا', 'أليساندرو باستوني'], traits: ['finisher'] },
+        { id: 'son', name: 'سون هيونغ مين', nameEn: 'Son Heung-min', pos: 'ATT', tier: 'Star', rating: 87, clubs: ['هامبورغ', 'باير ليفركوزن', 'توتنهام'], leagues: ['ألمانيا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['هاري كين', 'كايل ووكر'], traits: ['finisher', 'playmaker'] },
+        { id: 'henry', name: 'تييري هنري', nameEn: 'Thierry Henry', pos: 'ATT', tier: 'Legend', rating: 94, clubs: ['موناكو', 'يوفنتوس', 'أرسنال', 'برشلونة', 'نيويورك ريد بولز'], leagues: ['فرنسا', 'إيطاليا', 'إنجلترا', 'إسبانيا'], ucl: true, wc: true, intlTrophies: 2, mates: ['باتريك فييرا', 'زين الدين زيدان', 'ليونيل ميسي'], traits: ['finisher', 'playmaker'] },
+        { id: 'r9', name: 'رونالدو نازاريو', nameEn: 'Ronaldo Nazario', pos: 'ATT', tier: 'Legend', rating: 95, clubs: ['كروزيرو', 'آيندهوفن', 'برشلونة', 'إنتر ميلان', 'ريال مدريد', 'ميلان'], leagues: ['هولندا', 'إسبانيا', 'إيطاليا'], ucl: false, wc: true, intlTrophies: 3, mates: ['زين الدين زيدان', 'روبرتو كارلوس', 'راؤول غونزاليس'], traits: ['finisher'] },
+        { id: 'ronaldinho', name: 'رونالدينيو', nameEn: 'Ronaldinho', pos: 'ATT', tier: 'Legend', rating: 93, clubs: ['غريميو', 'باريس سان جيرمان', 'برشلونة', 'ميلان'], leagues: ['فرنسا', 'إسبانيا', 'إيطاليا'], ucl: true, wc: true, intlTrophies: 2, mates: ['صامويل إيتو', 'كارليس بويول', 'ديكو'], traits: ['playmaker', 'finisher'] },
+        { id: 'etoo', name: 'صامويل إيتو', nameEn: 'Samuel Eto’o', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['ريال مدريد', 'مايوركا', 'برشلونة', 'إنتر ميلان', 'تشيلسي'], leagues: ['إسبانيا', 'إيطاليا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 2, mates: ['رونالدينيو', 'ليونيل ميسي', 'لوسيو'], traits: ['finisher'] },
+        { id: 'drogba', name: 'ديدييه دروغبا', nameEn: 'Didier Drogba', pos: 'ATT', tier: 'Icon', rating: 89, clubs: ['لو مان', 'غانغان', 'مارسيليا', 'تشيلسي', 'غلطة سراي'], leagues: ['فرنسا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['فرانك لامبارد', 'جون تيري', 'بيتر تشيك'], traits: ['finisher'] },
+        { id: 'aguero', name: 'سيرجيو أغويرو', nameEn: 'Sergio Aguero', pos: 'ATT', tier: 'Icon', rating: 89, clubs: ['إنديبندينتي', 'أتلتيكو مدريد', 'مانشستر سيتي', 'برشلونة'], leagues: ['إسبانيا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 1, mates: ['دافيد سيلفا', 'كيفين دي بروين', 'ليونيل ميسي'], traits: ['finisher'] },
+        { id: 'ibrahimovic', name: 'زلاتان إبراهيموفيتش', nameEn: 'Zlatan Ibrahimovic', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['مالمو', 'أياكس', 'يوفنتوس', 'إنتر ميلان', 'برشلونة', 'ميلان', 'باريس سان جيرمان', 'مانشستر يونايتد'], leagues: ['هولندا', 'إيطاليا', 'إسبانيا', 'فرنسا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['ماركو فيراتي', 'تياغو سيلفا', 'ليونيل ميسي'], traits: ['finisher'] },
+        { id: 'rooney', name: 'واين روني', nameEn: 'Wayne Rooney', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['إيفرتون', 'مانشستر يونايتد', 'دي سي يونايتد', 'ديربي كاونتي'], leagues: ['إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['كريستيانو رونالدو', 'بول سكولز', 'ريو فيرديناند'], traits: ['finisher', 'playmaker'] },
+        { id: 'robben', name: 'آرين روبن', nameEn: 'Arjen Robben', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['غرونينغن', 'آيندهوفن', 'تشيلسي', 'ريال مدريد', 'بايرن ميونخ'], leagues: ['هولندا', 'إنجلترا', 'إسبانيا', 'ألمانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['توماس مولر', 'مانويل نوير', 'فيليب لام'], traits: ['finisher', 'playmaker'] },
+        { id: 'ribery', name: 'فرانك ريبيري', nameEn: 'Franck Ribery', pos: 'ATT', tier: 'Icon', rating: 89, clubs: ['بولوني', 'بريست', 'ميتز', 'غلطة سراي', 'مارسيليا', 'بايرن ميونخ', 'فيورنتينا'], leagues: ['فرنسا', 'ألمانيا', 'إيطاليا'], ucl: true, wc: false, intlTrophies: 0, mates: ['توماس مولر', 'مانويل نوير', 'فيليب لام'], traits: ['playmaker', 'finisher'] },
+        { id: 'bale', name: 'غاريث بيل', nameEn: 'Gareth Bale', pos: 'ATT', tier: 'Icon', rating: 89, clubs: ['ساوثهامبتون', 'توتنهام', 'ريال مدريد', 'لوس أنجلوس'], leagues: ['إنجلترا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['لوكا مودريتش', 'كريستيانو رونالدو', 'كريم بنزيما'], traits: ['finisher'] },
+        { id: 'hazard', name: 'إيدن هازارد', nameEn: 'Eden Hazard', pos: 'ATT', tier: 'Icon', rating: 89, clubs: ['ليل', 'تشيلسي', 'ريال مدريد'], leagues: ['فرنسا', 'إنجلترا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['نغولو كانتي', 'كيفين دي بروين', 'تيبو كورتوا'], traits: ['playmaker', 'finisher'] },
+        { id: 'delpiero', name: 'أليساندرو ديل بييرو', nameEn: 'Alessandro Del Piero', pos: 'ATT', tier: 'Legend', rating: 91, clubs: ['بادوفا', 'يوفنتوس', 'سيدني'], leagues: ['إيطاليا'], ucl: true, wc: true, intlTrophies: 1, mates: ['جانلويجي بوفون', 'زين الدين زيدان', 'بافيل نيدفيد'], traits: ['finisher', 'playmaker'] },
+        { id: 'totti', name: 'فرانشيسكو توتي', nameEn: 'Francesco Totti', pos: 'ATT', tier: 'Legend', rating: 91, clubs: ['روما'], leagues: ['إيطاليا'], ucl: false, wc: true, intlTrophies: 1, mates: ['دانييلي دي روسي'], traits: ['playmaker', 'finisher'] },
+        { id: 'shevchenko', name: 'أندري شيفشينكو', nameEn: 'Andriy Shevchenko', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['دينامو كييف', 'ميلان', 'تشيلسي'], leagues: ['إيطاليا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['باولو مالديني', 'كاكا', 'أندريا بيرلو'], traits: ['finisher'] },
+        { id: 'mane', name: 'ساديو ماني', nameEn: 'Sadio Mane', pos: 'ATT', tier: 'Star', rating: 87, clubs: ['ميتز', 'سالزبورغ', 'ساوثهامبتون', 'ليفربول', 'بايرن ميونخ', 'النصر'], leagues: ['إنجلترا', 'ألمانيا'], ucl: true, wc: false, intlTrophies: 1, mates: ['محمد صلاح', 'فيرجيل فان دايك', 'إدوارد ميندي'], traits: ['finisher'] },
+        { id: 'werner', name: 'تيمو فيرنر', nameEn: 'Timo Werner', pos: 'ATT', tier: 'Star', rating: 83, clubs: ['شتوتغارت', 'لايبزيغ', 'تشيلسي', 'توتنهام'], leagues: ['ألمانيا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 1, mates: ['نغولو كانتي', 'سيزار أزبيليكويتا', 'يوشكو غفارديول'], traits: ['finisher'] },
+        { id: 'yamal', name: 'لامين يامال', nameEn: 'Lamine Yamal', pos: 'ATT', tier: 'Star', rating: 87, clubs: ['برشلونة'], leagues: ['إسبانيا'], ucl: false, wc: false, intlTrophies: 1, mates: ['بيدري', 'روبرت ليفاندوفسكي', 'رودري'], traits: ['playmaker', 'finisher'] },
+        { id: 'rodrygo', name: 'رودريغو', nameEn: 'Rodrygo', pos: 'ATT', tier: 'Star', rating: 86, clubs: ['سانتوس', 'ريال مدريد'], leagues: ['إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['فينيسيوس جونيور', 'جود بيلينغهام', 'لوكا مودريتش'], traits: ['finisher', 'playmaker'] },
+        { id: 'vanbasten', name: 'ماركو فان باستن', nameEn: 'Marco van Basten', pos: 'ATT', tier: 'Legend', rating: 94, clubs: ['أياكس', 'ميلان'], leagues: ['هولندا', 'إيطاليا'], ucl: true, wc: false, intlTrophies: 1, mates: ['رود خوليت', 'فرانك ريكارد', 'باولو مالديني'], traits: ['finisher'] },
+        { id: 'klinsmann', name: 'يورغن كلينسمان', nameEn: 'Jurgen Klinsmann', pos: 'ATT', tier: 'Icon', rating: 89, clubs: ['شتوتغارت', 'إنتر ميلان', 'موناكو', 'توتنهام', 'بايرن ميونخ'], leagues: ['ألمانيا', 'إيطاليا', 'إنجلترا', 'فرنسا'], ucl: false, wc: true, intlTrophies: 1, mates: ['لوثار ماتيوس'], traits: ['finisher'] },
+        { id: 'raul', name: 'راؤول غونزاليس', nameEn: 'Raul Gonzalez', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['ريال مدريد', 'شالكه'], leagues: ['إسبانيا', 'ألمانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['إيكر كاسياس', 'سيرجيو راموس', 'زين الدين زيدان'], traits: ['finisher'] },
+        { id: 'vannistelrooy', name: 'رود فان نيستلروي', nameEn: 'Ruud van Nistelrooy', pos: 'ATT', tier: 'Icon', rating: 90, clubs: ['دين بوش', 'هيرينفين', 'آيندهوفن', 'مانشستر يونايتد', 'ريال مدريد', 'هامبورغ'], leagues: ['هولندا', 'إنجلترا', 'إسبانيا', 'ألمانيا'], ucl: false, wc: false, intlTrophies: 0, mates: ['بول سكولز', 'ريو فيرديناند', 'كريستيانو رونالدو'], traits: ['finisher'] },
+        { id: 'torres', name: 'فرناندو توريس', nameEn: 'Fernando Torres', pos: 'ATT', tier: 'Icon', rating: 88, clubs: ['أتلتيكو مدريد', 'ليفربول', 'تشيلسي', 'ميلان'], leagues: ['إسبانيا', 'إنجلترا', 'إيطاليا'], ucl: true, wc: true, intlTrophies: 3, mates: ['ستيفن جيرارد', 'تشابي ألونسو', 'دافيد سيلفا'], traits: ['finisher'] },
+        { id: 'villa', name: 'دافيد فيا', nameEn: 'David Villa', pos: 'ATT', tier: 'Icon', rating: 89, clubs: ['سبورتينغ خيخون', 'ريال سرقسطة', 'فالنسيا', 'برشلونة', 'أتلتيكو مدريد'], leagues: ['إسبانيا'], ucl: true, wc: true, intlTrophies: 2, mates: ['ليونيل ميسي', 'تشافي هيرنانديز', 'أندريس إنييستا'], traits: ['finisher'] },
+        { id: 'pedro', name: 'بيدرو رودريغيز', nameEn: 'Pedro Rodriguez', pos: 'ATT', tier: 'Star', rating: 85, clubs: ['برشلونة', 'تشيلسي', 'روما', 'لاتسيو'], leagues: ['إسبانيا', 'إنجلترا', 'إيطاليا'], ucl: true, wc: true, intlTrophies: 3, mates: ['ليونيل ميسي', 'تشافي هيرنانديز', 'سيرجيو بوسكيتس'], traits: ['finisher', 'playmaker'] },
+        { id: 'saka', name: 'بوكايو ساكا', nameEn: 'Bukayo Saka', pos: 'ATT', tier: 'Star', rating: 88, clubs: ['أرسنال'], leagues: ['إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['مارتن أوديغارد', 'ديكلان رايس', 'ويليام ساليبا'], traits: ['playmaker', 'finisher'] },
+        { id: 'foden', name: 'فيل فودين', nameEn: 'Phil Foden', pos: 'ATT', tier: 'Star', rating: 88, clubs: ['مانشستر سيتي'], leagues: ['إنجلترا'], ucl: true, wc: false, intlTrophies: 0, mates: ['كيفين دي بروين', 'إيرلينغ هالاند', 'رودري'], traits: ['playmaker', 'finisher'] },
+        { id: 'sancho', name: 'جادون سانشو', nameEn: 'Jadon Sancho', pos: 'ATT', tier: 'Star', rating: 83, clubs: ['بوروسيا دورتموند', 'مانشستر يونايتد', 'تشيلسي'], leagues: ['ألمانيا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['جود بيلينغهام', 'إيرلينغ هالاند', 'برونو فرنانديز'], traits: ['playmaker', 'finisher'] },
+        { id: 'palmer', name: 'كول بالمر', nameEn: 'Cole Palmer', pos: 'ATT', tier: 'Star', rating: 87, clubs: ['مانشستر سيتي', 'تشيلسي'], leagues: ['إنجلترا'], ucl: true, wc: false, intlTrophies: 1, mates: ['كيفين دي بروين', 'إيرلينغ هالاند', 'فيل فودين'], traits: ['playmaker', 'finisher'] },
+        { id: 'osimhen', name: 'فيكتور أوسيمين', nameEn: 'Victor Osimhen', pos: 'ATT', tier: 'Star', rating: 87, clubs: ['فولفسبورغ', 'شارلروا', 'ليل', 'نابولي', 'غلطة سراي'], leagues: ['ألمانيا', 'فرنسا', 'إيطاليا'], ucl: false, wc: false, intlTrophies: 0, mates: ['مايك ماينيان', 'ديدييه دروغبا'], traits: ['finisher'] },
+        { id: 'leao', name: 'رافائيل لياو', nameEn: 'Rafael Leao', pos: 'ATT', tier: 'Star', rating: 86, clubs: ['سبورتينغ لشبونة', 'ليل', 'ميلان'], leagues: ['البرتغال', 'فرنسا', 'إيطاليا'], ucl: false, wc: false, intlTrophies: 0, mates: ['مايك ماينيان', 'ثيو هيرنانديز', 'برونو فرنانديز'], traits: ['playmaker', 'finisher'] },
+        { id: 'mahrez', name: 'رياض محرز', nameEn: 'Riyad Mahrez', pos: 'ATT', tier: 'Star', rating: 86, clubs: ['لو هافر', 'ليستر سيتي', 'مانشستر سيتي', 'الأهلي'], leagues: ['فرنسا', 'إنجلترا'], ucl: true, wc: false, intlTrophies: 1, mates: ['نغولو كانتي', 'كيفين دي بروين', 'إيرلينغ هالاند'], traits: ['playmaker', 'finisher'] },
+        { id: 'julian', name: 'جوليان ألفاريز', nameEn: 'Julian Alvarez', pos: 'ATT', tier: 'Star', rating: 87, clubs: ['ريفر بليت', 'مانشستر سيتي', 'أتلتيكو مدريد'], leagues: ['إنجلترا', 'إسبانيا'], ucl: true, wc: true, intlTrophies: 3, mates: ['ليونيل ميسي', 'إيرلينغ هالاند', 'أنطوان غريزمان'], traits: ['finisher', 'playmaker'] },
+        { id: 'depay', name: 'ممفيس ديباي', nameEn: 'Memphis Depay', pos: 'ATT', tier: 'Star', rating: 84, clubs: ['آيندهوفن', 'مانشستر يونايتد', 'ليون', 'برشلونة', 'أتلتيكو مدريد'], leagues: ['هولندا', 'إنجلترا', 'فرنسا', 'إسبانيا'], ucl: false, wc: false, intlTrophies: 0, mates: ['فيرجيل فان دايك', 'ماتياس دي ليخت', 'أنطوان غريزمان'], traits: ['finisher'] },
+        { id: 'giroud', name: 'أوليفييه جيرو', nameEn: 'Olivier Giroud', pos: 'ATT', tier: 'Star', rating: 84, clubs: ['غرونوبل', 'تور', 'مونبلييه', 'أرسنال', 'تشيلسي', 'ميلان'], leagues: ['فرنسا', 'إنجلترا', 'إيطاليا'], ucl: true, wc: true, intlTrophies: 2, mates: ['مسعود أوزيل', 'نغولو كانتي', 'كيليان مبابي'], traits: ['finisher'] },
+        { id: 'cavani', name: 'إدينسون كافاني', nameEn: 'Edinson Cavani', pos: 'ATT', tier: 'Star', rating: 86, clubs: ['دانوبيو', 'باليرمو', 'نابولي', 'باريس سان جيرمان', 'مانشستر يونايتد', 'فالنسيا'], leagues: ['إيطاليا', 'فرنسا', 'إنجلترا', 'إسبانيا'], ucl: false, wc: false, intlTrophies: 1, mates: ['لويس سواريز', 'دييغو غودين', 'كيليان مبابي'], traits: ['finisher'] },
+        { id: 'pele', name: 'بيليه', nameEn: 'Pele', pos: 'ATT', tier: 'Legend', rating: 96, clubs: ['سانتوس', 'نيويورك كوزموس'], leagues: ['أخرى'], ucl: false, wc: true, intlTrophies: 3, mates: ['نيمار'], traits: ['finisher', 'playmaker'] },
+        { id: 'overmars', name: 'مارك أوفرمارس', nameEn: 'Marc Overmars', pos: 'ATT', tier: 'Icon', rating: 88, clubs: ['أياكس', 'أرسنال', 'برشلونة'], leagues: ['هولندا', 'إنجلترا', 'إسبانيا'], ucl: true, wc: false, intlTrophies: 0, mates: ['دينيس بيركامب', 'تييري هنري'], traits: ['playmaker', 'finisher'] },
+        { id: 'bergkamp', name: 'دينيس بيركامب', nameEn: 'Dennis Bergkamp', pos: 'ATT', tier: 'Legend', rating: 91, clubs: ['أياكس', 'إنتر ميلان', 'أرسنال'], leagues: ['هولندا', 'إيطاليا', 'إنجلترا'], ucl: false, wc: false, intlTrophies: 0, mates: ['تييري هنري', 'مارك أوفرمارس'], traits: ['playmaker', 'finisher'] },
+      ];
+
+
+      // =====================================================================
+      // 2.b توسعة قاعدة البيانات: الجنسيات + لاعبون جدد + لاعبو الدوري المصري
+      // =====================================================================
+      const MAJOR_LEAGUES = ['إسبانيا', 'إنجلترا', 'ألمانيا', 'إيطاليا', 'فرنسا'];
+
+      const NATS = {
+        BE: ['بلجيكا', 'EU'], BR: ['البرازيل', 'SA'], DE: ['ألمانيا', 'EU'], SI: ['سلوفينيا', 'EU'],
+        IT: ['إيطاليا', 'EU'], AR: ['الأرجنتين', 'SA'], ES: ['إسبانيا', 'EU'], CZ: ['التشيك', 'EU'],
+        NL: ['هولندا', 'EU'], DK: ['الدنمارك', 'EU'], FR: ['فرنسا', 'EU'], PL: ['بولندا', 'EU'],
+        CH: ['سويسرا', 'EU'], MA: ['المغرب', 'AF'], CM: ['الكاميرون', 'AF'], EN: ['إنجلترا', 'EU'],
+        UY: ['أوروغواي', 'SA'], RS: ['صربيا', 'EU'], SC: ['اسكتلندا', 'EU'], CAN: ['كندا', 'NA'],
+        AT: ['النمسا', 'EU'], PT: ['البرتغال', 'EU'], HR: ['كرواتيا', 'EU'], SN: ['السنغال', 'AF'],
+        RO: ['رومانيا', 'EU'], CI: ['ساحل العاج', 'AF'], NO: ['النرويج', 'EU'], HU: ['المجر', 'EU'],
+        WAL: ['ويلز', 'EU'], KR: ['كوريا الجنوبية', 'AS'], SE: ['السويد', 'EU'], UA: ['أوكرانيا', 'EU'],
+        NG: ['نيجيريا', 'AF'], DZ: ['الجزائر', 'AF'], EG: ['مصر', 'AF'], GE: ['جورجيا', 'EU'],
+        TN: ['تونس', 'AF'], ZA: ['جنوب أفريقيا', 'AF'], CR: ['كوستاريكا', 'NA'], RU: ['روسيا', 'EU'],
+        GH: ['غانا', 'AF'], CO: ['كولومبيا', 'SA'],
+      };
+      const ARAB_NATS = ['EG', 'MA', 'DZ', 'TN'];
+
+      const NAT_BY_ID = Object.fromEntries((
+        'courtois:BE,alisson:BR,neuer:DE,terstegen:DE,oblak:SI,donnarumma:IT,martinez:AR,buffon:IT,casillas:ES,cech:CZ,vandersar:NL,schmeichel:DK,kahn:DE,dida:BR,ederson:BR,maignan:FR,szczesny:PL,sommer:CH,bounou:MA,onana:CM,barthez:FR,seaman:EN,toldo:IT,valdes:ES,' +
+        'vandijk:NL,ramos:ES,maldini:IT,nesta:IT,cannavaro:IT,puyol:ES,pique:ES,chiellini:IT,bonucci:IT,godin:UY,terry:EN,ferdinand:EN,vidic:RS,trent:EN,robertson:SC,hakimi:MA,davies:CAN,marcelo:BR,carvajal:ES,alaba:AT,rudiger:DE,rubendias:PT,saliba:FR,thiagosilva:BR,cafu:BR,robertocarlos:BR,lahm:DE,kompany:BE,thuram:FR,desailly:FR,varane:FR,hummels:DE,boateng:DE,azpilicueta:ES,walker:EN,gvardiol:HR,marquinhos:BR,kimmich:DE,theo:FR,bastoni:IT,kounde:FR,araujo:UY,mascherano:AR,lucio:BR,stam:NL,carvalho:PT,alba:ES,danialves:BR,deligt:NL,pepe:PT,koulibaly:SN,salgado:ES,bronckhorst:NL,chivu:RO,zanetti:AR,vertonghen:BE,' +
+        'debruyne:BE,modric:HR,kroos:DE,xavi:ES,iniesta:ES,busquets:ES,rodri:ES,bellingham:EN,pedri:ES,gavi:ES,valverde:UY,kante:FR,casemiro:BR,bruno:PT,gundogan:DE,zidane:FR,pirlo:IT,gattuso:IT,seedorf:NL,kaka:BR,gerrard:EN,lampard:EN,scholes:EN,xabialonso:ES,ozil:DE,yaya:CI,davidsilva:ES,fabregas:ES,ballack:DE,vieira:FR,verratti:IT,tchouameni:FR,camavinga:FR,odegaard:NO,rice:EN,wirtz:DE,musiala:DE,barella:IT,koke:ES,frenkie:NL,ze_roberto:BR,nedved:CZ,matthaus:DE,gullit:NL,rijkaard:NL,hagi:RO,deco:PT,vitinha:PT,macallister:AR,maradona:AR,neesken:NL,muller:DE,moussa_dembele:BE,kovacic:HR,szoboszlai:HU,carrick:EN,giggs:WAL,sneijder:NL,' +
+        'messi:AR,ronaldo:PT,salah:EG,mbappe:FR,haaland:NO,vinicius:BR,lewandowski:PL,benzema:FR,kane:EN,neymar:BR,suarez:UY,griezmann:FR,lautaro:AR,son:KR,henry:FR,r9:BR,ronaldinho:BR,etoo:CM,drogba:CI,aguero:AR,ibrahimovic:SE,rooney:EN,robben:NL,ribery:FR,bale:WAL,hazard:BE,delpiero:IT,totti:IT,shevchenko:UA,mane:SN,werner:DE,yamal:ES,rodrygo:BR,vanbasten:NL,klinsmann:DE,raul:ES,vannistelrooy:NL,torres:ES,villa:ES,pedro:ES,saka:EN,foden:EN,sancho:EN,palmer:EN,osimhen:NG,leao:PT,mahrez:DZ,julian:AR,depay:NL,giroud:FR,cavani:UY,pele:BR,overmars:NL,bergkamp:NL'
+      ).split(',').map((x) => x.split(':')));
+
+      const mk = (id, name, nameEn, pos, tier, rating, nat, clubs, leagues, ucl, wc, intl, mates, traits, eg) => ({
+        id, name, nameEn, pos, tier, rating, nat, clubs, leagues, ucl, wc, intlTrophies: intl, mates, traits, eg: Boolean(eg),
+      });
+
+      const NEW_PLAYERS = [
+        // ===== حراس مرمى عالميون جدد =====
+        mk('pickford', 'جوردان بيكفورد', 'Jordan Pickford', 'GK', 'Star', 85, 'EN', ['سندرلاند', 'إيفرتون'], ['إنجلترا'], false, false, 0, ['هاري كين', 'جود بيلينغهام'], ['shot_stopper']),
+        mk('navas', 'كيلور نافاس', 'Keylor Navas', 'GK', 'Icon', 87, 'CR', ['ليفانتي', 'ريال مدريد', 'باريس سان جيرمان'], ['إسبانيا', 'فرنسا'], true, false, 0, ['كريستيانو رونالدو', 'سيرجيو راموس', 'لوكا مودريتش'], ['shot_stopper']),
+        mk('lloris', 'هوغو لوريس', 'Hugo Lloris', 'GK', 'Icon', 87, 'FR', ['نيس', 'ليون', 'توتنهام'], ['فرنسا', 'إنجلترا'], false, true, 1, ['كيليان مبابي', 'أنطوان غريزمان', 'هاري كين'], ['shot_stopper']),
+        mk('handanovic', 'سمير هاندانوفيتش', 'Samir Handanovic', 'GK', 'Star', 85, 'SI', ['أودينيزي', 'إنتر ميلان'], ['إيطاليا'], false, false, 0, ['لاوتارو مارتينيز', 'نيكولو باريلا'], ['shot_stopper']),
+        mk('yashin', 'ليف ياشين', 'Lev Yashin', 'GK', 'Legend', 92, 'RU', ['دينامو موسكو'], ['أخرى'], false, false, 1, [], ['shot_stopper']),
+        mk('banks', 'غوردون بانكس', 'Gordon Banks', 'GK', 'Legend', 90, 'EN', ['ليستر سيتي', 'ستوك سيتي'], ['إنجلترا'], false, true, 1, ['بوبي مور'], ['shot_stopper']),
+        mk('zoff', 'دينو زوف', 'Dino Zoff', 'GK', 'Legend', 91, 'IT', ['أودينيزي', 'نابولي', 'يوفنتوس'], ['إيطاليا'], false, true, 2, [], ['shot_stopper']),
+
+        // ===== مدافعون عالميون جدد =====
+        mk('beckenbauer', 'فرانز بيكنباور', 'Franz Beckenbauer', 'DEF', 'Legend', 95, 'DE', ['بايرن ميونخ', 'نيويورك كوزموس', 'هامبورغ'], ['ألمانيا', 'أخرى'], true, true, 1, ['جيرد مولر'], ['ball_winner', 'playmaker']),
+        mk('baresi', 'فرانكو باريزي', 'Franco Baresi', 'DEF', 'Legend', 92, 'IT', ['ميلان'], ['إيطاليا'], true, false, 0, ['باولو مالديني', 'ماركو فان باستن', 'رود خوليت'], ['ball_winner']),
+        mk('moore', 'بوبي مور', 'Bobby Moore', 'DEF', 'Legend', 91, 'EN', ['وست هام', 'فولهام'], ['إنجلترا'], false, true, 1, ['غوردون بانكس'], ['ball_winner']),
+        mk('acole', 'أشلي كول', 'Ashley Cole', 'DEF', 'Icon', 88, 'EN', ['أرسنال', 'تشيلسي', 'روما', 'لوس أنجلوس غالاكسي'], ['إنجلترا', 'إيطاليا'], true, false, 0, ['تييري هنري', 'جون تيري', 'فرانك لامبارد', 'ديدييه دروغبا'], ['ball_winner', 'playmaker']),
+        mk('evra', 'باتريس إيفرا', 'Patrice Evra', 'DEF', 'Icon', 87, 'FR', ['موناكو', 'مانشستر يونايتد', 'يوفنتوس', 'مارسيليا'], ['فرنسا', 'إنجلترا', 'إيطاليا'], true, false, 0, ['ريو فيرديناند', 'نيمانيا فيديتش', 'واين روني', 'كريستيانو رونالدو'], ['ball_winner', 'playmaker']),
+        mk('cancelo', 'جواو كانسيلو', 'Joao Cancelo', 'DEF', 'Star', 86, 'PT', ['بنفيكا', 'فالنسيا', 'إنتر ميلان', 'يوفنتوس', 'مانشستر سيتي', 'بايرن ميونخ', 'برشلونة', 'الهلال'], ['البرتغال', 'إسبانيا', 'إيطاليا', 'إنجلترا', 'ألمانيا'], false, false, 1, ['كيفين دي بروين', 'برونو فرنانديز', 'روبن دياز'], ['playmaker']),
+
+        // ===== لاعبو وسط عالميون جدد =====
+        mk('platini', 'ميشيل بلاتيني', 'Michel Platini', 'MID', 'Legend', 94, 'FR', ['ناني', 'سانت إتيان', 'يوفنتوس'], ['فرنسا', 'إيطاليا'], true, false, 1, [], ['playmaker', 'finisher']),
+        mk('zico', 'زيكو', 'Zico', 'MID', 'Legend', 93, 'BR', ['فلامنغو', 'أودينيزي', 'كاشيما'], ['إيطاليا', 'أخرى'], false, false, 0, [], ['playmaker', 'finisher']),
+        mk('figo', 'لويس فيغو', 'Luis Figo', 'MID', 'Legend', 92, 'PT', ['سبورتينغ لشبونة', 'برشلونة', 'ريال مدريد', 'إنتر ميلان'], ['البرتغال', 'إسبانيا', 'إيطاليا'], true, false, 0, ['زين الدين زيدان', 'راؤول غونزاليس', 'روبرتو كارلوس', 'رونالدو نازاريو'], ['playmaker', 'finisher']),
+        mk('essien', 'مايكل إيسيان', 'Michael Essien', 'MID', 'Icon', 87, 'GH', ['باستيا', 'ليون', 'تشيلسي', 'ريال مدريد', 'ميلان'], ['فرنسا', 'إنجلترا', 'إسبانيا', 'إيطاليا'], true, false, 0, ['فرانك لامبارد', 'جون تيري', 'ديدييه دروغبا'], ['ball_winner']),
+        mk('isco', 'إيسكو', 'Isco', 'MID', 'Star', 86, 'ES', ['فالنسيا', 'مالاغا', 'ريال مدريد', 'إشبيلية', 'ريال بيتيس'], ['إسبانيا'], true, false, 0, ['كريستيانو رونالدو', 'توني كروس', 'لوكا مودريتش'], ['playmaker']),
+        mk('thiago', 'تياغو ألكانتارا', 'Thiago Alcantara', 'MID', 'Icon', 87, 'ES', ['برشلونة', 'بايرن ميونخ', 'ليفربول'], ['إسبانيا', 'ألمانيا', 'إنجلترا'], true, false, 0, ['ليونيل ميسي', 'روبرت ليفاندوفسكي', 'محمد صلاح'], ['playmaker']),
+        mk('jorginho', 'جورجينيو', 'Jorginho', 'MID', 'Star', 85, 'IT', ['فيرونا', 'نابولي', 'تشيلسي', 'أرسنال'], ['إيطاليا', 'إنجلترا'], true, false, 1, ['نغولو كانتي', 'ماتيو كوفاتشيتش', 'مارتن أوديغارد'], ['playmaker', 'ball_winner']),
+        mk('enzo', 'إنزو فيرنانديز', 'Enzo Fernandez', 'MID', 'Star', 86, 'AR', ['ريفر بليت', 'بنفيكا', 'تشيلسي'], ['البرتغال', 'إنجلترا'], false, true, 3, ['ليونيل ميسي', 'جوليان ألفاريز', 'أليكسيس ماك أليستر'], ['playmaker']),
+        mk('bruno_g', 'برونو غيمارايش', 'Bruno Guimaraes', 'MID', 'Star', 87, 'BR', ['أتلتيكو باراناينسي', 'ليون', 'نيوكاسل'], ['فرنسا', 'إنجلترا'], false, false, 0, [], ['playmaker', 'ball_winner']),
+        mk('bernardo', 'برناردو سيلفا', 'Bernardo Silva', 'MID', 'Star', 89, 'PT', ['بنفيكا', 'موناكو', 'مانشستر سيتي'], ['البرتغال', 'فرنسا', 'إنجلترا'], true, false, 2, ['كيفين دي بروين', 'رودري', 'إيرلينغ هالاند'], ['playmaker']),
+
+        // ===== مهاجمون عالميون جدد =====
+        mk('cruyff', 'يوهان كرويف', 'Johan Cruyff', 'ATT', 'Legend', 96, 'NL', ['أياكس', 'برشلونة', 'لوس أنجلوس أزتيكس', 'ليفانتي', 'فينورد'], ['هولندا', 'إسبانيا', 'أخرى'], true, false, 0, ['يوهان نيسكينز'], ['playmaker', 'finisher']),
+        mk('baggio', 'روبرتو باجيو', 'Roberto Baggio', 'ATT', 'Legend', 93, 'IT', ['فيتشنزا', 'فيورنتينا', 'يوفنتوس', 'ميلان', 'بولونيا', 'إنتر ميلان', 'بريشيا'], ['إيطاليا'], false, false, 0, ['أليساندرو ديل بييرو', 'باولو مالديني', 'جانلويجي بوفون'], ['playmaker', 'finisher']),
+        mk('rivaldo', 'ريفالدو', 'Rivaldo', 'ATT', 'Legend', 91, 'BR', ['بالميراس', 'ديبورتيفو لاكورونيا', 'برشلونة', 'ميلان', 'أولمبياكوس'], ['إسبانيا', 'إيطاليا'], true, true, 2, ['رونالدينيو', 'كاكا', 'روبرتو كارلوس', 'كافو'], ['finisher', 'playmaker']),
+        mk('batistuta', 'غابرييل باتيستوتا', 'Gabriel Batistuta', 'ATT', 'Icon', 91, 'AR', ['نيولز أولد بويز', 'ريفر بليت', 'بوكا جونيورز', 'فيورنتينا', 'روما', 'إنتر ميلان'], ['إيطاليا'], false, false, 2, ['دييغو مارادونا'], ['finisher']),
+        mk('eusebio', 'أوزيبيو', 'Eusebio', 'ATT', 'Legend', 93, 'PT', ['بنفيكا'], ['البرتغال'], true, false, 0, [], ['finisher']),
+        mk('gerd', 'جيرد مولر', 'Gerd Muller', 'ATT', 'Legend', 93, 'DE', ['بايرن ميونخ'], ['ألمانيا'], true, true, 2, ['فرانز بيكنباور'], ['finisher']),
+        mk('cantona', 'إريك كانتونا', 'Eric Cantona', 'ATT', 'Legend', 90, 'FR', ['أوسير', 'مارسيليا', 'بوردو', 'مونبلييه', 'ليدز يونايتد', 'مانشستر يونايتد'], ['فرنسا', 'إنجلترا'], false, false, 0, ['ريان غيغز', 'بول سكولز', 'بيتر شمايكل'], ['finisher', 'playmaker']),
+        mk('dembele', 'عثمان ديمبيلي', 'Ousmane Dembele', 'ATT', 'Star', 89, 'FR', ['رين', 'بوروسيا دورتموند', 'برشلونة', 'باريس سان جيرمان'], ['فرنسا', 'ألمانيا', 'إسبانيا'], true, true, 1, ['كيليان مبابي', 'أنطوان غريزمان', 'لويس سواريز'], ['playmaker', 'finisher']),
+        mk('kvara', 'خفيتشا كفاراتسخيليا', 'Khvicha Kvaratskhelia', 'ATT', 'Star', 88, 'GE', ['دينامو باتومي', 'روبين كازان', 'نابولي', 'باريس سان جيرمان'], ['أخرى', 'إيطاليا', 'فرنسا'], true, false, 0, ['فيكتور أوسيمين', 'أشرف حكيمي'], ['playmaker', 'finisher']),
+        mk('joaofelix', 'جواو فيليكس', 'Joao Felix', 'ATT', 'Star', 84, 'PT', ['بنفيكا', 'أتلتيكو مدريد', 'تشيلسي', 'برشلونة'], ['البرتغال', 'إسبانيا', 'إنجلترا'], false, false, 1, ['كريستيانو رونالدو', 'برونو فرنانديز', 'روبن دياز'], ['playmaker', 'finisher']),
+        mk('jesus', 'غابرييل جيسوس', 'Gabriel Jesus', 'ATT', 'Star', 85, 'BR', ['بالميراس', 'مانشستر سيتي', 'أرسنال'], ['إنجلترا'], false, false, 1, ['كيفين دي بروين', 'رودري', 'مارتن أوديغارد'], ['finisher']),
+        mk('isak', 'ألكسندر إيزاك', 'Alexander Isak', 'ATT', 'Star', 86, 'SE', ['إيه آي كيه', 'بوروسيا دورتموند', 'ريال سوسيداد', 'نيوكاسل', 'ليفربول'], ['ألمانيا', 'إسبانيا', 'إنجلترا'], false, false, 0, ['فيرجيل فان دايك', 'محمد صلاح'], ['finisher']),
+        mk('rashford', 'ماركوس راشفورد', 'Marcus Rashford', 'ATT', 'Star', 85, 'EN', ['مانشستر يونايتد'], ['إنجلترا'], false, false, 0, ['برونو فرنانديز', 'كاسيميرو'], ['finisher']),
+        mk('firmino', 'روبرتو فيرمينو', 'Roberto Firmino', 'ATT', 'Star', 86, 'BR', ['هوفنهايم', 'ليفربول', 'الأهلي السعودي'], ['ألمانيا', 'إنجلترا'], true, false, 1, ['محمد صلاح', 'ساديو ماني', 'فيرجيل فان دايك'], ['playmaker', 'finisher']),
+        mk('icardi', 'ماورو إيكاردي', 'Mauro Icardi', 'ATT', 'Star', 84, 'AR', ['سامبدوريا', 'إنتر ميلان', 'باريس سان جيرمان', 'غلطة سراي'], ['إيطاليا', 'فرنسا'], false, false, 0, ['كيليان مبابي', 'نيمار'], ['finisher']),
+        mk('vlahovic', 'دوشان فلاهوفيتش', 'Dusan Vlahovic', 'ATT', 'Star', 84, 'RS', ['فيورنتينا', 'يوفنتوس'], ['إيطاليا'], false, false, 0, [], ['finisher']),
+        mk('lukaku', 'روميلو لوكاكو', 'Romelu Lukaku', 'ATT', 'Star', 85, 'BE', ['أندرلخت', 'تشيلسي', 'ويست بروميتش ألبيون', 'إيفرتون', 'مانشستر يونايتد', 'إنتر ميلان', 'روما', 'نابولي'], ['إنجلترا', 'إيطاليا'], false, false, 0, ['إيدن هازارد', 'كيفين دي بروين', 'تيبو كورتوا'], ['finisher']),
+        mk('dybala', 'باولو ديبالا', 'Paulo Dybala', 'ATT', 'Star', 86, 'AR', ['إنستيتوتو', 'باليرمو', 'يوفنتوس', 'روما'], ['إيطاليا'], false, true, 3, ['ليونيل ميسي', 'جانلويجي بوفون', 'جورجيو كيليني'], ['playmaker', 'finisher']),
+        mk('dimaria', 'أنخيل دي ماريا', 'Angel Di Maria', 'ATT', 'Icon', 88, 'AR', ['روزاريو سنترال', 'بنفيكا', 'ريال مدريد', 'مانشستر يونايتد', 'باريس سان جيرمان', 'يوفنتوس'], ['البرتغال', 'إسبانيا', 'إنجلترا', 'فرنسا', 'إيطاليا'], true, true, 3, ['ليونيل ميسي', 'كريستيانو رونالدو', 'كيليان مبابي'], ['playmaker', 'finisher']),
+
+        // ===== الدوري المصري: حراس =====
+        mk('eg_shenawy', 'محمد الشناوي', 'Mohamed El Shenawy', 'GK', 'Star', 85, 'EG', ['الأهلي'], ['مصر'], false, false, 0, ['أحمد فتحي', 'محمود تريزيجيه', 'مروان عطية'], ['shot_stopper'], true),
+        mk('eg_hadary', 'عصام الحضري', 'Essam El Hadary', 'GK', 'Legend', 89, 'EG', ['دمياط', 'الأهلي', 'سيون'], ['مصر', 'سويسرا'], false, false, 3, ['محمد أبو تريكة', 'محمد زيدان', 'حسام غالي'], ['shot_stopper'], true),
+        mk('eg_shobeir', 'مصطفى شوبير', 'Mostafa Shobeir', 'GK', 'Star', 82, 'EG', ['الأهلي'], ['مصر'], false, false, 0, ['محمد الشناوي', 'محمد هاني'], ['shot_stopper'], true),
+
+        // ===== الدوري المصري: مدافعون =====
+        mk('eg_hegazi', 'أحمد حجازي', 'Ahmed Hegazi', 'DEF', 'Star', 84, 'EG', ['الأهلي', 'فيورنتينا', 'ويست بروميتش ألبيون', 'الاتحاد'], ['مصر', 'إيطاليا', 'إنجلترا'], false, false, 0, ['محمد صلاح', 'محمد النني'], ['ball_winner'], true),
+        mk('eg_abdelmonem', 'محمد عبد المنعم', 'Mohamed Abdelmonem', 'DEF', 'Star', 82, 'EG', ['الأهلي', 'نيس'], ['مصر', 'فرنسا'], false, false, 0, ['محمد الشناوي', 'مروان عطية'], ['ball_winner'], true),
+        mk('eg_maaloul', 'علي معلول', 'Ali Maaloul', 'DEF', 'Star', 84, 'TN', ['صفاقسي', 'الأهلي'], ['تونس', 'مصر'], false, false, 0, ['محمد الشناوي', 'محمود تريزيجيه'], ['playmaker'], true),
+        mk('eg_yasser', 'ياسر إبراهيم', 'Yasser Ibrahim', 'DEF', 'Star', 82, 'EG', ['الأهلي'], ['مصر'], false, false, 0, ['محمد الشناوي', 'مروان عطية'], ['ball_winner'], true),
+        mk('eg_hany', 'محمد هاني', 'Mohamed Hany', 'DEF', 'Star', 82, 'EG', ['الأهلي'], ['مصر'], false, false, 0, ['محمد الشناوي', 'مصطفى شوبير'], ['playmaker', 'ball_winner'], true),
+        mk('eg_fathy', 'أحمد فتحي', 'Ahmed Fathy', 'DEF', 'Icon', 86, 'EG', ['الأهلي', 'هال سيتي'], ['مصر', 'إنجلترا'], false, false, 2, ['محمد أبو تريكة', 'محمد زيدان', 'محمد صلاح'], ['ball_winner'], true),
+        mk('eg_ramzy', 'هاني رمزي', 'Hany Ramzy', 'DEF', 'Icon', 86, 'EG', ['الأهلي', 'نيوشاتيل زاماكس', 'فيردر بريمن', 'كايزرسلاوترن'], ['مصر', 'سويسرا', 'ألمانيا'], false, false, 1, ['حسام حسن', 'عصام الحضري'], ['ball_winner'], true),
+
+        // ===== الدوري المصري: وسط =====
+        mk('eg_aboutrika', 'محمد أبو تريكة', 'Mohamed Aboutrika', 'MID', 'Legend', 90, 'EG', ['ترسانة', 'الأهلي', 'بنيياس'], ['مصر', 'الإمارات'], false, false, 3, ['محمد زيدان', 'عصام الحضري', 'حسام غالي'], ['playmaker', 'finisher'], true),
+        mk('eg_elneny', 'محمد النني', 'Mohamed Elneny', 'MID', 'Star', 84, 'EG', ['المقاولون العرب', 'بازل', 'أرسنال', 'الجزيرة'], ['مصر', 'سويسرا', 'إنجلترا', 'الإمارات'], false, false, 0, ['محمد صلاح', 'أحمد حجازي', 'مارتن أوديغارد', 'ديكلان رايس'], ['ball_winner', 'playmaker'], true),
+        mk('eg_sobhi', 'رمضان صبحي', 'Ramadan Sobhi', 'MID', 'Star', 83, 'EG', ['الأهلي', 'ستوك سيتي', 'هيدرسفيلد', 'بيراميدز'], ['مصر', 'إنجلترا'], false, false, 0, ['محمد صلاح', 'محمود تريزيجيه'], ['playmaker', 'finisher'], true),
+        mk('eg_ghaly', 'حسام غالي', 'Hossam Ghaly', 'MID', 'Icon', 85, 'EG', ['الأهلي', 'فينورد', 'توتنهام'], ['مصر', 'هولندا', 'إنجلترا'], false, false, 1, ['محمد أبو تريكة', 'عصام الحضري', 'محمد زيدان'], ['ball_winner', 'playmaker'], true),
+        mk('eg_hamdi', 'حمدي فتحي', 'Hamdi Fathy', 'MID', 'Star', 80, 'EG', ['الأهلي', 'الوكرة'], ['مصر', 'قطر'], false, false, 0, ['محمد الشناوي', 'مروان عطية'], ['ball_winner'], true),
+        mk('eg_attia', 'مروان عطية', 'Marwan Attia', 'MID', 'Star', 83, 'EG', ['الأهلي'], ['مصر'], false, false, 0, ['محمد الشناوي', 'محمود تريزيجيه'], ['playmaker'], true),
+        mk('eg_soleya', 'عمرو السولية', 'Amr El Solia', 'MID', 'Star', 82, 'EG', ['الأهلي'], ['مصر'], false, false, 0, ['محمد الشناوي', 'مروان عطية'], ['ball_winner', 'playmaker'], true),
+        mk('eg_hashour', 'حسام عاشور', 'Hossam Ashour', 'MID', 'Icon', 84, 'EG', ['الأهلي'], ['مصر'], false, false, 0, ['محمد أبو تريكة', 'محمد زيدان'], ['ball_winner', 'playmaker'], true),
+
+        // ===== الدوري المصري: هجوم =====
+        mk('eg_khatib', 'محمود الخطيب', 'Mahmoud El Khatib', 'ATT', 'Legend', 91, 'EG', ['الأهلي'], ['مصر'], false, false, 1, [], ['finisher', 'playmaker'], true),
+        mk('eg_hossamh', 'حسام حسن', 'Hossam Hassan', 'ATT', 'Icon', 88, 'EG', ['الأهلي', 'الزمالك'], ['مصر'], false, false, 2, ['هاني رمزي', 'عصام الحضري'], ['finisher'], true),
+        mk('eg_mido', 'ميدو', 'Mido', 'ATT', 'Icon', 86, 'EG', ['الزمالك', 'خنت', 'أياكس', 'سيلتا فيغو', 'مارسيليا', 'روما', 'توتنهام', 'ميدلزبره', 'ويغان'], ['مصر', 'هولندا', 'إسبانيا', 'فرنسا', 'إيطاليا', 'إنجلترا'], false, false, 0, ['محمد زيدان', 'عصام الحضري'], ['finisher'], true),
+        mk('eg_zidan', 'محمد زيدان', 'Mohamed Zidan', 'ATT', 'Icon', 85, 'EG', ['الأهلي', 'فيردر بريمن', 'ماينتس', 'هامبورغ', 'بوروسيا دورتموند'], ['مصر', 'ألمانيا'], false, false, 1, ['محمد أبو تريكة', 'عصام الحضري', 'حسام غالي'], ['finisher', 'playmaker'], true),
+        mk('eg_marmoush', 'عمر مرموش', 'Omar Marmoush', 'ATT', 'Star', 87, 'EG', ['وادي دجلة', 'فولفسبورغ', 'سانت باولي', 'شتوتغارت', 'آينتراخت فرانكفورت', 'مانشستر سيتي'], ['مصر', 'ألمانيا', 'إنجلترا'], false, false, 0, ['محمد صلاح', 'محمد النني', 'إيرلينغ هالاند', 'رودري'], ['finisher', 'playmaker'], true),
+        mk('eg_mostafa', 'مصطفى محمد', 'Mostafa Mohamed', 'ATT', 'Star', 82, 'EG', ['الزمالك', 'غلطة سراي', 'نانت'], ['مصر', 'تركيا', 'فرنسا'], false, false, 0, ['محمد صلاح', 'محمد النني'], ['finisher'], true),
+        mk('eg_trezeguet', 'محمود تريزيجيه', 'Mahmoud Trezeguet', 'ATT', 'Star', 83, 'EG', ['الأهلي', 'كاسمباشا', 'أندرلخت', 'أستون فيلا', 'طرابزون سبور'], ['مصر', 'تركيا', 'بلجيكا', 'إنجلترا'], false, false, 0, ['محمد صلاح', 'محمد النني', 'أحمد حجازي'], ['playmaker', 'finisher'], true),
+        mk('eg_tau', 'بيرسي تاو', 'Percy Tau', 'ATT', 'Star', 80, 'ZA', ['ماميلودي صنداونز', 'برايتون', 'أندرلخت', 'الأهلي'], ['جنوب أفريقيا', 'إنجلترا', 'بلجيكا', 'مصر'], false, false, 0, ['محمود تريزيجيه', 'مروان عطية'], ['finisher', 'playmaker'], true),
+        mk('eg_zaki', 'عمرو زكي', 'Amr Zaki', 'ATT', 'Star', 83, 'EG', ['الزمالك', 'لوكوموتيف موسكو', 'ويغان'], ['مصر', 'روسيا', 'إنجلترا'], false, false, 0, ['محمد زيدان', 'حسام غالي'], ['finisher'], true),
+      ];
+      RAW_PLAYERS.push(...NEW_PLAYERS);
+      // لاعبون قدامى لعبوا في مصر ضمن القاعدة الأصلية
+      RAW_PLAYERS.forEach((p) => { if (p.id === 'salah' && !p.leagues.includes('مصر')) p.leagues.unshift('مصر'); });
+
+      const PLAYERS_DB = RAW_PLAYERS.map((item, idx) => {
+        const defaultMission = SABOTAGE_MISSIONS[idx % SABOTAGE_MISSIONS.length];
+        const natCode = item.nat || NAT_BY_ID[item.id] || 'XX';
+        const natInfo = NATS[natCode] || ['غير محدد', 'XX'];
+        return {
+          id: item.id,
+          eg: Boolean(item.eg),
+          natCode: natCode,
+          natAr: natInfo[0],
+          cont: natInfo[1],
+          name: item.name,
+          nameEn: item.nameEn,
+          pos: item.pos,
+          tier: item.tier,
+          rating: item.rating,
+          clubs: item.clubs.slice(),
+          leagues: item.leagues.slice(),
+          ucl: Boolean(item.ucl),
+          wc: Boolean(item.wc),
+          intlTrophies: Number(item.intlTrophies || 0),
+          mates: item.mates.slice(),
+          traits: item.traits.slice(),
+          spySabotage: { ...defaultMission },
+        };
+      });
+
+      // =====================================================================
+      // 3. مُركّب الصوت المحلي عبر Web Audio API (بدون أي ملفات خارجية)
+      // =====================================================================
+      const soundEngine = (() => {
+        let enabled = true;
+        let ctx = null;
+
+        function getCtx() {
+          if (!enabled) return null;
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!ctx) ctx = new AudioCtx();
+            if (ctx.state === 'suspended') {
+              ctx.resume().catch(() => {});
+            }
+            return ctx;
+          } catch (_) {
+            return null;
+          }
+        }
+
+        function tone(freq, duration, type, gainPeak, delay = 0) {
+          try {
+            const audioCtx = getCtx();
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (_) {}
+        }
+
+        return {
+          isEnabled() { return enabled; },
+          toggle() {
+            enabled = !enabled;
+            if (enabled) getCtx();
+            return enabled;
+          },
+          click() { tone(520, 0.06, 'triangle', 0.045); },
+          select() { tone(660, 0.08, 'sine', 0.05); },
+          spyAlert() {
+            tone(310, 0.14, 'sawtooth', 0.05, 0);
+            tone(235, 0.2, 'sawtooth', 0.05, 0.11);
+          },
+          innocent() {
+            tone(587, 0.09, 'sine', 0.05, 0);
+            tone(784, 0.14, 'sine', 0.05, 0.08);
+          },
+          goal() {
+            tone(523.25, 0.12, 'triangle', 0.07, 0);
+            tone(659.25, 0.12, 'triangle', 0.07, 0.1);
+            tone(783.99, 0.25, 'triangle', 0.08, 0.2);
+          },
+          whistle() {
+            tone(880, 0.18, 'sine', 0.05, 0);
+            tone(880, 0.18, 'sine', 0.05, 0.22);
+          },
+        };
+      })();
+
+      // =====================================================================
+      // 4. حالة التطبيق والمباراة
+      // =====================================================================
+      const config = {
+        mode: 'AI',
+        squadSize: 10,
+        ambiguity: 'HIGH',
+        pool: 'MIXED',
+      };
+
+      let game = null;
+      let handoffCallback = null;
+      let matchInterval = null;
+      let matchPaused = false;
+      let matchSpeed = 1;
+      let matchEventCursor = 0;
+
+      // =====================================================================
+      // 5. أدوات مساعدة وشارات SVG هندسية نقية
+      // =====================================================================
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function showToast(msg) {
+        const box = $('toastBox');
+        const txt = $('toastMsg');
+        if (!box || !txt) return;
+        txt.textContent = msg;
+        box.classList.add('visible');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          box.classList.remove('visible');
+        }, 2500);
+      }
+
+      function setBanner(phaseLabel, text) {
+        if ($('statusPhaseBadge')) $('statusPhaseBadge').textContent = phaseLabel;
+        if ($('statusBannerText')) $('statusBannerText').textContent = text;
+      }
+
+      function closeAllModals() {
+        if ($('rulesModal')) $('rulesModal').classList.add('hidden');
+        if ($('suspectResultModal')) $('suspectResultModal').classList.add('hidden');
+      }
+
+      function switchView(viewId) {
+        ['view-setup', 'view-handoff', 'view-plantSpy', 'view-eliminate', 'view-match'].forEach((id) => {
+          const el = $(id);
+          if (!el) return;
+          if (id === viewId) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        });
+        if (switchView._cur !== viewId) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        switchView._cur = viewId;
+      }
+
+      function clearMatchLoop() {
+        if (matchInterval !== null) {
+          clearInterval(matchInterval);
+          matchInterval = null;
+        }
+      }
+
+      function posArabic(pos) {
+        if (pos === 'GK') return 'حارس';
+        if (pos === 'DEF') return 'دفاع';
+        if (pos === 'MID') return 'وسط';
+        return 'هجوم';
+      }
+
+      function jerseySvgMarkup(pos) {
+        const fillMap = {
+          GK: '#d97706',
+          DEF: '#0284c7',
+          MID: '#059669',
+          ATT: '#e11d48',
+        };
+        const fill = fillMap[pos] || '#059669';
+        return `
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" style="flex-shrink: 0;">
+            <path d="M8 5L11 3H17L20 5L25 8L22.5 13L20 11.5V24H8V11.5L5.5 13L3 8L8 5Z" fill="${fill}" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.2" stroke-linejoin="round" />
+            <circle cx="14" cy="14" r="3" fill="#ffffff" fill-opacity="0.22" />
+          </svg>
+        `;
+      }
+
+      function syncSoundButtons() {
+        const on = soundEngine.isEnabled();
+        if ($('toggleSoundBtn')) $('toggleSoundBtn').textContent = on ? '🔊 الصوت: يعمل' : '🔇 الصوت: متوقف';
+        if ($('setupSoundToggleBtn')) $('setupSoundToggleBtn').textContent = on ? '🔊 الصوت مفعّل' : '🔇 الصوت متوقف';
+      }
+
+      function shuffleCopy(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      // =====================================================================
+      // 6. سحب التشكيلات وتوليد التلميحات الحقيقية حسب مستوى الغموض
+      // =====================================================================
+      function drawBalancedSquads(size) {
+        const plan = size === 8
+          ? { gk: 1, def: 3, mid: 2, att: 2 }
+          : { gk: 1, def: 3, mid: 3, att: 3 };
+
+        const isEgyptPlayer = (p) => p.eg || p.leagues.includes('مصر');
+        let poolList = PLAYERS_DB.slice();
+        if (config.pool === 'EGYPT') poolList = PLAYERS_DB.filter(isEgyptPlayer);
+        else if (config.pool === 'WORLD') poolList = PLAYERS_DB.filter((p) => !p.eg);
+
+        const enough = (list) => ['GK', 'DEF', 'MID', 'ATT'].every(
+          (pos) => list.filter((p) => p.pos === pos).length >= plan[pos.toLowerCase()] * 2
+        );
+        if (!enough(poolList)) {
+          poolList = PLAYERS_DB.slice();
+          showToast('عدد اللاعبين في المصدر المختار غير كافٍ، تم استخدام القاعدة الكاملة.');
+        }
+
+        const gks = shuffleCopy(poolList.filter((p) => p.pos === 'GK'));
+        const defs = shuffleCopy(poolList.filter((p) => p.pos === 'DEF'));
+        const mids = shuffleCopy(poolList.filter((p) => p.pos === 'MID'));
+        const atts = shuffleCopy(poolList.filter((p) => p.pos === 'ATT'));
+
+        const clonePlayer = (p) => ({
+          ...p,
+          clubs: p.clubs.slice(),
+          leagues: p.leagues.slice(),
+          mates: p.mates.slice(),
+          traits: p.traits.slice(),
+          spySabotage: { ...p.spySabotage },
+        });
+
+        const squad1 = [
+          ...gks.slice(0, plan.gk),
+          ...defs.slice(0, plan.def),
+          ...mids.slice(0, plan.mid),
+          ...atts.slice(0, plan.att),
+        ].map(clonePlayer);
+
+        const squad2 = [
+          ...gks.slice(plan.gk, plan.gk * 2),
+          ...defs.slice(plan.def, plan.def * 2),
+          ...mids.slice(plan.mid, plan.mid * 2),
+          ...atts.slice(plan.att, plan.att * 2),
+        ].map(clonePlayer);
+
+        return [squad1, squad2];
+      }
+
+      function generateTruthfulClue(spy, squad, ambiguity) {
+        const predicates = [
+          {
+            text: 'الجاسوس لعب في أكثر من دوري من الدوريات الخمسة الكبرى (إنجلترا، إسبانيا، إيطاليا، ألمانيا، فرنسا).',
+            test: (p) => p.leagues.filter((l) => MAJOR_LEAGUES.includes(l)).length >= 2,
+          },
+          {
+            text: 'الجاسوس لم يتوج بكأس العالم للمنتخبات.',
+            test: (p) => p.wc === false,
+          },
+          {
+            text: 'الجاسوس سبق له التتويج بلقب كأس العالم للمنتخبات.',
+            test: (p) => p.wc === true,
+          },
+          {
+            text: 'الجاسوس حقق بطولة دولية أو قارية واحدة على الأقل مع منتخب بلده.',
+            test: (p) => p.intlTrophies >= 1,
+          },
+          {
+            text: 'الجاسوس لم يحقق أي بطولة دولية أو قارية مع منتخب بلده.',
+            test: (p) => p.intlTrophies === 0,
+          },
+          {
+            text: 'الجاسوس يمتلك لقب دوري أبطال أوروبا.',
+            test: (p) => p.ucl === true,
+          },
+          {
+            text: 'الجاسوس لم يسبق له الفوز بدوري أبطال أوروبا.',
+            test: (p) => p.ucl === false,
+          },
+          {
+            text: 'الجاسوس مثّل 3 أندية أو أكثر في مسيرته المذكورة.',
+            test: (p) => p.clubs.length >= 3,
+          },
+          {
+            text: 'الجاسوس زامل لاعباً واحداً على الأقل من تشكيلتك الحالية.',
+            test: (p) => squad.some((other) => other.id !== p.id && p.mates.includes(other.name)),
+          },
+          {
+            text: 'الجاسوس لعب في الدوري الإسباني أو الإنجليزي.',
+            test: (p) => p.leagues.includes('إسبانيا') || p.leagues.includes('إنجلترا'),
+          },
+          {
+            text: 'الجاسوس لعب في الدوري الإيطالي أو الألماني.',
+            test: (p) => p.leagues.includes('إيطاليا') || p.leagues.includes('ألمانيا'),
+          },
+          {
+            text: 'الجاسوس يشغل مركز الدفاع أو حراسة المرمى.',
+            test: (p) => p.pos === 'DEF' || p.pos === 'GK',
+          },
+          {
+            text: 'الجاسوس يشغل مركز خط الوسط أو الهجوم.',
+            test: (p) => p.pos === 'MID' || p.pos === 'ATT',
+          },
+          {
+            text: 'الجاسوس يمتلك سمة افتكاك الكرة أو التصدي.',
+            test: (p) => p.traits.includes('ball_winner') || p.traits.includes('shot_stopper'),
+          },
+          {
+            text: 'الجاسوس يمتلك سمة صناعة اللعب أو الإنهاء الهجومي.',
+            test: (p) => p.traits.includes('playmaker') || p.traits.includes('finisher'),
+          },
+          {
+            text: 'الجاسوس سبق له اللعب في الدوري المصري.',
+            test: (p) => p.leagues.includes('مصر'),
+          },
+          {
+            text: 'الجاسوس لم يلعب في الدوري المصري قط.',
+            test: (p) => !p.leagues.includes('مصر'),
+          },
+          {
+            text: 'الجاسوس يحمل جنسية دولة أوروبية.',
+            test: (p) => p.cont === 'EU',
+          },
+          {
+            text: 'الجاسوس لا يحمل جنسية دولة أوروبية.',
+            test: (p) => p.cont !== 'EU',
+          },
+          {
+            text: 'الجاسوس يحمل جنسية دولة إفريقية.',
+            test: (p) => p.cont === 'AF',
+          },
+          {
+            text: 'الجاسوس من أمريكا الجنوبية.',
+            test: (p) => p.cont === 'SA',
+          },
+          {
+            text: 'الجاسوس عربي الجنسية.',
+            test: (p) => ARAB_NATS.includes(p.natCode),
+          },
+          {
+            text: 'الجاسوس ليس عربي الجنسية.',
+            test: (p) => !ARAB_NATS.includes(p.natCode),
+          },
+          {
+            text: 'تقييم الجاسوس 90 أو أكثر.',
+            test: (p) => p.rating >= 90,
+          },
+          {
+            text: 'تقييم الجاسوس أقل من 88.',
+            test: (p) => p.rating < 88,
+          },
+          {
+            text: 'الجاسوس من فئة الأساطير (Legend).',
+            test: (p) => p.tier === 'Legend',
+          },
+          {
+            text: 'الجاسوس ليس من فئة الأساطير (Legend).',
+            test: (p) => p.tier !== 'Legend',
+          },
+        ];
+
+        const normCh = (c) => ('أإآ'.includes(c) ? 'ا' : c);
+        const firstCh = normCh((spy.name || '').trim().charAt(0));
+        if (firstCh) {
+          predicates.push({
+            text: `اسم الجاسوس بالعربية يبدأ بحرف «${firstCh === 'ا' ? 'الألف' : firstCh}».`,
+            test: (p) => normCh((p.name || '').trim().charAt(0)) === firstCh,
+          });
+        }
+
+        const valid = predicates
+          .filter((item) => item.test(spy))
+          .map((item) => ({
+            text: item.text,
+            test: item.test,
+            matchesInSquad: squad.filter((pl) => item.test(pl)).length,
+          }));
+
+        if (!valid.length) {
+          return {
+            text: `الجاسوس لاعب في مركز (${posArabic(spy.pos)}) بتقييم ${spy.rating}.`,
+            test: (p) => p.pos === spy.pos,
+          };
+        }
+
+        let candidates = valid;
+        if (ambiguity === 'MEDIUM') {
+          const midBand = valid.filter((v) => v.matchesInSquad >= 2 && v.matchesInSquad <= 4);
+          if (midBand.length) candidates = midBand;
+        } else if (ambiguity === 'HIGH') {
+          const highBand = valid.filter((v) => v.matchesInSquad >= 3 && v.matchesInSquad <= 6);
+          if (highBand.length) candidates = highBand;
+        } else if (ambiguity === 'EXTREME') {
+          const extBand = valid.filter((v) => v.matchesInSquad >= 4);
+          if (extBand.length) candidates = extBand;
+        }
+
+        const picked = candidates[Math.floor(Math.random() * candidates.length)];
+        return { text: picked.text, test: picked.test };
+      }
+
+      // =====================================================================
+      // 7. بدء التحدي ومرحلة زرع الجاسوس
+      // =====================================================================
+      function startNewChallenge() {
+        clearMatchLoop();
+        closeAllModals();
+        soundEngine.click();
+
+        const raw1 = ($('coach1NameInput') && $('coach1NameInput').value.trim()) || '';
+        const raw2 = ($('coach2NameInput') && $('coach2NameInput').value.trim()) || '';
+        const p1Name = raw1 || 'الكابتن زياد';
+        const p2Name = raw2 || (config.mode === 'AI' ? 'المدرب الذكي' : 'الكابتن أحمد');
+
+        const [squad1, squad2] = drawBalancedSquads(config.squadSize);
+        const elimSchedule = config.squadSize === 8 ? [1, 1, 1] : [2, 2, 1];
+
+        game = {
+          mode: config.mode,
+          squadSize: config.squadSize,
+          ambiguity: config.ambiguity,
+          elimSchedule,
+          coaches: [
+            {
+              index: 0,
+              name: p1Name,
+              isAI: false,
+              squad: squad1,
+              eliminatedIds: [],
+              plantedSpyIdOnOpp: null,
+              plantedSabotageOnOpp: null,
+              spyInMySquadId: null,
+              sabotageInMySquad: null,
+              clueForMySquad: '',
+              clueTest: null,
+              suspectCardUsed: false,
+              inspectedMap: {},
+            },
+            {
+              index: 1,
+              name: p2Name,
+              isAI: config.mode === 'AI',
+              squad: squad2,
+              eliminatedIds: [],
+              plantedSpyIdOnOpp: null,
+              plantedSabotageOnOpp: null,
+              spyInMySquadId: null,
+              sabotageInMySquad: null,
+              clueForMySquad: '',
+              clueTest: null,
+              suspectCardUsed: false,
+              inspectedMap: {},
+            },
+          ],
+          plantTurnIndex: 0,
+          draftSpyPlayerId: null,
+          draftSabotageId: null,
+          elimRoundIdx: 0,
+          elimTurnIdx: 0,
+          suspectCardArmed: false,
+          selectedElimIds: [],
+          matchData: null,
+        };
+
+        setBanner('زرع الجاسوس', `تم سحب التشكيلتين (${config.squadSize} لاعبين لكل طرف). ابدأ بزرع الجاسوس!`);
+        beginPlantTurn(0);
+      }
+
+      function requestHandoff(title, description, onReady) {
+        handoffCallback = onReady;
+        if ($('handoffTitle')) $('handoffTitle').textContent = title;
+        if ($('handoffDescription')) $('handoffDescription').textContent = description;
+        setBanner('تمرير الجهاز', title);
+        switchView('view-handoff');
+      }
+
+      function beginPlantTurn(turnIdx) {
+        if (!game) return;
+        game.plantTurnIndex = turnIdx;
+        game.draftSpyPlayerId = null;
+        game.draftSabotageId = null;
+
+        const actor = game.coaches[turnIdx];
+        const target = game.coaches[turnIdx === 0 ? 1 : 0];
+
+        if (actor.isAI) {
+          const aiSpy = target.squad[Math.floor(Math.random() * target.squad.length)];
+          const aiSab = aiSpy.spySabotage || SABOTAGE_MISSIONS[0];
+
+          actor.plantedSpyIdOnOpp = aiSpy.id;
+          actor.plantedSabotageOnOpp = { ...aiSab };
+
+          target.spyInMySquadId = aiSpy.id;
+          target.sabotageInMySquad = { ...aiSab };
+          const aiClue = generateTruthfulClue(aiSpy, target.squad, game.ambiguity);
+          target.clueForMySquad = aiClue.text;
+          target.clueTest = aiClue.test;
+
+          showToast(`${actor.name} زرع جاسوساً في تشكيلتك!`);
+          advanceAfterPlant(turnIdx);
+          return;
+        }
+
+        if (game.mode === 'PVP') {
+          requestHandoff(
+            `دور ${actor.name} السري`,
+            `مرّر الجهاز إلى ${actor.name} لاختيار جاسوس ومهمة تخريبية داخل تشكيلة ${target.name}.`,
+            () => renderPlantView(turnIdx)
+          );
+        } else {
+          renderPlantView(turnIdx);
+        }
+      }
+
+      function renderPlantView(turnIdx) {
+        const actor = game.coaches[turnIdx];
+        const target = game.coaches[turnIdx === 0 ? 1 : 0];
+
+        setBanner('زرع الجاسوس', `${actor.name} يختار جاسوساً ومهمة تخريبية في تشكيلة ${target.name}.`);
+        if ($('plantActorLabel')) $('plantActorLabel').textContent = `المدرب: ${actor.name}`;
+        if ($('plantTargetLabel')) $('plantTargetLabel').textContent = target.name;
+        if ($('plantStepIndicator')) {
+          $('plantStepIndicator').textContent = game.draftSpyPlayerId
+            ? '2) راجع المهمة ثم اضغط «تأكيد زرع الجاسوس»'
+            : '1) اضغط على لاعب من التشكيلة';
+        }
+
+        if (!game.draftSpyPlayerId) {
+          if ($('sabotageBox')) $('sabotageBox').classList.add('hidden');
+          if ($('confirmSpyPlantBtn')) $('confirmSpyPlantBtn').disabled = true;
+        } else {
+          if ($('sabotageBox')) $('sabotageBox').classList.remove('hidden');
+          if ($('confirmSpyPlantBtn')) $('confirmSpyPlantBtn').disabled = !game.draftSabotageId;
+        }
+
+        const grid = $('plantOpponentGrid');
+        if (grid) {
+          grid.innerHTML = '';
+          target.squad.forEach((player) => {
+            grid.appendChild(
+              buildPlayerCard(player, {
+                isSpyPick: game.draftSpyPlayerId === player.id,
+                onSelect: () => {
+                  soundEngine.select();
+                  game.draftSpyPlayerId = player.id;
+                  game.draftSabotageId = (player.spySabotage && player.spySabotage.id) || SABOTAGE_MISSIONS[0].id;
+                  if ($('pickedSpyNameDisplay')) {
+                    $('pickedSpyNameDisplay').textContent = `${player.name} (${posArabic(player.pos)} • ${player.rating})`;
+                  }
+                  renderPlantView(game.plantTurnIndex);
+                },
+              })
+            );
+          });
+        }
+
+        renderSabotageChoices(target);
+        switchView('view-plantSpy');
+      }
+
+      function renderSabotageChoices(targetCoach) {
+        const list = $('sabotageOptionsList');
+        if (!list) return;
+        list.innerHTML = '';
+
+        const pickedPlayer = targetCoach.squad.find((p) => p.id === game.draftSpyPlayerId);
+
+        SABOTAGE_MISSIONS.forEach((mission) => {
+          const isSelected = game.draftSabotageId === mission.id;
+          const isRecommended = pickedPlayer && pickedPlayer.spySabotage && pickedPlayer.spySabotage.id === mission.id;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isSelected ? 'sabotage-option selected' : 'sabotage-option';
+          btn.innerHTML = `
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px;">
+              <span style="font-size: 13px; font-weight: 900; color: #ffffff;">${mission.label}</span>
+              ${isRecommended ? '<span style="background: rgba(16,185,129,0.2); color: var(--emerald-bright); padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 800;">مقترحة</span>' : ''}
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted);">${mission.desc}</div>
+          `;
+
+          btn.addEventListener('click', () => {
+            soundEngine.select();
+            game.draftSabotageId = mission.id;
+            renderPlantView(game.plantTurnIndex);
+          });
+
+          list.appendChild(btn);
+        });
+      }
+
+      function confirmSpyPlanting() {
+        if (!game || !game.draftSpyPlayerId || !game.draftSabotageId) return;
+        soundEngine.spyAlert();
+
+        const actorIdx = game.plantTurnIndex;
+        const targetIdx = actorIdx === 0 ? 1 : 0;
+        const actor = game.coaches[actorIdx];
+        const target = game.coaches[targetIdx];
+
+        const spyObj = target.squad.find((p) => p.id === game.draftSpyPlayerId);
+        const missionObj = SABOTAGE_MISSIONS.find((m) => m.id === game.draftSabotageId) || SABOTAGE_MISSIONS[0];
+        if (!spyObj) return;
+
+        actor.plantedSpyIdOnOpp = spyObj.id;
+        actor.plantedSabotageOnOpp = { ...missionObj };
+
+        target.spyInMySquadId = spyObj.id;
+        target.sabotageInMySquad = { ...missionObj };
+        const humanClue = generateTruthfulClue(spyObj, target.squad, game.ambiguity);
+        target.clueForMySquad = humanClue.text;
+        target.clueTest = humanClue.test;
+
+        showToast(`تم زرع الجاسوس (${spyObj.name}) في تشكيلة ${target.name}.`);
+        advanceAfterPlant(actorIdx);
+      }
+
+      function advanceAfterPlant(completedTurnIdx) {
+        if (completedTurnIdx === 0) {
+          beginPlantTurn(1);
+        } else {
+          startEliminationPhase(0, 0);
+        }
+      }
+
+      // =====================================================================
+      // 8. مرحلة التصفية وكارت المشتبه به
+      // =====================================================================
+      function startEliminationPhase(roundIdx, turnIdx) {
+        if (!game) return;
+        game.elimRoundIdx = roundIdx;
+        game.elimTurnIdx = turnIdx;
+        switchView._cur = null;
+        game.suspectCardArmed = false;
+        game.selectedElimIds = [];
+
+        const coach = game.coaches[turnIdx];
+        const needRemove = game.elimSchedule[roundIdx];
+
+        if (coach.isAI) {
+          runAISmartElimination(roundIdx, turnIdx);
+          return;
+        }
+
+        if (game.mode === 'PVP') {
+          requestHandoff(
+            `تصفية تشكيلة ${coach.name}`,
+            `الجولة ${roundIdx + 1}: اختر ${needRemove} ${needRemove === 1 ? 'لاعب' : 'لاعبين'} لاستبعاده من تشكيلتك.`,
+            () => renderEliminationView()
+          );
+        } else {
+          renderEliminationView();
+        }
+      }
+
+      function runAISmartElimination(roundIdx, aiIdx) {
+        const aiCoach = game.coaches[aiIdx];
+        const needRemove = game.elimSchedule[roundIdx];
+        const alive = aiCoach.squad.filter((p) => !aiCoach.eliminatedIds.includes(p.id));
+
+        if (!aiCoach.suspectCardUsed && roundIdx >= 1 && alive.length >= 4) {
+          const candidate = alive.find((p) => !aiCoach.inspectedMap[p.id]) || alive[0];
+          if (candidate) {
+            aiCoach.suspectCardUsed = true;
+            aiCoach.inspectedMap[candidate.id] = candidate.id === aiCoach.spyInMySquadId ? 'SPY' : 'INNOCENT';
+          }
+        }
+
+        const scored = alive.map((p) => {
+          let score = p.rating;
+          if (aiCoach.inspectedMap[p.id] === 'SPY') score -= 45;
+          if (aiCoach.inspectedMap[p.id] === 'INNOCENT') score += 8;
+          else if (typeof aiCoach.clueTest === 'function' && aiCoach.clueTest(p)) score -= 12;
+          score += (Math.random() * 8 - 4);
+          return { player: p, score };
+        });
+
+        scored.sort((a, b) => a.score - b.score);
+        const removedIds = scored.slice(0, needRemove).map((x) => x.player.id);
+        aiCoach.eliminatedIds.push(...removedIds);
+
+        showToast(`${aiCoach.name} استبعد ${needRemove} ${needRemove === 1 ? 'لاعب' : 'لاعبين'}.`);
+        proceedEliminationFlow(roundIdx, aiIdx);
+      }
+
+      function renderEliminationView() {
+        const roundIdx = game.elimRoundIdx;
+        const coach = game.coaches[game.elimTurnIdx];
+        const needRemove = game.elimSchedule[roundIdx];
+        const alive = coach.squad.filter((p) => !coach.eliminatedIds.includes(p.id));
+
+        setBanner(
+          `التصفية (جولة ${roundIdx + 1}/${game.elimSchedule.length})`,
+          `${coach.name}: استبعد ${needRemove} ${needRemove === 1 ? 'لاعب' : 'لاعبين'} للوصول إلى 5 لاعبين.`
+        );
+
+        if ($('elimCoachBadge')) $('elimCoachBadge').textContent = `تشكيلة ${coach.name}`;
+        if ($('elimRoundInfo')) $('elimRoundInfo').textContent = `الجولة ${roundIdx + 1} من ${game.elimSchedule.length}`;
+        if ($('elimRequiredCountText')) $('elimRequiredCountText').textContent = String(needRemove);
+        if ($('elimRemainingNow')) $('elimRemainingNow').textContent = String(alive.length);
+        if ($('elimClueDisplay')) $('elimClueDisplay').textContent = coach.clueForMySquad || 'لا يوجد تلميح.';
+
+        const cardBtn = $('toggleSuspectCardBtn');
+        const cardSub = $('suspectCardSubtext');
+        if (cardBtn && cardSub) {
+          if (coach.suspectCardUsed) {
+            cardBtn.disabled = true;
+            cardBtn.textContent = 'تم الاستخدام';
+            cardSub.textContent = 'استُخدم الكارت مسبقاً';
+          } else {
+            cardBtn.disabled = false;
+            cardBtn.textContent = game.suspectCardArmed ? 'وضع الفحص نشط' : 'استخدام الكارت';
+            cardSub.textContent = 'متاح مرة واحدة طوال المباراة';
+          }
+        }
+
+        if ($('suspectModeAlert')) {
+          if (game.suspectCardArmed) $('suspectModeAlert').classList.remove('hidden');
+          else $('suspectModeAlert').classList.add('hidden');
+        }
+
+        const grid = $('elimSquadGrid');
+        if (grid) {
+          grid.innerHTML = '';
+          coach.squad.forEach((player) => {
+            const isElim = coach.eliminatedIds.includes(player.id);
+            const inspectedState = coach.inspectedMap[player.id] || null;
+            grid.appendChild(
+              buildPlayerCard(player, {
+                isEliminated: isElim,
+                isSelectedElim: game.selectedElimIds.includes(player.id),
+                isSuspectMode: game.suspectCardArmed && !isElim,
+                inspectedStatus: inspectedState,
+                onSelect: () => handleElimCardClick(player),
+              })
+            );
+          });
+        }
+
+        refreshElimBottomBar(needRemove);
+        switchView('view-eliminate');
+      }
+
+      function handleElimCardClick(player) {
+        if (!game || !player) return;
+        const coach = game.coaches[game.elimTurnIdx];
+        if (!coach || coach.eliminatedIds.includes(player.id)) return;
+
+        if (game.suspectCardArmed) {
+          inspectPlayerWithSuspectCard(coach, player);
+          return;
+        }
+
+        soundEngine.select();
+        const needRemove = game.elimSchedule[game.elimRoundIdx];
+        const idx = game.selectedElimIds.indexOf(player.id);
+
+        if (idx >= 0) {
+          game.selectedElimIds.splice(idx, 1);
+        } else {
+          if (game.selectedElimIds.length >= needRemove) {
+            game.selectedElimIds.shift();
+          }
+          game.selectedElimIds.push(player.id);
+        }
+
+        renderEliminationView();
+      }
+
+      function toggleSuspectCardMode() {
+        if (!game) return;
+        const coach = game.coaches[game.elimTurnIdx];
+        if (!coach || coach.suspectCardUsed) {
+          showToast('لقد استخدمت كارت المشتبه به مسبقاً!');
+          return;
+        }
+        soundEngine.click();
+        game.suspectCardArmed = !game.suspectCardArmed;
+        renderEliminationView();
+      }
+
+      function inspectPlayerWithSuspectCard(coach, player) {
+        coach.suspectCardUsed = true;
+        game.suspectCardArmed = false;
+
+        const isSpy = player.id === coach.spyInMySquadId;
+        coach.inspectedMap[player.id] = isSpy ? 'SPY' : 'INNOCENT';
+
+        const modal = $('suspectResultModal');
+        const card = $('suspectResultCard');
+        const icon = $('suspectResultIcon');
+        const nameEl = $('suspectResultPlayerName');
+        const verdictEl = $('suspectResultVerdict');
+        const textEl = $('suspectResultText');
+
+        if (nameEl) nameEl.textContent = player.name;
+
+        if (isSpy) {
+          soundEngine.spyAlert();
+          if (card) card.style.borderColor = 'var(--rose-bright)';
+          if (icon) icon.textContent = '🚨';
+          if (verdictEl) {
+            verdictEl.style.background = '#e11d48';
+            verdictEl.style.color = '#ffffff';
+            verdictEl.textContent = 'مشتبه به (جاسوس مزروع)';
+          }
+          if (textEl) {
+            textEl.textContent = `تحذير: ${player.name} هو الجاسوس المزروع داخل تشكيلتك! استبعاده يحمي فريقك من مهمته التخريبية.`;
+          }
+        } else {
+          soundEngine.innocent();
+          if (card) card.style.borderColor = 'var(--sky)';
+          if (icon) icon.textContent = '🛡️';
+          if (verdictEl) {
+            verdictEl.style.background = '#0284c7';
+            verdictEl.style.color = '#ffffff';
+            verdictEl.textContent = 'غير مشتبه به';
+          }
+          if (textEl) {
+            textEl.textContent = `${player.name} غير مشتبه به ولا يحمل صفة الجاسوس المزروع في تشكيلتك.`;
+          }
+        }
+
+        renderEliminationView();
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      function refreshElimBottomBar(needRemove) {
+        const coach = game.coaches[game.elimTurnIdx];
+        const chosen = coach.squad.filter((p) => game.selectedElimIds.includes(p.id));
+        if ($('elimSelectedSummary')) {
+          $('elimSelectedSummary').textContent = chosen.length ? chosen.map((p) => p.name).join('، ') : 'لا أحد';
+        }
+        if ($('elimCounterBadge')) {
+          $('elimCounterBadge').textContent = `${chosen.length}/${needRemove}`;
+        }
+        if ($('confirmEliminationBtn')) {
+          $('confirmEliminationBtn').disabled = chosen.length !== needRemove;
+        }
+      }
+
+      function confirmEliminationChoice() {
+        if (!game) return;
+        const roundIdx = game.elimRoundIdx;
+        const turnIdx = game.elimTurnIdx;
+        const coach = game.coaches[turnIdx];
+        const needRemove = game.elimSchedule[roundIdx];
+
+        if (game.selectedElimIds.length !== needRemove) return;
+        soundEngine.click();
+
+        coach.eliminatedIds.push(...game.selectedElimIds);
+        game.selectedElimIds = [];
+        game.suspectCardArmed = false;
+
+        proceedEliminationFlow(roundIdx, turnIdx);
+      }
+
+      function proceedEliminationFlow(roundIdx, turnIdx) {
+        if (turnIdx === 0) {
+          startEliminationPhase(roundIdx, 1);
+        } else if (roundIdx + 1 < game.elimSchedule.length) {
+          startEliminationPhase(roundIdx + 1, 0);
+        } else {
+          enterSpyRevealAndMatchReady();
+        }
+      }
+
+      // =====================================================================
+      // 9. كشف الجواسيس ومحاكاة مباراة 5 ضد 5 والملخص
+      // =====================================================================
+      function getFinalFive(coach) {
+        return coach.squad.filter((p) => !coach.eliminatedIds.includes(p.id)).slice(0, 5);
+      }
+
+      function enterSpyRevealAndMatchReady() {
+        clearMatchLoop();
+        soundEngine.whistle();
+
+        const c1 = game.coaches[0];
+        const c2 = game.coaches[1];
+        const f1 = getFinalFive(c1);
+        const f2 = getFinalFive(c2);
+
+        const spy1InFinal = f1.some((p) => p.id === c1.spyInMySquadId);
+        const spy2InFinal = f2.some((p) => p.id === c2.spyInMySquadId);
+
+        const spy1Obj = c1.squad.find((p) => p.id === c1.spyInMySquadId) || null;
+        const spy2Obj = c2.squad.find((p) => p.id === c2.spyInMySquadId) || null;
+
+        setBanner('كشف الجواسيس', 'اكتملت التصفية إلى 5 لاعبين لكل طرف. راجع موقف الجواسيس ثم ابدأ المباراة.');
+
+        if ($('spyRevealGrid')) {
+          const buildSide = (coach, finalList, spyObj, survived) => {
+            const chips = finalList.map((pl) => {
+              const flagged = survived && spyObj && pl.id === spyObj.id;
+              return `<span style="display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; border: 1px solid ${flagged ? 'var(--rose-bright)' : 'var(--border)'}; background: ${flagged ? 'rgba(225,29,72,0.22)' : 'rgba(0,0,0,0.4)'}; color: ${flagged ? '#fecdd3' : 'var(--text-main)'};">${pl.name} (${posArabic(pl.pos)} ${pl.rating})${flagged ? ' 🕵️‍♂️' : ''}</span>`;
+            }).join(' ');
+
+            const note = survived && spyObj && coach.sabotageInMySquad
+              ? `<div style="font-size: 12px; font-weight: 800; color: var(--rose-bright); margin-top: 8px;">⚠️ الجاسوس ${spyObj.name} نجا داخل الخماسي! المهمة: ${coach.sabotageInMySquad.label}.</div>`
+              : `<div style="font-size: 12px; font-weight: 800; color: var(--emerald-bright); margin-top: 8px;">✅ الجاسوس (${spyObj ? spyObj.name : '—'}) خارج الخماسي النهائي.</div>`;
+
+            return `
+              <div style="background: rgba(4,12,8,0.75); border: 1px solid var(--border); border-radius: 16px; padding: 14px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+                  <strong style="font-size: 15px;">${coach.name}</strong>
+                  <span style="padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 900; background: ${survived ? 'rgba(244,63,94,0.2)' : 'rgba(16,185,129,0.2)'}; color: ${survived ? '#fda4af' : 'var(--emerald-bright)'};">${survived ? 'جاسوس متسلل' : 'تشكيلة آمنة'}</span>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;">${chips}</div>
+                ${note}
+              </div>
+            `;
+          };
+
+          $('spyRevealGrid').innerHTML = buildSide(c1, f1, spy1Obj, spy1InFinal) + buildSide(c2, f2, spy2Obj, spy2InFinal);
+        }
+
+        if ($('spyRevealCard')) $('spyRevealCard').classList.remove('hidden');
+        if ($('liveMatchBoard')) $('liveMatchBoard').classList.add('hidden');
+        if ($('matchCommentaryPanel')) $('matchCommentaryPanel').classList.add('hidden');
+        if ($('matchSummaryPanel')) $('matchSummaryPanel').classList.add('hidden');
+
+        switchView('view-match');
+      }
+
+      function simulateMatchTimeline() {
+        const c1 = game.coaches[0];
+        const c2 = game.coaches[1];
+        const f1 = getFinalFive(c1);
+        const f2 = getFinalFive(c2);
+
+        const activeSpy1 = f1.find((p) => p.id === c1.spyInMySquadId) || null;
+        const activeSpy2 = f2.find((p) => p.id === c2.spyInMySquadId) || null;
+        const purgedSpy1 = !activeSpy1 && c1.spyInMySquadId ? c1.squad.find((p) => p.id === c1.spyInMySquadId) || null : null;
+        const purgedSpy2 = !activeSpy2 && c2.spyInMySquadId ? c2.squad.find((p) => p.id === c2.spyInMySquadId) || null : null;
+
+        const avgRating = (arr) => (arr.length ? arr.reduce((s, p) => s + p.rating, 0) / arr.length : 85);
+
+        const pickRole = (squad, trait, avoidId) => {
+          const pool = squad.filter((p) => p.id !== avoidId && p.traits.includes(trait));
+          if (pool.length) return pool[Math.floor(Math.random() * pool.length)];
+          const nonSpy = squad.filter((p) => p.id !== avoidId);
+          return (nonSpy.length ? nonSpy : squad)[0];
+        };
+
+        let pwr1 = avgRating(f1) + (Math.random() * 2.4 - 1.2);
+        let pwr2 = avgRating(f2) + (Math.random() * 2.4 - 1.2);
+
+        if (activeSpy1 && c1.sabotageInMySquad) pwr1 -= c1.sabotageInMySquad.penalty * 2.2;
+        if (activeSpy2 && c2.sabotageInMySquad) pwr2 -= c2.sabotageInMySquad.penalty * 2.2;
+        if (purgedSpy1) pwr1 += 1.2;
+        if (purgedSpy2) pwr2 += 1.2;
+
+        const share1 = Math.min(0.66, Math.max(0.34, pwr1 / Math.max(1, pwr1 + pwr2)));
+        let poss1 = Math.round(share1 * 100);
+        let poss2 = 100 - poss1;
+
+        let shots1 = 0;
+        let shots2 = 0;
+        let acc1 = Math.min(93, Math.max(72, Math.round(84 + (pwr1 - pwr2) * 0.6)));
+        let acc2 = Math.min(93, Math.max(72, Math.round(84 + (pwr2 - pwr1) * 0.6)));
+        let score1 = 0;
+        let score2 = 0;
+
+        const events = [];
+
+        if (purgedSpy1) {
+          events.push({
+            minute: 5,
+            kind: 'clean',
+            poss1, poss2, shots1, shots2, acc1, acc2,
+            text: `🛡️ استبعاد المشتبه به (${purgedSpy1.name}) منح تشكيلة ${c1.name} تماسكاً منذ البداية.`,
+          });
+        }
+        if (purgedSpy2) {
+          events.push({
+            minute: 8,
+            kind: 'clean',
+            poss1, poss2, shots1, shots2, acc1, acc2,
+            text: `🛡️ استبعاد المشتبه به (${purgedSpy2.name}) حافظ على توازن خطوط ${c2.name}.`,
+          });
+        }
+
+        const slots = [14, 24, 36, 48, 60, 72, 82, 89];
+        slots.forEach((minute, i) => {
+          if (minute === 24 && activeSpy1 && c1.sabotageInMySquad) {
+            poss1 = Math.max(35, poss1 - 3);
+            poss2 = 100 - poss1;
+            acc1 = Math.max(68, acc1 - 5);
+            shots2 += 1;
+
+            const sab = c1.sabotageInMySquad;
+            let msg = `🕵️‍♂️ تخريب من الجاسوس (${activeSpy1.name}) في صفوف ${c1.name}: ${sab.desc}`;
+            if (sab.type === 'no_assist') msg = `🕵️‍♂️ الجاسوس (${activeSpy1.name}) لدى ${c1.name} يرفض صناعة الأسيست ويعيد الكرة للخلف في لحظة حاسمة!`;
+            else if (sab.type === 'turnover_mid') msg = `🕵️‍♂️ الجاسوس (${activeSpy1.name}) يفقد الكرة في وسط الملعب لصالح ${c2.name}!`;
+            else if (sab.type === 'miss_sitter') msg = `🕵️‍♂️ الجاسوس (${activeSpy1.name}) يهدر فرصة محققة أمام المرمى لفريق ${c1.name}!`;
+
+            events.push({ minute, kind: 'sabotage', poss1, poss2, shots1, shots2, acc1, acc2, text: msg });
+
+            if (Math.random() < 0.58) {
+              score2 += 1;
+              const scorer2 = pickRole(f2, 'finisher', activeSpy2 ? activeSpy2.id : '');
+              events.push({
+                minute: minute + 1,
+                kind: 'goal',
+                team: 2,
+                poss1, poss2, shots1, shots2, acc1, acc2,
+                text: `⚽ هدف لـ ${c2.name} عبر ${scorer2.name} مستغلاً هفوة الجاسوس ${activeSpy1.name}!`,
+              });
+            }
+            return;
+          }
+
+          if (minute === 72 && activeSpy2 && c2.sabotageInMySquad) {
+            poss2 = Math.max(35, poss2 - 3);
+            poss1 = 100 - poss2;
+            acc2 = Math.max(68, acc2 - 5);
+            shots1 += 1;
+
+            const sab = c2.sabotageInMySquad;
+            let msg = `🕵️‍♂️ تخريب من الجاسوس (${activeSpy2.name}) في صفوف ${c2.name}: ${sab.desc}`;
+            if (sab.type === 'no_assist') msg = `🕵️‍♂️ الجاسوس (${activeSpy2.name}) لدى ${c2.name} يمتنع عن التمريرة الحاسمة ويقتل هجمة واعدة!`;
+            else if (sab.type === 'turnover_mid') msg = `🕵️‍♂️ الجاسوس (${activeSpy2.name}) يفقد الكرة في وسط الملعب ويفتح المساحات لـ ${c1.name}!`;
+            else if (sab.type === 'miss_sitter') msg = `🕵️‍♂️ الجاسوس (${activeSpy2.name}) يضيع فرصة سهلة داخل المنطقة لصالح ${c2.name}!`;
+
+            events.push({ minute, kind: 'sabotage', poss1, poss2, shots1, shots2, acc1, acc2, text: msg });
+
+            if (Math.random() < 0.58) {
+              score1 += 1;
+              const scorer1 = pickRole(f1, 'finisher', activeSpy1 ? activeSpy1.id : '');
+              events.push({
+                minute: minute + 1,
+                kind: 'goal',
+                team: 1,
+                poss1, poss2, shots1, shots2, acc1, acc2,
+                text: `⚽ هدف لـ ${c1.name} بتوقيع ${scorer1.name} بعد خطأ الجاسوس ${activeSpy2.name}!`,
+              });
+            }
+            return;
+          }
+
+          const atkTeam = Math.random() < share1 ? 1 : 2;
+          const atkSquad = atkTeam === 1 ? f1 : f2;
+          const defSquad = atkTeam === 1 ? f2 : f1;
+          const atkSpy = atkTeam === 1 ? activeSpy1 : activeSpy2;
+          const defSpy = atkTeam === 1 ? activeSpy2 : activeSpy1;
+
+          const creator = pickRole(atkSquad, 'playmaker', atkSpy ? atkSpy.id : '');
+          const shooter = pickRole(atkSquad, 'finisher', atkSpy ? atkSpy.id : '');
+          const defender = pickRole(defSquad, 'ball_winner', defSpy ? defSpy.id : '');
+          const keeper = defSquad.find((p) => p.pos === 'GK') || defSquad[0];
+
+          if (atkTeam === 1) {
+            shots1 += 1;
+            poss1 = Math.min(68, poss1 + 1);
+            poss2 = 100 - poss1;
+          } else {
+            shots2 += 1;
+            poss2 = Math.min(68, poss2 + 1);
+            poss1 = 100 - poss2;
+          }
+
+          const scored = i % 2 === 1 || Math.random() < 0.42;
+          if (scored) {
+            if (atkTeam === 1) score1 += 1;
+            else score2 += 1;
+            const teamName = atkTeam === 1 ? c1.name : c2.name;
+            events.push({
+              minute,
+              kind: 'goal',
+              team: atkTeam,
+              poss1, poss2, shots1, shots2, acc1, acc2,
+              text: `⚽ هدف لـ ${teamName}! صناعة من ${creator.name} وإنهاء متقن بواسطة ${shooter.name}.`,
+            });
+          } else if (i % 2 === 0) {
+            events.push({
+              minute,
+              kind: 'play',
+              poss1, poss2, shots1, shots2, acc1, acc2,
+              text: `🧤 تصدٍ رائع من الحارس ${keeper.name} يبعد تسديدة ${shooter.name} بعد لمسة من ${creator.name}.`,
+            });
+          } else {
+            events.push({
+              minute,
+              kind: 'play',
+              poss1, poss2, shots1, shots2, acc1, acc2,
+              text: `🛡️ افتكاك نظيف من ${defender.name} يوقف انطلاقة ${creator.name} في الوقت المناسب.`,
+            });
+          }
+        });
+
+        if (score1 === score2) {
+          if (pwr1 >= pwr2) {
+            score1 += 1;
+            shots1 += 1;
+            const finisher1 = pickRole(f1, 'finisher', activeSpy1 ? activeSpy1.id : '');
+            events.push({
+              minute: 90,
+              kind: 'goal',
+              team: 1,
+              poss1, poss2, shots1, shots2, acc1, acc2,
+              text: `🔥 هدف الفوز في الدقيقة 90 لـ ${c1.name} عبر ${finisher1.name}!`,
+            });
+          } else {
+            score2 += 1;
+            shots2 += 1;
+            const finisher2 = pickRole(f2, 'finisher', activeSpy2 ? activeSpy2.id : '');
+            events.push({
+              minute: 90,
+              kind: 'goal',
+              team: 2,
+              poss1, poss2, shots1, shots2, acc1, acc2,
+              text: `🔥 هدف الفوز في الدقيقة 90 لـ ${c2.name} عبر ${finisher2.name}!`,
+            });
+          }
+        }
+
+        const motmPool = score1 >= score2
+          ? f1.filter((p) => !activeSpy1 || p.id !== activeSpy1.id)
+          : f2.filter((p) => !activeSpy2 || p.id !== activeSpy2.id);
+        const motm = (motmPool.length ? motmPool : [...f1, ...f2]).sort((a, b) => b.rating - a.rating)[0] || null;
+
+        return {
+          c1, c2, f1, f2,
+          activeSpy1, activeSpy2, purgedSpy1, purgedSpy2,
+          motm, score1, score2, poss1, poss2, shots1, shots2, acc1, acc2, events,
+        };
+      }
+
+      function renderStatsSnapshot(ev, s1, s2) {
+        if ($('boardScore1')) $('boardScore1').textContent = String(s1);
+        if ($('boardScore2')) $('boardScore2').textContent = String(s2);
+        if ($('statPoss1Val')) $('statPoss1Val').textContent = `${ev.poss1}%`;
+        if ($('statPoss2Val')) $('statPoss2Val').textContent = `${ev.poss2}%`;
+        if ($('statPoss1Bar')) $('statPoss1Bar').style.width = `${ev.poss1}%`;
+        if ($('statPoss2Bar')) $('statPoss2Bar').style.width = `${ev.poss2}%`;
+        if ($('statShots1Val')) $('statShots1Val').textContent = String(ev.shots1);
+        if ($('statShots2Val')) $('statShots2Val').textContent = String(ev.shots2);
+        if ($('statAcc1Val')) $('statAcc1Val').textContent = `${ev.acc1}%`;
+        if ($('statAcc2Val')) $('statAcc2Val').textContent = `${ev.acc2}%`;
+      }
+
+      function pushCommentaryItem(ev) {
+        const list = $('matchCommentaryList');
+        if (!list) return;
+        const item = document.createElement('div');
+        let cls = 'comment-item';
+        if (ev.kind === 'goal') cls += ' ev-goal';
+        else if (ev.kind === 'sabotage') cls += ' ev-sabotage';
+        else if (ev.kind === 'clean') cls += ' ev-clean';
+        item.className = cls;
+        item.innerHTML = `
+          <span style="flex-shrink: 0; background: rgba(0,0,0,0.55); color: var(--amber-bright); padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 900;">${ev.minute}'</span>
+          <span>${ev.text}</span>
+        `;
+        list.prepend(item);
+      }
+
+      function startMatchSimulation() {
+        if (!game) return;
+        clearMatchLoop();
+        soundEngine.whistle();
+
+        const data = simulateMatchTimeline();
+        game.matchData = data;
+        matchEventCursor = 0;
+        matchPaused = false;
+        matchSpeed = 1;
+
+        setBanner('مباراة 5 ضد 5', `${data.c1.name} ضد ${data.c2.name} — البث المباشر جاري.`);
+
+        if ($('spyRevealCard')) $('spyRevealCard').classList.add('hidden');
+        if ($('liveMatchBoard')) $('liveMatchBoard').classList.remove('hidden');
+        if ($('matchCommentaryPanel')) $('matchCommentaryPanel').classList.remove('hidden');
+        if ($('matchSummaryPanel')) $('matchSummaryPanel').classList.add('hidden');
+        if ($('pngFallbackPreviewWrap')) $('pngFallbackPreviewWrap').classList.add('hidden');
+
+        if ($('boardTeam1Name')) $('boardTeam1Name').textContent = data.c1.name;
+        if ($('boardTeam2Name')) $('boardTeam2Name').textContent = data.c2.name;
+        if ($('boardTeam1SpyTag')) $('boardTeam1SpyTag').textContent = data.activeSpy1 ? `جاسوس: ${data.activeSpy1.name}` : 'بدون جاسوس نشط ✓';
+        if ($('boardTeam2SpyTag')) $('boardTeam2SpyTag').textContent = data.activeSpy2 ? `جاسوس: ${data.activeSpy2.name}` : 'بدون جاسوس نشط ✓';
+
+        if ($('boardMinuteTag')) $('boardMinuteTag').textContent = "1'";
+        if ($('boardHalfTag')) $('boardHalfTag').textContent = 'الشوط الأول';
+        if ($('matchPlayPauseBtn')) $('matchPlayPauseBtn').textContent = '⏸️ إيقاف مؤقت';
+        if ($('matchFastForwardBtn')) $('matchFastForwardBtn').classList.remove('hidden');
+        if ($('matchCommentaryList')) $('matchCommentaryList').innerHTML = '';
+
+        setSpeedButtonActive(1);
+        renderStatsSnapshot({ poss1: 50, poss2: 50, shots1: 0, shots2: 0, acc1: data.acc1, acc2: data.acc2 }, 0, 0);
+        scheduleMatchTicker();
+      }
+
+      function setSpeedButtonActive(spd) {
+        matchSpeed = spd;
+        document.querySelectorAll('.speed-btn').forEach((btn) => {
+          const val = Number(btn.getAttribute('data-speed'));
+          btn.className = val === spd ? 'speed-btn opt-btn active-emerald' : 'speed-btn opt-btn';
+          btn.style.padding = '7px 11px';
+        });
+      }
+
+      function scheduleMatchTicker() {
+        clearMatchLoop();
+        if (!game || !game.matchData || matchPaused) return;
+
+        const stepMs = Math.max(200, Math.round(900 / matchSpeed));
+        let s1 = Number(($('boardScore1') && $('boardScore1').textContent) || 0);
+        let s2 = Number(($('boardScore2') && $('boardScore2').textContent) || 0);
+
+        matchInterval = setInterval(() => {
+          if (matchPaused || !game || !game.matchData) return;
+          const evList = game.matchData.events;
+          if (matchEventCursor >= evList.length) {
+            clearMatchLoop();
+            showFullTimeSummary();
+            return;
+          }
+
+          const ev = evList[matchEventCursor++];
+          if (ev.kind === 'goal') {
+            soundEngine.goal();
+            if (ev.team === 1) s1 += 1;
+            else s2 += 1;
+          } else if (ev.kind === 'sabotage') {
+            soundEngine.spyAlert();
+          } else {
+            soundEngine.select();
+          }
+
+          if ($('boardMinuteTag')) $('boardMinuteTag').textContent = `${ev.minute}'`;
+          if ($('boardHalfTag')) $('boardHalfTag').textContent = ev.minute <= 45 ? 'الشوط الأول' : 'الشوط الثاني';
+          renderStatsSnapshot(ev, s1, s2);
+          pushCommentaryItem(ev);
+        }, stepMs);
+      }
+
+      function fastForwardMatchToEnd() {
+        if (!game || !game.matchData) return;
+        clearMatchLoop();
+        matchPaused = false;
+        const data = game.matchData;
+        if ($('matchCommentaryList')) $('matchCommentaryList').innerHTML = '';
+        data.events.slice().reverse().forEach((ev) => pushCommentaryItem(ev));
+        const last = data.events[data.events.length - 1] || {
+          poss1: data.poss1, poss2: data.poss2, shots1: data.shots1, shots2: data.shots2, acc1: data.acc1, acc2: data.acc2,
+        };
+        renderStatsSnapshot(last, data.score1, data.score2);
+        if ($('boardMinuteTag')) $('boardMinuteTag').textContent = "90'";
+        if ($('boardHalfTag')) $('boardHalfTag').textContent = 'نهاية الوقت الأصلي';
+        showFullTimeSummary();
+      }
+
+      function showFullTimeSummary() {
+        if (!game || !game.matchData) return;
+        soundEngine.whistle();
+        const data = game.matchData;
+
+        if ($('matchFastForwardBtn')) $('matchFastForwardBtn').classList.add('hidden');
+        setBanner('نهاية المباراة', `النتيجة النهائية: ${data.c1.name} (${data.score1}) - (${data.score2}) ${data.c2.name}`);
+
+        const winner = data.score1 >= data.score2 ? data.c1 : data.c2;
+        if ($('summaryWinnerTitle')) $('summaryWinnerTitle').textContent = `🏆 الفائز: ${winner.name} (${data.score1} - ${data.score2})`;
+        if ($('summarySubtitle')) {
+          $('summarySubtitle').textContent = `نجم اللقاء: ${data.motm ? `${data.motm.name} (${data.motm.rating})` : '—'} • الاستحواذ: ${data.poss1}% مقابل ${data.poss2}% • التسديدات: ${data.shots1} مقابل ${data.shots2}.`;
+        }
+
+        if ($('summarySpyBreakdown')) {
+          const card1 = data.activeSpy1
+            ? `<div style="background: rgba(136,19,55,0.28); border: 1px solid rgba(251,113,133,0.4); border-radius: 14px; padding: 12px; font-size: 12px;"><strong>جاسوس نشط لدى ${data.c1.name}:</strong> ${data.activeSpy1.name} (${data.c1.sabotageInMySquad ? data.c1.sabotageInMySquad.label : ''}).</div>`
+            : `<div style="background: rgba(6,78,59,0.28); border: 1px solid rgba(52,211,153,0.35); border-radius: 14px; padding: 12px; font-size: 12px;"><strong>${data.c1.name}:</strong> لا يوجد جاسوس نشط داخل التشكيلة النهائية.</div>`;
+
+          const card2 = data.activeSpy2
+            ? `<div style="background: rgba(136,19,55,0.28); border: 1px solid rgba(251,113,133,0.4); border-radius: 14px; padding: 12px; font-size: 12px;"><strong>جاسوس نشط لدى ${data.c2.name}:</strong> ${data.activeSpy2.name} (${data.c2.sabotageInMySquad ? data.c2.sabotageInMySquad.label : ''}).</div>`
+            : `<div style="background: rgba(6,78,59,0.28); border: 1px solid rgba(52,211,153,0.35); border-radius: 14px; padding: 12px; font-size: 12px;"><strong>${data.c2.name}:</strong> لا يوجد جاسوس نشط داخل التشكيلة النهائية.</div>`;
+
+          $('summarySpyBreakdown').innerHTML = card1 + card2;
+        }
+
+        if ($('summarySquadsBreakdown')) {
+          const sq = (coach, list, activeSpy) => `
+            <div style="background: rgba(0,0,0,0.42); border: 1px solid var(--border); border-radius: 14px; padding: 12px;">
+              <div style="font-size: 12px; font-weight: 900; color: var(--amber-bright); margin-bottom: 6px;">خماسي ${coach.name}</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                ${list.map((p) => {
+                  const isS = activeSpy && p.id === activeSpy.id;
+                  return `<span style="padding: 3px 7px; border-radius: 7px; font-size: 11px; font-weight: 700; background: ${isS ? 'rgba(225,29,72,0.28)' : 'rgba(255,255,255,0.06)'}; border: 1px solid ${isS ? 'var(--rose-bright)' : 'transparent'};">${p.name} (${p.rating})${isS ? ' 🕵️‍♂️' : ''}</span>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+          $('summarySquadsBreakdown').innerHTML = sq(data.c1, data.f1, data.activeSpy1) + sq(data.c2, data.f2, data.activeSpy2);
+        }
+
+        if ($('matchSummaryPanel')) $('matchSummaryPanel').classList.remove('hidden');
+        if (window.rashdyMatchEnd && game.mode === 'AI' && !data.reported) {
+          data.reported = true;
+          window.rashdyMatchEnd({ result: data.score1 > data.score2 ? 'win' : data.score1 < data.score2 ? 'loss' : 'draw', gf: data.score1, ga: data.score2 });
+        }
+      }
+
+      function exportResultCardPNG() {
+        if (!game || !game.matchData) return;
+        soundEngine.click();
+        const data = game.matchData;
+        const winner = data.score1 >= data.score2 ? data.c1 : data.c2;
+
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 960;
+          canvas.height = 520;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          const grad = ctx.createLinearGradient(0, 0, 960, 520);
+          grad.addColorStop(0, '#040c08');
+          grad.addColorStop(0.5, '#0c2b1d');
+          grad.addColorStop(1, '#040c08');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 960, 520);
+
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(22, 22, 916, 476);
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#34d399';
+          ctx.font = 'bold 28px sans-serif';
+          ctx.fillText('حرب الجواسيس الكروية • نتيجة مباراة 5 ضد 5', 480, 78);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 76px sans-serif';
+          ctx.fillText(`${data.score1}  -  ${data.score2}`, 480, 215);
+
+          ctx.fillStyle = '#10b981';
+          ctx.font = 'bold 30px sans-serif';
+          ctx.fillText(data.c1.name, 730, 205);
+
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = 'bold 30px sans-serif';
+          ctx.fillText(data.c2.name, 230, 205);
+
+          ctx.fillStyle = '#f59e0b';
+          ctx.font = 'bold 34px sans-serif';
+          ctx.fillText(`🏆 الفائز: ${winner.name}`, 480, 325);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '20px sans-serif';
+          ctx.fillText(`الاستحواذ: ${data.poss1}% - ${data.poss2}%  |  التسديدات: ${data.shots1} - ${data.shots2}`, 480, 385);
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = '16px sans-serif';
+          ctx.fillText('Football Spy War • Offline Edition', 480, 455);
+
+          const dataUrl = canvas.toDataURL('image/png');
+          if ($('pngFallbackImg')) $('pngFallbackImg').src = dataUrl;
+          if ($('pngFallbackPreviewWrap')) $('pngFallbackPreviewWrap').classList.remove('hidden');
+
+          const link = document.createElement('a');
+          link.download = `football-spy-war-${Date.now()}.png`;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          showToast('تم تجهيز وتصدير بطاقة النتيجة PNG!');
+        } catch (_) {
+          showToast('تم عرض بطاقة النتيجة للمعاينة والحفظ.');
+        }
+      }
+
+      // =====================================================================
+      // 10. بناء بطاقة اللاعب بشارة SVG هندسية
+      // =====================================================================
+      function buildPlayerCard(player, opts = {}) {
+        const {
+          isEliminated = false,
+          isSelectedElim = false,
+          isSpyPick = false,
+          isSuspectMode = false,
+          inspectedStatus = null,
+          onSelect = null,
+        } = opts;
+
+        const el = document.createElement('div');
+        let cls = 'player-card';
+        if (isEliminated) cls += ' is-eliminated';
+        if (isSelectedElim) cls += ' is-selected-elim';
+        if (isSpyPick) cls += ' is-spy-pick';
+        if (isSuspectMode) cls += ' is-suspect-armed';
+        if (inspectedStatus === 'SPY') cls += ' is-inspected-spy';
+        if (inspectedStatus === 'INNOCENT') cls += ' is-inspected-innocent';
+        if (!isEliminated && typeof onSelect === 'function') cls += ' clickable';
+        el.className = cls;
+
+        let badge = '';
+        if (isSpyPick) badge = '<div style="margin-bottom:6px;"><span style="background:var(--amber);color:#140c01;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:900;">🎯 جاسوس مختار</span></div>';
+        else if (inspectedStatus === 'SPY') badge = '<div style="margin-bottom:6px;"><span style="background:#e11d48;color:#fff;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:900;">🚨 مشتبه به</span></div>';
+        else if (inspectedStatus === 'INNOCENT') badge = '<div style="margin-bottom:6px;"><span style="background:#0284c7;color:#fff;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:900;">✓ غير مشتبه به</span></div>';
+        else if (isSelectedElim) badge = '<div style="margin-bottom:6px;"><span style="background:#e11d48;color:#fff;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:900;">✂️ استبعاد</span></div>';
+
+        el.innerHTML = `
+          <div>
+            ${badge}
+            <div class="card-top-row">
+              <span class="card-rating">${player.rating}</span>
+              <span class="pos-tag pos-${player.pos}">${posArabic(player.pos)}</span>
+            </div>
+            <div class="card-hero-row">
+              ${jerseySvgMarkup(player.pos)}
+              <div class="card-names">
+                <div class="card-name-ar">${player.name}</div>
+                <div class="card-name-en">${player.nameEn}</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <div class="card-meta-line">
+              <span style="color:var(--text-dim);">أبطال أوروبا:</span>
+              <strong style="color:#fff;">${player.ucl ? 'نعم' : 'لا'}</strong>
+            </div>
+            <div class="card-meta-line">
+              <span style="color:var(--text-dim);">كأس العالم:</span>
+              <strong style="color:#fff;">${player.wc ? 'نعم' : 'لا'}</strong>
+            </div>
+            <div class="card-meta-line">
+              <span style="color:var(--text-dim);">الجنسية:</span>
+              <strong style="color:#fff;">${player.natAr}</strong>
+            </div>
+            ${player.leagues.includes('مصر') ? '<div style="color:var(--amber-bright);font-weight:800;">🏟️ الدوري المصري</div>' : ''}
+            <div style="color:var(--emerald-bright);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              ${player.clubs.slice(-2).join(' • ')}
+            </div>
+          </div>
+        `;
+
+        if (!isEliminated && typeof onSelect === 'function') {
+          el.addEventListener('click', onSelect);
+        }
+
+        return el;
+      }
+
+      // =====================================================================
+      // 11. تهيئة الأحداث بأمان
+      // =====================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        try {
+          if ($('totalPlayersCount')) $('totalPlayersCount').textContent = String(PLAYERS_DB.length);
+          syncSoundButtons();
+
+          const countEgypt = PLAYERS_DB.filter((p) => p.eg || p.leagues.includes('مصر')).length;
+          if ($('egyptPoolCount')) $('egyptPoolCount').textContent = String(countEgypt);
+
+          const setActive = (selector, attr, value, cls) => {
+            document.querySelectorAll(selector).forEach((b) => {
+              b.classList.remove('active-emerald', 'active-amber');
+              if (b.getAttribute(attr) === String(value)) b.classList.add(cls);
+            });
+          };
+
+          const poolHints = {
+            WORLD: 'لاعبون عالميون فقط',
+            MIXED: 'عالميون + نجوم الدوري المصري',
+            EGYPT: `${countEgypt} لاعباً مرتبطاً بالدوري المصري`,
+          };
+          const syncPoolHint = () => { if ($('poolHint')) $('poolHint').textContent = poolHints[config.pool] || ''; };
+          syncPoolHint();
+
+          document.querySelectorAll('.mode-option-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              soundEngine.click();
+              const chosen = btn.getAttribute('data-mode') === 'PVP' ? 'PVP' : 'AI';
+              config.mode = chosen;
+              setActive('.mode-option-btn', 'data-mode', chosen, 'active-emerald');
+              const p2Input = $('coach2NameInput');
+              if (p2Input) {
+                if (chosen === 'AI' && p2Input.value.trim() === 'الكابتن أحمد') p2Input.value = 'المدرب الذكي';
+                else if (chosen === 'PVP' && p2Input.value.trim() === 'المدرب الذكي') p2Input.value = 'الكابتن أحمد';
+              }
+            });
+          });
+
+          document.querySelectorAll('.squad-size-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              soundEngine.click();
+              const sz = Number(btn.getAttribute('data-squad-size')) === 8 ? 8 : 10;
+              config.squadSize = sz;
+              setActive('.squad-size-btn', 'data-squad-size', sz, 'active-emerald');
+            });
+          });
+
+          document.querySelectorAll('.ambiguity-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              soundEngine.click();
+              const amb = btn.getAttribute('data-ambiguity') || 'HIGH';
+              config.ambiguity = ['MEDIUM', 'HIGH', 'EXTREME'].includes(amb) ? amb : 'HIGH';
+              setActive('.ambiguity-btn', 'data-ambiguity', config.ambiguity, 'active-amber');
+            });
+          });
+
+          document.querySelectorAll('.pool-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              soundEngine.click();
+              const pl = btn.getAttribute('data-pool');
+              config.pool = ['WORLD', 'MIXED', 'EGYPT'].includes(pl) ? pl : 'MIXED';
+              setActive('.pool-btn', 'data-pool', config.pool, 'active-emerald');
+              syncPoolHint();
+            });
+          });
+
+          const toggleSound = () => {
+            soundEngine.toggle();
+            syncSoundButtons();
+            if (soundEngine.isEnabled()) soundEngine.click();
+          };
+          if ($('toggleSoundBtn')) $('toggleSoundBtn').addEventListener('click', toggleSound);
+          if ($('setupSoundToggleBtn')) $('setupSoundToggleBtn').addEventListener('click', toggleSound);
+
+          if ($('openRulesBtn')) {
+            $('openRulesBtn').addEventListener('click', () => {
+              soundEngine.click();
+              if ($('rulesModal')) $('rulesModal').classList.remove('hidden');
+            });
+          }
+
+          ['closeRulesBtn', 'okRulesBtn'].forEach((id) => {
+            if ($(id)) {
+              $(id).addEventListener('click', () => {
+                soundEngine.click();
+                if ($('rulesModal')) $('rulesModal').classList.add('hidden');
+              });
+            }
+          });
+
+          if ($('rulesModal')) {
+            $('rulesModal').addEventListener('click', (e) => {
+              if (e.target === $('rulesModal')) $('rulesModal').classList.add('hidden');
+            });
+          }
+
+          const goSetup = () => {
+            clearMatchLoop();
+            closeAllModals();
+            soundEngine.click();
+            game = null;
+            setBanner('الإعداد', 'جاهز لبدء التحدي الكروي بدون إنترنت. اضبط إعداداتك واضغط «بدء التحدي».');
+            switchView('view-setup');
+          };
+
+          if ($('brandHomeBtn')) $('brandHomeBtn').addEventListener('click', goSetup);
+          if ($('resetToSetupBtn')) $('resetToSetupBtn').addEventListener('click', goSetup);
+          if ($('backToSetupSummaryBtn')) $('backToSetupSummaryBtn').addEventListener('click', goSetup);
+
+          if ($('startChallengeBtn')) $('startChallengeBtn').addEventListener('click', startNewChallenge);
+          if ($('playAgainSameBtn')) $('playAgainSameBtn').addEventListener('click', startNewChallenge);
+
+          if ($('handoffContinueBtn')) {
+            $('handoffContinueBtn').addEventListener('click', () => {
+              soundEngine.click();
+              const fn = handoffCallback;
+              handoffCallback = null;
+              if (typeof fn === 'function') fn();
+            });
+          }
+
+          if ($('confirmSpyPlantBtn')) $('confirmSpyPlantBtn').addEventListener('click', confirmSpyPlanting);
+          if ($('toggleSuspectCardBtn')) $('toggleSuspectCardBtn').addEventListener('click', toggleSuspectCardMode);
+
+          if ($('cancelSuspectModeBtn')) {
+            $('cancelSuspectModeBtn').addEventListener('click', () => {
+              if (!game) return;
+              soundEngine.click();
+              game.suspectCardArmed = false;
+              renderEliminationView();
+            });
+          }
+
+          if ($('closeSuspectResultBtn')) {
+            $('closeSuspectResultBtn').addEventListener('click', () => {
+              soundEngine.click();
+              if ($('suspectResultModal')) $('suspectResultModal').classList.add('hidden');
+            });
+          }
+
+          if ($('confirmEliminationBtn')) $('confirmEliminationBtn').addEventListener('click', confirmEliminationChoice);
+          if ($('startSimMatchBtn')) $('startSimMatchBtn').addEventListener('click', startMatchSimulation);
+
+          if ($('matchPlayPauseBtn')) {
+            $('matchPlayPauseBtn').addEventListener('click', () => {
+              soundEngine.click();
+              matchPaused = !matchPaused;
+              $('matchPlayPauseBtn').textContent = matchPaused ? '▶️ استئناف' : '⏸️ إيقاف مؤقت';
+              if (matchPaused) clearMatchLoop();
+              else scheduleMatchTicker();
+            });
+          }
+
+          document.querySelectorAll('.speed-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              soundEngine.click();
+              setSpeedButtonActive(Number(btn.getAttribute('data-speed')) || 1);
+              if (!matchPaused && game && game.matchData && matchEventCursor < game.matchData.events.length) {
+                scheduleMatchTicker();
+              }
+            });
+          });
+
+          if ($('matchFastForwardBtn')) {
+            $('matchFastForwardBtn').addEventListener('click', () => {
+              soundEngine.click();
+              fastForwardMatchToEnd();
+            });
+          }
+
+          if ($('exportPngBtn')) $('exportPngBtn').addEventListener('click', exportResultCardPNG);
+
+          switchView('view-setup');
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>

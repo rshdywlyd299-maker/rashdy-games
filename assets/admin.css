@@ -1,0 +1,7 @@
+:root{--bg:#0a111e;--panel:#121d30;--line:#25375a}
+body{font-family:Cairo,system-ui,Tahoma,sans-serif;background:#0a111e;line-height:1.6}
+.shell{padding-inline:14px}
+button{min-height:44px}
+input,select,textarea{font-size:16px!important}
+.panel,.panel:hover{transform:none}
+@media(max-width:760px){.grid,.form-grid{grid-template-columns:1fr!important}.top{flex-wrap:wrap}.tabs{overflow-x:auto}.grid>*{min-width:0}}
