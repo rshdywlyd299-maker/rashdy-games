@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="متجر RASHDY GAMES — اشترِ الإطارات والألقاب والصور الرمزية بعملات رشدي.">
+<title>متجر رشدي | RASHDY GAMES</title>
+<style>
+:root{color-scheme:dark;--gold:#f6c453;--gold2:#ffe6a1;--bg:#070b14;--panel:#111b2c;--line:rgba(148,163,184,.18);--muted:#91a0b5;--green:#55d6a3}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 50% -10%,rgba(43,76,133,.38),transparent 70%),#070b14;color:#fff;font-family:system-ui,Tahoma,Arial,sans-serif}
+button,a{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,100%);margin:auto;padding:22px 18px 50px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px}.brand{display:flex;align-items:center;gap:10px;font-weight:1000;letter-spacing:1px}.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#16120a}
+.back{border:1px solid var(--line);background:#152136;color:#dce5f2;padding:10px 15px;border-radius:12px;font-weight:800}
+.hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:30px;border:1px solid rgba(246,196,83,.22);border-radius:26px;background:linear-gradient(120deg,#13243a,#101727 65%,#211b2a);box-shadow:0 22px 55px #0005}
+.kicker{color:var(--gold);font-size:11px;font-weight:1000;letter-spacing:2px}.hero h1{font-size:clamp(30px,6vw,52px);margin:8px 0}.hero p{color:#aab8ca;line-height:1.8;margin:0;max-width:650px}
+.wallet{min-width:175px;border:1px solid rgba(246,196,83,.28);border-radius:18px;padding:17px;background:#080f1d99;text-align:center}.wallet small{display:block;color:var(--muted);font-size:11px}.wallet strong{display:block;color:var(--gold);font-size:30px;margin-top:5px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 15px;flex-wrap:wrap}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:#111b2c;color:#aab8ca;font-weight:800;cursor:pointer}.tab.active{background:var(--gold);color:#17120a;border-color:var(--gold)}.section-title{font-size:22px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{position:relative;border:1px solid var(--line);border-radius:20px;padding:19px;background:linear-gradient(145deg,#152239,#0d1524);min-width:0;overflow:hidden}.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--accent,var(--gold))}.item-icon{display:grid;place-items:center;width:66px;height:66px;border-radius:20px;background:color-mix(in srgb,var(--accent,var(--gold)) 15%,transparent);border:1px solid color-mix(in srgb,var(--accent,var(--gold)) 45%,transparent);font-size:34px;margin-bottom:15px}.card h3{margin:0 0 6px;font-size:18px}.card p{min-height:42px;margin:0 0 15px;color:#94a3b8;font-size:12px;line-height:1.7}.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}.price{color:var(--gold);font-weight:1000}.rarity{font-size:10px;color:#aab8ca;background:#ffffff0c;border:1px solid var(--line);border-radius:99px;padding:5px 8px}.action{width:100%;border:0;border-radius:11px;padding:12px;background:linear-gradient(135deg,var(--gold2),var(--gold),#b98122);color:#17120a;font-weight:1000;cursor:pointer}.action:disabled{opacity:.45;cursor:not-allowed}.owned{background:#17372f;color:#9af0cc;border:1px solid #55d6a355}.inventory{margin-top:38px;padding-top:24px;border-top:1px solid var(--line)}.inventory-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.inventory-head small{color:var(--muted)}.equipped{background:#16352e;color:#9af0cc;border:1px solid #55d6a355}.empty,.status{color:var(--muted);line-height:1.8;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center}.status{display:none;margin:14px 0}.status.show{display:block}.footer{text-align:center;color:#6f8098;font-size:12px;margin-top:35px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:22px}.wallet{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.wrap{padding:15px 12px 35px}.top{margin-bottom:20px}.hero{padding:19px}.grid{grid-template-columns:1fr}.card{padding:17px}.toolbar{align-items:flex-start}.section-title{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="/"><span class="mark">⚽</span><span>RASHDY GAMES</span></a><a class="back" href="/">← العودة للرئيسية</a></header>
+<section class="hero"><div><span class="kicker">RASHDY REWARDS STORE</span><h1>متجر رشدي 🪙</h1><p>حوّل عملاتك إلى إطارات وألقاب وصور رمزية مميزة. كل عملية شراء وتفعيل بتتسجل على حسابك.</p></div><div class="wallet"><small>رصيدك الحالي</small><strong id="coins">— 🪙</strong></div></section>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="toolbar"><h2 class="section-title">اختار مكافأتك</h2><div class="tabs" role="tablist"><button class="tab active" data-type="all">الكل</button><button class="tab" data-type="avatar">الصور الرمزية</button><button class="tab" data-type="frame">الإطارات</button><button class="tab" data-type="title">الألقاب</button></div></div>
+<section id="shopGrid" class="grid"><p class="empty">جاري تحميل المتجر...</p></section>
+<section class="inventory"><div class="inventory-head"><h2 class="section-title">🎒 حقيبتي</h2><small id="inventoryCount">0 عنصر</small></div><div id="inventoryGrid" class="grid"><p class="empty">جاري تحميل حقيبتك...</p></div></section>
+<p class="footer">RASHDY GAMES © <span id="year"></span> · جميع المشتريات مرتبطة بحسابك</p>
+</div>
+<script src="/rashdy-db.js?v=10"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),money=n=>Number(n||0).toLocaleString('ar-EG');
+const labels={avatar:'صورة رمزية',frame:'إطار',title:'لقب'},rarities={common:'عادي',rare:'نادر',epic:'ملحمي',legendary:'أسطوري'};
+let db=null,items=[],inventory=[],filter='all',busy=false;
+function message(text,error=false){const el=$('status');el.textContent=text;el.className='status show';el.style.color=error?'#ffaaaa':'#9af0cc';}
+function accent(item){return item.metadata?.color||item.metadata?.accent||({common:'#94a3b8',rare:'#75d9ff',epic:'#b69cff',legendary:'#f6c453'}[item.rarity]||'#f6c453');}
+function owned(itemId){return inventory.find(x=>x.item_id===itemId);}
+function renderShop(){
+ const target=$('shopGrid');target.replaceChildren();
+ const visible=items.filter(x=>filter==='all'||x.item_type===filter);
+ if(!visible.length){target.innerHTML='<p class="empty">لا توجد عناصر في هذا التصنيف.</p>';return;}
+ visible.forEach(item=>{
+  const has=owned(item.id),card=document.createElement('article');card.className='card';card.style.setProperty('--accent',accent(item));
+  const icon=document.createElement('div');icon.className='item-icon';icon.textContent=item.icon||'🎁';
+  const title=document.createElement('h3');title.textContent=item.name;
+  const desc=document.createElement('p');desc.textContent=item.description||labels[item.item_type]||'عنصر مميز';
+  const meta=document.createElement('div');meta.className='meta';
+  const price=document.createElement('span');price.className='price';price.textContent=money(item.price)+' 🪙';
+  const rarity=document.createElement('span');rarity.className='rarity';rarity.textContent=rarities[item.rarity]||'عادي';
+  meta.append(price,rarity);
+  const btn=document.createElement('button');btn.className='action'+(has?' owned':'');btn.type='button';btn.disabled=!!has||busy;btn.textContent=has?'✓ تمتلكه بالفعل':'شراء العنصر';
+  btn.addEventListener('click',()=>purchase(item,btn));card.append(icon,title,desc,meta,btn);target.append(card);
+ });
+}
+function renderInventory(){
+ const target=$('inventoryGrid');target.replaceChildren();$('inventoryCount').textContent=inventory.length+' عنصر';
+ if(!inventory.length){target.innerHTML='<p class="empty">حقيبتك فارغة حالياً. اختار أول عنصر من المتجر!</p>';return;}
+ inventory.forEach(row=>{
+  const item=row.shop_items;if(!item)return;
+  const card=document.createElement('article');card.className='card';card.style.setProperty('--accent',accent(item));
+  const icon=document.createElement('div');icon.className='item-icon';icon.textContent=item.icon||'🎁';
+  const title=document.createElement('h3');title.textContent=item.name;
+  const desc=document.createElement('p');desc.textContent=labels[item.item_type]+' · '+(row.equipped_at?'مفعّل حالياً':'جاهز للتفعيل');
+  const meta=document.createElement('div');meta.className='meta';const price=document.createElement('span');price.className='price';price.textContent='تم الشراء';const rarity=document.createElement('span');rarity.className='rarity';rarity.textContent=rarities[item.rarity]||'عادي';meta.append(price,rarity);
+  const btn=document.createElement('button');btn.className='action'+(row.equipped_at?' equipped':'');btn.type='button';btn.disabled=busy||!!row.equipped_at;btn.textContent=row.equipped_at?'✓ مفعّل':'تفعيل العنصر';btn.addEventListener('click',()=>equip(item,btn));
+  card.append(icon,title,desc,meta,btn);target.append(card);
+ });
+}
+async function refresh(){
+ const user=await db.getUser();
+ if(!user||user.is_anonymous){$('coins').textContent='— 🪙';$('shopGrid').innerHTML='<p class="empty">سجّل الدخول بحسابك أولاً لعرض رصيدك والشراء. <br><a href="/?openLogin=1" style="color:#f6c453">تسجيل الدخول ←</a></p>';$('inventoryGrid').innerHTML='<p class="empty">سجّل الدخول لعرض حقيبتك.</p>';return;}
+ await db.ensureProfile();const [profile,shop,bag]=await Promise.all([db.getProfile(),db.getShopItems(),db.getShopInventory()]);
+ $('coins').textContent=money(profile?.coins)+' 🪙';items=shop;inventory=bag;renderShop();renderInventory();
+}
+async function purchase(item,btn){
+ if(busy)return;busy=true;btn.disabled=true;btn.textContent='جارٍ الشراء...';
+ try{const result=await db.purchaseShopItem(item.id);message('تم شراء '+item.name+' بنجاح! رصيدك الآن '+money(result.coins)+' عملة.');await refresh();}
+ catch(e){message(e.message||'تعذر إتمام الشراء.',true);btn.disabled=false;btn.textContent='شراء العنصر';}
+ finally{busy=false;renderShop();renderInventory();}
+}
+async function equip(item,btn){
+ if(busy)return;busy=true;btn.disabled=true;btn.textContent='جارٍ التفعيل...';
+ try{await db.equipShopItem(item.id);message('تم تفعيل '+item.name+' بنجاح.');await refresh();}
+ catch(e){message(e.message||'تعذر تفعيل العنصر.',true);}
+ finally{busy=false;renderShop();renderInventory();}
+}
+document.querySelectorAll('[data-type]').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.type;document.querySelectorAll('[data-type]').forEach(x=>x.classList.toggle('active',x===btn));renderShop();}));
+$('year').textContent=new Date().getFullYear();
+window.RashdyDBReady.then(api=>{db=api;refresh().catch(e=>message(e.message||'تعذر تحميل المتجر.',true));}).catch(e=>message(e.message||'تعذر الاتصال بقاعدة البيانات.',true));
+})();
+</script>
+</body>
+</html>
