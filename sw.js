@@ -1,5 +1,5 @@
-const CACHE_NAME='rashdy-games-v7';
-const CORE=['/','/index.html','/rashdy-db.js?v=7','/football-data.json','/manifest.webmanifest','/icons/icon.svg','/profile.html','/admin.html'];
+const CACHE_NAME='rashdy-games-v8';
+const CORE=['/','/index.html','/rashdy-db.js?v=8','/football-data.json','/manifest.webmanifest','/icons/icon.svg','/profile.html','/admin.html','/friends.html'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
