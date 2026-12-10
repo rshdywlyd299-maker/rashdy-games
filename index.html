@@ -91,68 +91,80 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;ba
 <style id="rashdy-final-polish">
 button,input{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}.site-nav{position:sticky;top:0;z-index:10;padding-block:12px;background:linear-gradient(180deg,rgba(7,11,20,.96),rgba(7,11,20,.76),transparent);backdrop-filter:blur(12px)}.account-btn:hover,.tool-btn:hover,.filter-btn:hover,.category-pill:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.18)}.featured-main,.hero-panel,.lobby-mini,.game{isolation:isolate}.featured-main{transition:transform .25s ease,box-shadow .25s ease}.featured-main:hover{transform:translateY(-3px);box-shadow:0 28px 65px rgba(0,0,0,.34)}.hero-panel{animation:panelIn .6s ease both}.featured-main{animation:panelIn .7s .08s ease both}.game{animation:panelIn .55s ease both}.game:nth-child(2){animation-delay:.06s}.game:nth-child(3){animation-delay:.12s}@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}#dbStatus{font-weight:800}.player-dashboard{box-shadow:0 20px 50px rgba(0,0,0,.24)}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}@media(max-width:760px){.site-nav{position:relative;background:transparent;backdrop-filter:none}.hero{padding-top:4px}}
 </style>
+<style id="rashdy-football-reference">
+:root{--gold:#f4d447;--green:#29e875;--bg:#0d1424;--panel:#172238}
+html,body{background:#0d1424!important;color:#f7f9fc}
+#home.football-home{width:100%;max-width:none;min-height:100vh;padding:0 clamp(16px,4vw,64px) 28px;display:block;background:#0d1424}
+.site-nav{width:100%;max-width:1320px;margin:auto;height:64px;padding:0 4px;display:flex;align-items:center;gap:26px;border-bottom:1px solid rgba(255,255,255,.07)}
+.brand-lockup{color:#fff;text-decoration:none;flex-shrink:0}.brand-symbol{background:linear-gradient(145deg,#2bff83,#11b95b);color:#082317;border-radius:50%;width:38px;height:38px}.brand-lockup strong{font-size:15px;letter-spacing:0}.brand-lockup small{color:#53df91;letter-spacing:1px}
+.main-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.1vw,30px);flex:1}.main-links a{color:#b6c0d0;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap;padding:22px 0}.main-links a:hover,.main-links a.active{color:#42ec87;border-bottom:2px solid #42ec87}
+.nav-actions{display:flex;align-items:center;gap:8px}.live-chip{display:none}.account-btn{background:transparent;color:#d9e3ef;border:0;padding:8px;font-size:12px}
+.hero.football-hero{max-width:1320px;min-height:330px;margin:0 auto 24px;padding:36px 4%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;overflow:hidden;border-radius:0 0 18px 18px;background:linear-gradient(90deg,rgba(8,19,29,.15),rgba(8,19,29,.92)),radial-gradient(ellipse at 18% 80%,#1a8b51 0%,#123d35 30%,#101e31 72%);position:relative}
+.hero.football-hero:before{content:"";position:absolute;inset:auto 0 0;height:44%;background:repeating-linear-gradient(90deg,rgba(42,210,111,.1) 0 8%,transparent 8% 16%),linear-gradient(0deg,#14502f,transparent);transform:perspective(220px) rotateX(10deg);transform-origin:bottom}
+.hero-art{grid-column:1;grid-row:1;position:relative;min-height:260px;display:grid;place-items:center;isolation:isolate}
+.stadium-lights{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.34),transparent 42%),repeating-linear-gradient(100deg,transparent 0 18px,rgba(255,255,255,.035) 19px 21px);filter:blur(1px)}
+.pitch-lines{position:absolute;inset:22% 4% 0;border:2px solid rgba(255,255,255,.25);border-bottom:0;border-radius:50% 50% 0 0/24% 24% 0 0;box-shadow:inset 0 0 0 40px rgba(255,255,255,.025)}
+.hero-ball{position:absolute;z-index:2;bottom:20px;right:28%;font-size:58px;filter:drop-shadow(0 10px 12px #0009)}
+.hero-player{z-index:2;font-size:clamp(100px,17vw,190px);filter:drop-shadow(0 14px 20px #000b);transform:translateY(-8px)}
+.hero-glow{position:absolute;inset:18% 15%;border-radius:50%;background:#32e982;filter:blur(75px);opacity:.2;z-index:-1}
+.hero-copy{grid-column:2;grid-row:1;z-index:3;text-align:right}.eyebrow{color:#4cf08f;letter-spacing:0;font-size:13px}.brand{font-size:clamp(32px,4vw,52px);line-height:1.35;letter-spacing:0;text-align:right;margin:10px 0 8px;color:#fff;background:none;-webkit-text-fill-color:#fff}.brand span{color:#4df08e;-webkit-text-fill-color:#4df08e}.subtitle{font-size:15px;line-height:1.8;color:#c0ccda;margin:0 0 18px}
+.hero-buttons{display:flex;gap:10px;align-items:center}.hero-primary,.hero-secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:9px;padding:12px 19px;font-weight:900;font-size:13px}.hero-primary{background:linear-gradient(135deg,#4df18e,#14c85f);color:#062515;box-shadow:0 8px 22px #20d86c33}.hero-secondary{border:1px solid #43dc88;color:#dfffee;background:#102a26}.hero-facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;color:#b9c9d2;font-size:11px}.hero-status{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}.hero-status p{font-size:11px!important;color:#9eafbf!important}
+.player-dashboard{max-width:1320px;margin:0 auto 22px}
+.home-columns{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;align-items:start}
+.home-sidebar{grid-column:2;grid-row:1;display:grid;gap:14px}.games-area{grid-column:1;grid-row:1;min-width:0}
+.side-panel{border:1px solid rgba(148,163,184,.13);border-radius:12px;padding:16px;background:#172238;box-shadow:0 10px 25px #0002}.side-panel h3{font-size:15px;margin:0 0 13px}.leader-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff0d;font-size:11px}.leader-row:last-child{border:0}.leader-row>b{color:#f4d447;width:15px}.leader-row .avatar{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#263a51}.leader-row strong{flex:1}.leader-row em{font-style:normal;color:#f4d447;font-size:10px;white-space:nowrap}.daily-panel{background:linear-gradient(140deg,#343b28,#172238)}.daily-panel p{color:#aab8c8;font-size:12px}.daily-panel>strong{display:block;color:#f5dc56;margin:12px 0}.daily-panel button{width:100%;background:linear-gradient(90deg,#ffe75c,#e9bd24);color:#17170b;padding:10px}.mini-stats>div{display:inline-flex;flex-direction:column;width:48%;padding:8px}.mini-stats b{color:#4ce88b;font-size:20px}.mini-stats span{color:#9aa9bb;font-size:10px}
+.lobby-section-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.lobby-section-head h2{font-size:22px;margin:4px 0}.lobby-section-head p{font-size:11px;color:#8998ab}.section-kicker{color:#4be98a;letter-spacing:1px}
+.category-strip{padding:4px 0 12px;gap:7px}.category-pill{border-radius:999px;background:#1b293e;color:#b9c5d5;border:0;padding:8px 13px}.category-pill.active{background:#2be77a;color:#062414}
+.toolbar{border:0;background:transparent;box-shadow:none;padding:0;margin:0 0 14px;gap:7px}.search-wrap input{background:#172238;border-color:#2a3a53;border-radius:9px;padding:10px 13px}.tool-btn,.filter-btn{border:0;border-radius:9px;background:#1c2a40;padding:10px 12px;font-size:11px}.filter-btn[aria-pressed=true]{background:#2be77a;color:#062414}.toolbar #installBtn{background:#e8c936;color:#1b1a0d;padding:10px 12px;border-radius:9px;font-size:11px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}.game{min-height:0;padding:0 0 14px;border:1px solid #283951;border-radius:13px;overflow:hidden;background:#172238;text-align:right;box-shadow:0 12px 25px #0003;display:flex;flex-direction:column}.game:before{display:none}.game:hover{transform:translateY(-4px);border-color:#35df81}.game-art{height:142px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#347d5b,#122b36 65%,#0b1725)}.game-art:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0c1726b8,transparent 60%),repeating-linear-gradient(90deg,transparent 0 24px,#ffffff08 25px 27px)}.game-art span{font-size:68px;z-index:1;filter:drop-shadow(0 8px 10px #0008)}.game-art small{position:absolute;bottom:9px;right:12px;color:#e3f7e9;font-size:9px;letter-spacing:1.5px;font-weight:900;z-index:1}.art-deal{background:radial-gradient(circle at 50% 40%,#b28b40,#342b55 68%,#14192b)}.art-spy{background:radial-gradient(circle at 50% 40%,#357b78,#152b45 68%,#111827)}
+.game .card-kicker{margin:11px 13px 0;color:#55df92;font-size:10px}.game h2{font-size:16px;margin:6px 13px}.game p{font-size:11px;line-height:1.6;min-height:34px;margin:0 13px 10px;color:#a6b4c6}.game .play{margin:auto 13px 0;width:calc(100% - 26px);padding:10px;background:linear-gradient(90deg,#4cf08c,#16c966);color:#062515;border-radius:8px;font-size:12px;box-shadow:none}.favorite{top:9px;left:9px;background:#0d1828bb;border:1px solid #ffffff25;padding:6px 9px;font-size:16px;z-index:4}
+.home-footer{max-width:1320px;margin:24px auto 0;padding:14px;border-top:1px solid #ffffff12;color:#718198}
+@media(max-width:900px){.main-links{gap:10px}.main-links a{font-size:11px}.home-columns{grid-template-columns:1fr}.home-sidebar{grid-column:1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))}.games-area{grid-column:1;grid-row:1}.mini-stats{display:none}}
+@media(max-width:650px){#home.football-home{padding:0 12px 20px}.site-nav{height:auto;min-height:58px;gap:10px;flex-wrap:wrap;padding:9px 0}.main-links{order:3;flex-basis:100%;overflow:auto;justify-content:flex-start}.main-links a{padding:8px 0}.nav-actions{margin-right:auto}.hero.football-hero{grid-template-columns:1fr;padding:22px 16px;gap:4px;min-height:0}.hero-copy{grid-column:1;grid-row:1;text-align:center}.hero-copy .brand{text-align:center;font-size:34px}.hero-copy .subtitle{font-size:13px}.hero-buttons,.hero-facts,.hero-status{justify-content:center}.hero-art{grid-column:1;grid-row:2;min-height:155px}.hero-player{font-size:112px}.hero-ball{font-size:38px;bottom:8px}.home-sidebar{grid-template-columns:1fr}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game-art{height:105px}.game-art span{font-size:52px}.game h2{font-size:14px}.game p{font-size:10px}.toolbar{flex-wrap:wrap}.toolbar .search-wrap{flex-basis:100%}.toolbar button{flex:1}.lobby-section-head h2{font-size:18px}}
+@media(max-width:390px){.games{grid-template-columns:1fr}.nav-actions .account-btn{font-size:10px;padding:6px}.hero-facts{gap:8px}}
+</style>
 </head>
 <body>
-<main id="home">
+<main id="home" class="football-home">
   <header class="site-nav">
-    <div class="brand-lockup"><span class="brand-symbol">RG</span><div><strong>RASHDY GAMES</strong><small>PLAY · COMPETE · WIN</small></div></div>
-    <div style="display:flex;align-items:center;gap:9px"><button id="adminLink" class="account-btn" type="button" hidden>لوحة الإدارة</button><button id="accountBtn" class="account-btn" type="button">تسجيل الدخول</button><button id="profileChip" class="profile-chip" type="button" aria-label="فتح ملف اللاعب"><img id="profileAvatar" src="/icons/icon.svg" alt=""><span id="profileName">حسابي</span></button><div class="live-chip"><i></i> المنصة متصلة</div></div>
+    <a class="brand-lockup" href="/" aria-label="Rashdy Games"><span class="brand-symbol">⚽</span><div><strong>كورة جيمز</strong><small>RASHDY GAMES</small></div></a>
+    <nav class="main-links" aria-label="القائمة الرئيسية">
+      <a class="active" href="#home">الرئيسية</a><a href="#gamesSection">الألعاب</a><a href="#playerDashboard">البطولات</a><a href="#leaderboard">لوحة الصدارة</a><a href="#gamesSection">تحدي الأصدقاء</a>
+    </nav>
+    <div class="nav-actions"><button id="adminLink" class="account-btn" type="button" hidden>لوحة الإدارة</button><button id="accountBtn" class="account-btn" type="button">تسجيل الدخول</button><button id="profileChip" class="profile-chip" type="button" aria-label="فتح ملف اللاعب"><img id="profileAvatar" src="/icons/icon.svg" alt=""><span id="profileName">حسابي</span></button><div class="live-chip"><i></i> متصل الآن</div></div>
   </header>
-  <section class="hero">
+  <section class="hero football-hero">
+    <div class="hero-art" aria-hidden="true"><div class="stadium-lights"></div><div class="pitch-lines"></div><div class="hero-ball">⚽</div><div class="hero-player">🏃🏻‍♂️</div><div class="hero-glow"></div></div>
     <div class="hero-copy">
-      <span class="eyebrow">منصة الألعاب العربية</span>
-      <h1 class="brand"><span>RASHDY</span><br>GAMES</h1>
-      <p class="subtitle">تحديات قصيرة، منافسة حقيقية، وتجربة لعب واحدة تجمع ألعابك المفضلة في مكان واحد.</p>
-      <div class="hero-status"><p id="dbStatus" role="status">⏳ جاري تجهيز الاتصال المشترك...</p><span class="status-note">حفظ سحابي ومتوافر على أجهزتك</span></div>
+      <span class="eyebrow">⚡ عالم التحديات الكروية</span>
+      <h1 class="brand">العب، نافس، وتصدّر<br><span>كورة جيمز!</span></h1>
+      <p class="subtitle">أكبر منصة للألعاب الكروية المصغرة. كوّن فريقك، تحدّى أصدقاءك، واجمع النقاط والإنجازات.</p>
+      <div class="hero-buttons"><button class="hero-primary" type="button" data-game="dobak">▶ ابدأ اللعب الآن</button><a class="hero-secondary" href="#gamesSection">استكشف الألعاب</a></div>
+      <div class="hero-facts"><span>👥 +100K لاعب نشط</span><span>🏆 +50 لعبة وتحدي</span><span>🎖 بطولات يومية</span></div>
+      <div class="hero-status"><p id="dbStatus" role="status">⏳ جاري تجهيز الاتصال المشترك...</p><span class="status-note">حفظ سحابي وتقدمك معاك في كل جهاز</span></div>
     </div>
-    <aside class="hero-panel" aria-label="إحصائيات المنصة">
-      <span class="panel-label">موسم التحدي الحالي</span>
-      <div class="panel-title">جاهز تبدأ الجولة؟</div>
-      <div class="stats-row"><div class="stat-pill"><strong id="gamesCount">3</strong><span>ألعاب متاحة</span></div><div class="stat-pill"><strong>24/7</strong><span>متاح للعب</span></div></div>
-      <div class="panel-foot">اختار لعبة، ابدأ التحدي، وخلي تقدمك محفوظًا تلقائيًا على حسابك.</div>
-    </aside>
   </section>
   <section id="playerDashboard" class="player-dashboard" aria-label="ملف اللاعب"><div class="player-welcome"><img id="dashboardAvatar" src="/icons/icon.svg" alt=""><div><strong id="dashboardName">مرحبًا بك</strong><small id="dashboardHint">سجّل الدخول لمتابعة تقدمك بين الألعاب</small></div></div><div class="player-metrics"><div class="player-metric"><b id="dashboardXp">0</b><span>نقاط XP</span></div><div class="player-metric"><b id="dashboardGames">0</b><span>ألعاب نشطة</span></div><button id="dashboardAction" class="dashboard-action" type="button">فتح حسابي</button></div></section>
-  <section class="lobby-featured" aria-label="اللعبة المميزة">
-  <div class="featured-main"><div class="featured-content"><span class="featured-label">اللعبة المميزة هذا الأسبوع</span><h2>يا دوبك</h2><p>كوّن تشكيلتك، اختبر قراراتك، وحقق أعلى نتيجة في تحدي كرة القدم الأسرع.</p><button class="featured-cta" type="button" data-game="dobak">ابدأ التحدي <span>←</span></button></div></div>
-  <div class="featured-side"><div class="lobby-mini"><small>حالة المنصة</small><strong>متصل وجاهز</strong><p>تقدمك محفوظ مع حسابك على السحابة.</p></div><div class="lobby-mini accent"><small>تحدي اليوم</small><strong>اختار لعبتك</strong><p>ثلاث تجارب. قرار واحد: ابدأ الآن.</p></div></div>
-</section>
-<div class="lobby-section-head"><div><span class="section-kicker">Game lobby</span><h2>مكتبة الألعاب</h2></div><p>اختار تجربتك وابدأ الجولة</p></div>
-<div class="category-strip" aria-label="تصنيفات الألعاب"><button class="category-pill active" data-category-filter="all" type="button">كل الألعاب</button><button class="category-pill" data-category-filter="football" type="button">كرة القدم</button><button class="category-pill" data-category-filter="strategy" type="button">استراتيجية</button><button class="category-pill" data-category-filter="chance" type="button">حظ وقرارات</button><button class="category-pill" data-category-filter="favorite" type="button">المفضلة</button></div>
-  <div class="toolbar" aria-label="أدوات الألعاب">
-    <div class="search-wrap"><input id="gameSearch" type="search" placeholder="🔎 ابحث عن لعبة..." aria-label="ابحث عن لعبة"></div>
-    <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">كل الألعاب</button>
-    <button class="filter-btn" type="button" data-filter="favorite" aria-pressed="false">⭐ المفضلة</button>
-    <button class="tool-btn" id="soundToggle" type="button" aria-pressed="false">🔊 الصوت</button>
-    <button id="installBtn" type="button">⬇️ تثبيت التطبيق</button>
+  <div class="home-columns">
+    <aside class="home-sidebar">
+      <section class="side-panel" id="leaderboard"><h3>🏆 لوحة متصدرين الأسبوع</h3><div class="leader-row"><b>1</b><span class="avatar">👑</span><strong>رشدي</strong><em>12,450 نقطة</em></div><div class="leader-row"><b>2</b><span class="avatar">⚽</span><strong>كريم_FC</strong><em>11,200 نقطة</em></div><div class="leader-row"><b>3</b><span class="avatar">🔥</span><strong>سيف_الهداف</strong><em>10,850 نقطة</em></div><div class="leader-row"><b>4</b><span class="avatar">🦅</span><strong>الفنان أحمد</strong><em>9,900 نقطة</em></div><div class="leader-row"><b>5</b><span class="avatar">⭐</span><strong>طارق_07</strong><em>9,450 نقطة</em></div></section>
+      <section class="side-panel daily-panel"><h3>🔥 بطولة اليوم</h3><p>تحدي يومي جديد.. أثبت إنك الأفضل!</p><strong>5,000 نقطة ذهبية</strong><button type="button" data-game="dobak">انضم الآن</button></section>
+      <section class="side-panel mini-stats"><h3>📊 إحصائيات سريعة</h3><div><b id="gamesCount">3</b><span>ألعاب متاحة</span></div><div><b>24/7</b><span>متعة مستمرة</span></div></section>
+    </aside>
+    <section class="games-area" id="gamesSection">
+      <div class="lobby-section-head"><div><span class="section-kicker">اكتشف وتحدى</span><h2>🎮 الألعاب الأكثر شعبية</h2></div><p>اختار لعبتك وابدأ المنافسة</p></div>
+      <div class="category-strip" aria-label="تصنيفات الألعاب"><button class="category-pill active" data-category-filter="all" type="button">الكل</button><button class="category-pill" data-category-filter="football" type="button">كرة القدم</button><button class="category-pill" data-category-filter="strategy" type="button">استراتيجية</button><button class="category-pill" data-category-filter="chance" type="button">حظ وذكاء</button><button class="category-pill" data-category-filter="favorite" type="button">المفضلة</button></div>
+      <div class="toolbar" aria-label="أدوات الألعاب"><div class="search-wrap"><input id="gameSearch" type="search" placeholder="🔎 ابحث عن لعبة..." aria-label="ابحث عن لعبة"></div><button class="filter-btn" type="button" data-filter="all" aria-pressed="true">كل الألعاب</button><button class="filter-btn" type="button" data-filter="favorite" aria-pressed="false">⭐ المفضلة</button><button class="tool-btn" id="soundToggle" type="button" aria-pressed="false">🔊 الصوت</button><button id="installBtn" type="button">⬇️ تثبيت التطبيق</button></div>
+      <div class="games">
+        <section class="game" data-category="football" data-search="يا دوبك كرة قدم لاعبين فريق" aria-labelledby="dobak-title"><button class="favorite" type="button" aria-label="إضافة يا دوبك للمفضلة" aria-pressed="false">☆</button><div class="game-art art-dobak"><span>⚽</span><small>FOOTBALL CHALLENGE</small></div><span class="card-kicker">مهارة · كرة قدم</span><h2 id="dobak-title">يا دوبك</h2><p>لعبة تحدي تقييمات اللاعبين وتكوين الفريق.</p><button class="play" type="button" data-game="dobak">العب الآن　▶</button></section>
+        <section class="game" data-category="chance" data-search="deal or no deal ديل اور نو ديل صناديق البنك حظ" aria-labelledby="deal-title"><button class="favorite" type="button" aria-label="إضافة Deal or No Deal للمفضلة" aria-pressed="false">☆</button><div class="game-art art-deal"><span>💼</span><small>DEAL OR NO DEAL</small></div><span class="card-kicker">حظ · قرارات</span><h2 id="deal-title">Deal or No Deal</h2><p>افتح الصناديق واختبر حظك أمام البنك.</p><button class="play" type="button" data-game="deal">العب الآن　▶</button></section>
+        <section class="game" data-category="strategy" data-search="حرب الجواسيس الكروية football spy war جاسوس كرة قدم تخريب تشكيلات" aria-labelledby="spywar-title"><button class="favorite" type="button" aria-label="إضافة حرب الجواسيس الكروية للمفضلة" aria-pressed="false">☆</button><div class="game-art art-spy"><span>🕵️‍♂️</span><small>SPY FOOTBALL WAR</small></div><span class="card-kicker">استراتيجية · منافسة</span><h2 id="spywar-title">حرب الجواسيس الكروية</h2><p>ازرع جاسوساً، اكشف خطط الخصم، وصفِّ تشكيلتك قبل مواجهة 5 ضد 5.</p><button class="play" type="button" data-game="spywar">العب الآن　▶</button></section>
+        <p class="empty-state" id="emptyState">مفيش ألعاب مطابقة للبحث.</p>
+      </div>
+      <div id="installHint">لتثبيت الموقع على هاتفك: افتح قائمة المتصفح ⋮ ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</div>
+    </section>
   </div>
-  <div class="games">
-    <section class="game" data-category="football" data-search="يا دوبك كرة قدم لاعبين فريق" aria-labelledby="dobak-title">
-      <button class="favorite" type="button" aria-label="إضافة يا دوبك للمفضلة" aria-pressed="false">☆</button>
-      <div class="emoji" aria-hidden="true">⚽</div><span class="card-kicker">مهارة · كرة قدم</span>
-      <h2 id="dobak-title">يا دوبك</h2>
-      <p>لعبة تحدي تقييمات اللاعبين وتكوين الفريق.</p>
-      <button class="play" type="button" data-game="dobak">العب الآن</button>
-    </section>
-    <section class="game" data-category="chance" data-search="deal or no deal ديل اور نو ديل صناديق البنك حظ" aria-labelledby="deal-title">
-      <button class="favorite" type="button" aria-label="إضافة Deal or No Deal للمفضلة" aria-pressed="false">☆</button>
-      <div class="emoji" aria-hidden="true">💼</div><span class="card-kicker">حظ · قرارات</span>
-      <h2 id="deal-title">Deal or No Deal</h2>
-      <p>افتح الصناديق واختبر حظك أمام البنك.</p>
-      <button class="play" type="button" data-game="deal">العب الآن</button>
-    </section>
-
-    <section class="game" data-category="strategy" data-search="حرب الجواسيس الكروية football spy war جاسوس كرة قدم تخريب تشكيلات" aria-labelledby="spywar-title">
-      <button class="favorite" type="button" aria-label="إضافة حرب الجواسيس الكروية للمفضلة" aria-pressed="false">☆</button>
-      <div class="emoji" aria-hidden="true">🕵️‍♂️</div><span class="card-kicker">استراتيجية · منافسة</span>
-      <h2 id="spywar-title">حرب الجواسيس الكروية</h2>
-      <p>ازرع جاسوساً، اكشف خطط الخصم، وصفِّ تشكيلتك قبل مواجهة 5 ضد 5.</p>
-      <button class="play" type="button" data-game="spywar">العب الآن</button>
-    </section>
-    <p class="empty-state" id="emptyState">مفيش ألعاب مطابقة للبحث.</p>
-  </div>
-  <div id="installHint">لتثبيت الموقع على هاتفك: افتح قائمة المتصفح ⋮ ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</div>
-  <p class="home-footer">RASHDY GAMES © <span id="year"></span><br>ألعابك المفضلة في مكان واحد — ويمكنك اللعب دون إنترنت بعد تحميل الموقع أول مرة.</p>
+  <p class="home-footer">RASHDY GAMES © <span id="year"></span>　•　ألعابك المفضلة في مكان واحد</p>
 </main>
 
 <section id="authView" hidden aria-labelledby="authTitle">
