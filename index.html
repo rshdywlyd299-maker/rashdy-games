@@ -260,7 +260,7 @@ const GAME_SAVE_KEYS = { dobak: 'yaDobakStats_v2', deal: 'dond_save_v1', spywar:
 function decorateGame(html, which) {
   const gameId = GAME_IDS[which];
   const saveKey = GAME_SAVE_KEYS[which];
-  const bridge = `<script src="/rashdy-db.js?v=8"><\/script><script>(function(){
+  const bridge = `<script src="/rashdy-db.js?v=9"><\/script><script>(function(){
     var gameId=${JSON.stringify('PLACEHOLDER_GAME_ID')}.replace('PLACEHOLDER_GAME_ID',${JSON.stringify(gameId)});
     var gameKey=${JSON.stringify(which)};
     var saveKey=${JSON.stringify(saveKey)};
