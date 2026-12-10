@@ -38,6 +38,42 @@ async openLiveRoom(code,onEvent){code=String(code||'').trim().toUpperCase();if(!
 async getRoomIdentity(){const u=await this.getUser();if(!u)throw new Error('تعذر قراءة الحساب');const p=await this.getProfile();return {id:u.id,name:p?.display_name||u.user_metadata?.display_name||u.email?.split('@')[0]||'لاعب'};},
 async sendLiveEvent(ch,payload){if(!ch)throw new Error('لا يوجد اتصال');const r=await ch.send({type:'broadcast',event:'game-event',payload});if(r.error)throw r.error;},
 async closeLiveRoom(ch){if(ch)await client.removeChannel(ch);},
+/* Shared multiplayer transport. Game engines exchange typed actions only; no DOM/HTML is sent. */
+async openMultiplayerRoom(room,gameSlug,onEvent){
+const slug=String(gameSlug||'').trim().toLowerCase();
+if(!/^(dobak|deal|spywar)$/.test(slug))throw new Error('نوع لعبة التحدي غير مدعوم');
+const u=await this.getUser();
+if(!u||u.is_anonymous)throw new Error('تسجيل الدخول مطلوب لتحدي الأصدقاء');
+if(!room||!room.id||!room.room_code)throw new Error('بيانات الغرفة غير مكتملة');
+const expected={dobak:'dobak','deal':'deal-or-no-deal','spywar':'spy-war'}[slug];
+if(room.game_type&&room.game_type!==expected)throw new Error('الغرفة مخصصة للعبة أخرى');
+const details=room.players?room:await this.getRoomDetails(room.id);
+const member=(details.players||[]).find(x=>x.user_id===u.id&&x.role!=='left');
+if(!member)throw new Error('أنت لست عضوًا في هذه الغرفة');
+const lastBySender=new Map(), nonce=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');};
+const state={roomId:room.id,roomCode:String(room.room_code).toUpperCase(),gameSlug:slug,userId:u.id,seq:0,channel:null,closed:false};
+const allowed=['room_ready','match_start','turn_start','action','state_patch','round_end','match_end','player_ready','player_left','heartbeat'];
+const handle=async raw=>{
+const e=raw&&raw.payload?raw.payload:raw;
+if(!e||e.v!==1||e.room_id!==state.roomId||e.game_slug!==slug||e.from===u.id||!allowed.includes(e.type))return;
+if(typeof e.id!=='string'||!Number.isInteger(e.seq)||e.seq<1||e.seq>1000000)return;
+const previous=lastBySender.get(e.from)||0;if(e.seq<=previous)return;lastBySender.set(e.from,e.seq);
+if(typeof onEvent==='function')await onEvent(e);
+};
+state.channel=await this.openLiveRoom(state.roomCode,handle);
+state.send=async(type,payload={})=>{
+if(state.closed)throw new Error('اتصال الغرفة مغلق');
+if(!allowed.includes(type))throw new Error('نوع حدث غير مسموح');
+const envelope={v:1,id:nonce(),room_id:state.roomId,game_slug:slug,from:u.id,type,seq:++state.seq,sent_at:new Date().toISOString(),payload};
+await this.sendLiveEvent(state.channel,envelope);return envelope;
+};
+state.close=async()=>{if(state.closed)return;state.closed=true;await this.closeLiveRoom(state.channel);state.channel=null;};
+await state.send('room_ready',{role:member.role});
+return state;
+},
+async createMultiplayerRoom(gameSlug,settings={}){const slug=String(gameSlug||'').toLowerCase();if(!['dobak','deal','spywar'].includes(slug))throw new Error('نوع لعبة التحدي غير مدعوم');const type={dobak:'dobak',deal:'deal-or-no-deal',spywar:'spy-war'}[slug];return this.createRoom(type,{...settings,protocol_version:1,game_slug:slug});},
+async joinMultiplayerRoom(code,gameSlug){const joined=await this.joinRoom(code);const slug=String(gameSlug||'').toLowerCase();const expected={dobak:'dobak',deal:'deal-or-no-deal',spywar:'spy-war'}[slug];if(expected&&joined.room?.game_type!==expected){throw new Error('رمز الغرفة لا يطابق اللعبة المختارة');}return joined;},
+createGameAdapter(gameSlug,handlers={}){const slug=String(gameSlug||'').toLowerCase();if(!['dobak','deal','spywar'].includes(slug))throw new Error('محول اللعبة غير مدعوم');let session=null;const adapter={gameSlug:slug,connect:async(room,onEvent)=>{session=await this.openMultiplayerRoom(room,slug,e=>{const normalized=window.RashdyGameAdapters[slug].normalize(e);if(normalized&&typeof onEvent==='function')return onEvent(normalized,e);});return adapter;},send:async(action,data={})=>{if(!session)throw new Error('المحول غير متصل');const normalized=window.RashdyGameAdapters[slug].outgoing(action,data);return session.send('action',normalized);},start:async(settings={})=>{if(!session)throw new Error('المحول غير متصل');return session.send('match_start',{settings});},finish:async(result={})=>{if(!session)throw new Error('المحول غير متصل');return session.send('match_end',result);},close:async()=>{if(session)await session.close();session=null;}};return adapter;},
 async getSession(){const r=await client.auth.getSession();if(r.error)throw r.error;return r.data.session;},
 async getUser(){const r=await client.auth.getUser();if(r.error)throw r.error;return r.data.user;},
 async signUp(email,password,displayName){const r=await client.auth.signUp({email,password,options:{data:{display_name:displayName||''}}});if(r.error)throw r.error;return r.data;},
@@ -55,7 +91,19 @@ async loadCloud(gameId,slot='default'){const u=await this.getUser();if(!u)return
 async getLeaderboard(slug,limit=100){const r=await client.from('leaderboard_entries').select('score,achieved_at,metadata,player_profiles(display_name,username),leaderboards!inner(slug)').eq('leaderboards.slug',slug).order('score',{ascending:false}).limit(limit);if(r.error)throw r.error;return r.data||[];},
 async submitScore(leaderboardId,score,metadata={}){const u=await this.getUser();if(!u)throw new Error('يجب تسجيل الدخول أولاً');const r=await client.from('leaderboard_entries').upsert({leaderboard_id:leaderboardId,player_id:u.id,score,metadata,updated_at:new Date().toISOString()},{onConflict:'leaderboard_id,player_id'}).select().single();if(r.error)throw r.error;return r.data;},
 async listAchievements(gameId){let q=client.from('achievements').select('*').order('points');if(gameId)q=q.eq('game_id',gameId);const r=await q;if(r.error)throw r.error;return r.data||[];},
-async unlockAchievement(achievementId,metadata={}){const u=await this.getUser();if(!u)throw new Error('يجب تسجيل الدخول أولاً');const r=await client.from('player_achievements').upsert({player_id:u.id,achievement_id:achievementId,progress:1,unlocked_at:new Date().toISOString(),metadata,updated_at:new Date().toISOString()},{onConflict:'player_id,achievement_id'}).select().single();if(r.error)throw r.error;return r.data;},
-async track(gameId,eventName,eventData={},sessionId){const u=await this.getUser();const r=await client.from('analytics_events').insert({player_id:u?.id||null,game_id:gameId||null,event_name:eventName,event_data:eventData,session_id:sessionId||null});if(r.error)throw r.error;},
-};window.RashdyDB=api;window.dispatchEvent(new CustomEvent('rashdy:db-ready',{detail:{connected:true}}));return api;
+	async unlockAchievement(achievementId,metadata={}){const u=await this.getUser();if(!u)throw new Error('يجب تسجيل الدخول أولاً');const r=await client.from('player_achievements').upsert({player_id:u.id,achievement_id:achievementId,progress:1,unlocked_at:new Date().toISOString(),metadata,updated_at:new Date().toISOString()},{onConflict:'player_id,achievement_id'}).select().single();if(r.error)throw r.error;return r.data;},
+	async track(gameId,eventName,eventData={},sessionId){const u=await this.getUser();const r=await client.from('analytics_events').insert({player_id:u?.id||null,game_id:gameId||null,event_name:eventName,event_data:eventData,session_id:sessionId||null});if(r.error)throw r.error;},
+	};
+
+	const adapterSchemas={
+dobak:{normalize:e=>{if(e.type==='action'&&e.payload&&['shot','guess','round_state'].includes(e.payload.action))return {type:e.payload.action,playerId:e.from,data:e.payload};if(e.type==='match_start'||e.type==='match_end'||e.type==='player_ready')return {type:e.type,playerId:e.from,data:e.payload};return null;},outgoing:(action,data)=>{if(!['shot','guess','round_state'].includes(action))throw new Error('حدث يا دوبك غير مسموح');return {action,data};}},
+deal:{normalize:e=>{if(e.type==='action'&&e.payload&&['box_opened','deal','no_deal','round_state'].includes(e.payload.action))return {type:e.payload.action,playerId:e.from,data:e.payload};if(e.type==='match_start'||e.type==='match_end'||e.type==='player_ready')return {type:e.type,playerId:e.from,data:e.payload};return null;},outgoing:(action,data)=>{if(!['box_opened','deal','no_deal','round_state'].includes(action))throw new Error('حدث Deal or No Deal غير مسموح');return {action,data};}},
+		spywar:{normalize:e=>{if(e.type==='action'&&e.payload&&['squad_pick','spy_action','target','match_state'].includes(e.payload.action))return {type:e.payload.action,playerId:e.from,data:e.payload};if(e.type==='match_start'||e.type==='match_end'||e.type==='player_ready')return {type:e.type,playerId:e.from,data:e.payload};return null;},outgoing:(action,data)=>{if(!['squad_pick','spy_action','target','match_state'].includes(action))throw new Error('حدث حرب الجواسيس غير مسموح');return {action,data};}}
+	};
+	const dealAdapter={...adapterSchemas.deal,gameSlug:'deal',legacyEvents:{boxOpened:'box_opened',dealAccepted:'deal',dealRejected:'no_deal'},toAction:(name,data)=>adapterSchemas.deal.outgoing(name,data)};
+	const dobakAdapter={...adapterSchemas.dobak,gameSlug:'dobak',legacyEvents:{shot:'shot',guess:'guess'},toAction:(name,data)=>adapterSchemas.dobak.outgoing(name,data)};
+	const spywarAdapter={...adapterSchemas.spywar,gameSlug:'spywar',legacyEvents:{squadPick:'squad_pick',spyAction:'spy_action',target:'target'},toAction:(name,data)=>adapterSchemas.spywar.outgoing(name,data)};
+	window.RashdyGameAdapters={dobak:dobakAdapter,deal:dealAdapter,spywar:spywarAdapter};
+	window.dobakAdapter=dobakAdapter;window.dealAdapter=dealAdapter;window.spywarAdapter=spywarAdapter;
+window.RashdyDB=api;window.dispatchEvent(new CustomEvent('rashdy:db-ready',{detail:{connected:true}}));return api;
 }).catch(e=>{window.RashdyDB={error:e};window.dispatchEvent(new CustomEvent('rashdy:db-error',{detail:{message:e.message}}));throw e;});})();
