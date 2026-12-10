@@ -149,7 +149,7 @@ html,body{background:#0d1424!important;color:#f7f9fc}
   <header class="site-nav">
     <a class="brand-lockup" href="/" aria-label="Rashdy Games"><span class="brand-symbol">⚽</span><div><strong>كورة جيمز</strong><small>RASHDY GAMES</small></div></a>
     <nav class="main-links" aria-label="القائمة الرئيسية">
-      <a class="active" href="#home">الرئيسية</a><a href="#gamesSection">الألعاب</a><a href="#homeChallenges">البطولات</a><a href="#leaderboard">لوحة الصدارة</a><a href="#homeChallenges">تحدي الأصدقاء</a>
+      <a class="active" href="#home">الرئيسية</a><a href="#gamesSection">الألعاب</a><a href="#homeChallenges">البطولات</a><a href="#leaderboard">لوحة الصدارة</a><a href="/friends.html">تحدي الأصدقاء</a>
     </nav>
     <div class="nav-actions"><button id="adminLink" class="account-btn" type="button" hidden>لوحة الإدارة</button><button id="accountBtn" class="account-btn" type="button">تسجيل الدخول</button><button id="profileChip" class="profile-chip" type="button" aria-label="فتح ملف اللاعب"><img id="profileAvatar" src="/icons/icon.svg" alt=""><span id="profileName">حسابي</span></button><div class="live-chip"><i></i> متصل الآن</div></div>
   </header>
@@ -209,7 +209,7 @@ html,body{background:#0d1424!important;color:#f7f9fc}
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/rashdy-db.js?v=7"></script>
+<script src="/rashdy-db.js?v=8"></script>
 <header id="bar" aria-label="شريط اللعبة">
   <strong id="gameTitle">Rashdy Games</strong>
   <button id="back" type="button">العودة إلى القائمة</button>
@@ -247,7 +247,7 @@ const GAME_SAVE_KEYS = { dobak: 'yaDobakStats_v2', deal: 'dond_save_v1', spywar:
 function decorateGame(html, which) {
   const gameId = GAME_IDS[which];
   const saveKey = GAME_SAVE_KEYS[which];
-  const bridge = `<script src="/rashdy-db.js?v=7"><\/script><script>(function(){
+  const bridge = `<script src="/rashdy-db.js?v=8"><\/script><script>(function(){
     var gameId=${JSON.stringify('PLACEHOLDER_GAME_ID')}.replace('PLACEHOLDER_GAME_ID',${JSON.stringify(gameId)});
     var gameKey=${JSON.stringify(which)};
     var saveKey=${JSON.stringify(saveKey)};
@@ -388,7 +388,7 @@ installBtn.addEventListener('click', async () => {
   }
 });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=7').then(reg=>reg.update()).catch(err => console.warn('PWA registration failed', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=8').then(reg=>reg.update()).catch(err => console.warn('PWA registration failed', err)));
 }
 
 // واجهة الحساب وتسجيل الدخول.
