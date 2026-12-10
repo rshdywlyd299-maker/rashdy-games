@@ -143,6 +143,13 @@ html,body{background:#0d1424!important;color:#f7f9fc}
 @media(prefers-reduced-motion:no-preference){.live-row,.challenge-row{animation:liveFade .35s ease both}@keyframes liveFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
 @media(max-width:650px){.live-row{padding:8px}.panel-link{font-size:11px}}
 </style>
+<style id="friends-room-ui">
+.friends-hub{width:100%;margin:26px 0 8px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:1fr minmax(230px,.72fr);gap:18px;align-items:center;border:1px solid rgba(85,214,163,.22);border-radius:24px;background:radial-gradient(ellipse at 100% 0,rgba(85,214,163,.13),transparent 55%),linear-gradient(145deg,rgba(17,38,47,.88),rgba(10,18,31,.94));box-shadow:0 20px 50px #0003}
+.friends-copy h2{margin:8px 0;font-size:clamp(22px,3vw,30px)}.friends-copy p{margin:0;color:#9eafbf;font-size:13px;line-height:1.8;max-width:540px}
+.friends-actions{display:grid;gap:9px}.friends-primary,.join-room-form button{background:linear-gradient(135deg,#83f0bd,#35c987);color:#082218;border-radius:12px;padding:12px 16px}.join-room-form{display:flex;gap:8px}.join-room-form input{min-width:0;width:100%;background:#0b1524;color:#fff;border:1px solid #34495a;border-radius:12px;padding:12px;font:inherit;letter-spacing:2px;text-align:center;text-transform:uppercase}.join-room-form button{background:#1d3040;color:#d9f9e9;border:1px solid #3c6b5b}
+.room-status{grid-column:1/-1;color:#9eafbf;font-size:12px;min-height:20px}.room-panel{grid-column:1/-1;border:1px solid rgba(85,214,163,.2);background:#07131dcc;border-radius:16px;padding:14px}.room-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.room-panel-head small{display:block;color:#90a2b6;font-size:10px}.room-panel-head strong{display:block;color:#8ef0bd;font-size:24px;letter-spacing:5px;margin-top:3px}.room-panel-head button,.room-controls button{background:#203449;color:#e8f4ef;border:1px solid #3b5668;border-radius:10px;padding:9px 12px;font-size:11px}.room-members{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.room-member{padding:8px 11px;background:#14283a;border:1px solid #2c4d5b;border-radius:10px;font-size:11px;color:#e7f2ef}.room-member.host{border-color:#d6ad4d;color:#f6d982}.room-controls{display:flex;gap:8px;flex-wrap:wrap}.room-controls #startRoomBtn{background:#3bc887;color:#092219;border:0}.room-controls .room-leave{background:#39232a;border-color:#69404a;color:#ffc4c4}
+@media(max-width:680px){.friends-hub{grid-template-columns:1fr;gap:14px}.friends-actions{grid-template-columns:1fr}.room-panel-head strong{font-size:21px}}
+</style>
 </head>
 <body>
 <main id="home" class="football-home">
@@ -183,6 +190,12 @@ html,body{background:#0d1424!important;color:#f7f9fc}
       </div>
       <div id="installHint">لتثبيت الموقع على هاتفك: افتح قائمة المتصفح ⋮ ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</div>
     </section>
+    <section class="friends-hub" id="friendsHub" aria-labelledby="friendsTitle">
+      <div class="friends-copy"><span class="section-kicker">PLAY TOGETHER</span><h2 id="friendsTitle">⚔️ تحدّى أصحابك</h2><p>أنشئ غرفة خاصة وشارك رمز الدعوة مع أصدقائك. انضموا وشاهدوا قائمة اللاعبين لحظيًا.</p></div>
+      <div class="friends-actions"><button type="button" class="friends-primary" id="createRoomBtn">＋ إنشاء غرفة</button><div class="join-room-form"><input id="joinRoomCode" type="text" maxlength="6" autocomplete="off" placeholder="رمز الغرفة" aria-label="رمز الغرفة"><button type="button" id="joinRoomBtn">انضمام</button></div></div>
+      <div class="room-status" id="roomStatus" role="status">سجّل الدخول أو العب كزائر لبدء تحدي الأصدقاء.</div>
+      <div class="room-panel" id="roomPanel" hidden><div class="room-panel-head"><div><small>رمز دعوة أصدقائك</small><strong id="activeRoomCode">------</strong></div><button type="button" id="copyRoomCode">نسخ الرمز</button></div><div class="room-members" id="roomMembers"></div><div class="room-controls"><button type="button" id="startRoomBtn">بدء المباراة</button><button type="button" id="leaveRoomBtn" class="room-leave">مغادرة الغرفة</button></div></div>
+    </section>
   </div>
   <p class="home-footer">RASHDY GAMES © <span id="year"></span>　•　ألعابك المفضلة في مكان واحد</p>
 </main>
@@ -209,7 +222,7 @@ html,body{background:#0d1424!important;color:#f7f9fc}
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/rashdy-db.js?v=8"></script>
+<script src="/rashdy-db.js?v=9"></script>
 <header id="bar" aria-label="شريط اللعبة">
   <strong id="gameTitle">Rashdy Games</strong>
   <button id="back" type="button">العودة إلى القائمة</button>
@@ -359,6 +372,20 @@ async function loadCatalogCount(db){try{const r=await db.client.from('player_cat
 async function loadHomeLiveData(){try{const db=await window.RashdyDBReady;await Promise.all([loadHomeLeaderboard(db),loadHomeChallenges(db),loadCatalogCount(db)]);}catch(_){addLiveEmpty(homeLeaderboard,'تعذر الاتصال بقاعدة البيانات.');addLiveEmpty(homeChallenges,'تعذر الاتصال بقاعدة البيانات.');}}
 window.addEventListener('focus',loadHomeLiveData);
 window.RashdyDBReady.then(loadHomeLiveData);
+ 
+const createRoomBtn=document.getElementById('createRoomBtn'),joinRoomBtn=document.getElementById('joinRoomBtn'),joinRoomCode=document.getElementById('joinRoomCode'),roomStatus=document.getElementById('roomStatus'),roomPanel=document.getElementById('roomPanel'),activeRoomCode=document.getElementById('activeRoomCode'),roomMembers=document.getElementById('roomMembers'),copyRoomCode=document.getElementById('copyRoomCode'),startRoomBtn=document.getElementById('startRoomBtn'),leaveRoomBtn=document.getElementById('leaveRoomBtn');
+let activeRoom=null,activeRoomChannel=null,roomRefreshBusy=false;
+function setRoomStatus(message,error=false){roomStatus.textContent=message;roomStatus.style.color=error?'#ff9b9b':'#9eafbf';}
+function renderRoomMembers(rows){roomMembers.replaceChildren();if(!rows.length){const e=document.createElement('span');e.className='room-member';e.textContent='بانتظار انضمام اللاعبين...';roomMembers.append(e);return;}rows.forEach((p,i)=>{const e=document.createElement('span');e.className='room-member'+(p.role==='host'?' host':'');e.textContent=(p.role==='host'?'👑 ':'⚽ ')+(p.player_name||'لاعب');roomMembers.append(e);});}
+async function refreshRoomMembers(){if(!activeRoom||roomRefreshBusy)return;roomRefreshBusy=true;try{const db=await window.RashdyDBReady;const rows=await db.getRoomParticipants(activeRoom.id);const hostInRows=rows.some(x=>x.user_id===activeRoom.host_user_id);if(!hostInRows&&activeRoom.host_name)rows.unshift({user_id:activeRoom.host_user_id,player_name:activeRoom.host_name,role:'host'});renderRoomMembers(rows);setRoomStatus('الغرفة جاهزة · '+rows.length+' من '+Number(activeRoom.settings?.max_players||8)+' لاعبين');}catch(e){setRoomStatus(e.message||'تعذر تحديث قائمة اللاعبين',true);}finally{roomRefreshBusy=false;}}
+async function connectRoom(room,isHost=false){const db=await window.RashdyDBReady;activeRoom=room;activeRoomCode.textContent=room.room_code;roomPanel.hidden=false;startRoomBtn.hidden=!isHost;activeRoomChannel=await db.openLiveRoom(room.room_code,async payload=>{if(payload?.type==='room-refresh')refreshRoomMembers();if(payload?.type==='room-start')setRoomStatus('بدأت المباراة! يمكنكم الانتقال إلى اللعبة.');if(payload?.type==='room-closed')setRoomStatus('تم إغلاق الغرفة من المضيف.');});await db.sendLiveEvent(activeRoomChannel,{type:'room-refresh'});await refreshRoomMembers();}
+createRoomBtn.addEventListener('click',async()=>{createRoomBtn.disabled=true;setRoomStatus('جاري إنشاء غرفة خاصة...');try{const db=await window.RashdyDBReady;await db.signInGuest();const room=await db.createRoom('dobak',{max_players:8});const identity=await db.getRoomIdentity();room.host_name=identity.name;await connectRoom(room,true);setRoomStatus('تم إنشاء الغرفة! شارك الرمز مع أصدقائك.');}catch(e){setRoomStatus(e.message||'تعذر إنشاء الغرفة',true);}finally{createRoomBtn.disabled=false;}});
+joinRoomBtn.addEventListener('click',async()=>{joinRoomBtn.disabled=true;setRoomStatus('جاري البحث عن الغرفة...');try{const db=await window.RashdyDBReady;await db.signInGuest();const room=await db.joinRoom(joinRoomCode.value);await connectRoom(room,false);await db.sendLiveEvent(activeRoomChannel,{type:'room-refresh'});setRoomStatus('انضممت بنجاح! انتظر المضيف لبدء المباراة.');}catch(e){setRoomStatus(e.message||'تعذر الانضمام',true);}finally{joinRoomBtn.disabled=false;}});
+joinRoomCode.addEventListener('input',()=>joinRoomCode.value=joinRoomCode.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g,'').slice(0,6));
+copyRoomCode.addEventListener('click',async()=>{if(!activeRoom)return;try{await navigator.clipboard.writeText(activeRoom.room_code);setRoomStatus('تم نسخ رمز الدعوة. أرسله لأصدقائك!');}catch(_){setRoomStatus('انسخ الرمز يدوياً: '+activeRoom.room_code);}});
+startRoomBtn.addEventListener('click',async()=>{if(!activeRoom)return;startRoomBtn.disabled=true;try{const db=await window.RashdyDBReady;await db.setRoomStatus(activeRoom.id,'playing');await db.sendLiveEvent(activeRoomChannel,{type:'room-start',game_type:activeRoom.game_type});setRoomStatus('بدأت المباراة! افتحوا لعبة يا دوبك للعب.');}catch(e){setRoomStatus(e.message||'تعذر بدء المباراة',true);}finally{startRoomBtn.disabled=false;}});
+leaveRoomBtn.addEventListener('click',async()=>{if(!activeRoom)return;leaveRoomBtn.disabled=true;try{const db=await window.RashdyDBReady;if(activeRoomChannel){await db.sendLiveEvent(activeRoomChannel,{type:'room-refresh'});await db.closeLiveRoom(activeRoomChannel);}await db.leaveRoom(activeRoom.id);activeRoom=null;activeRoomChannel=null;roomPanel.hidden=true;setRoomStatus('غادرت الغرفة. يمكنك إنشاء غرفة جديدة أو الانضمام إلى صديق.');}catch(e){setRoomStatus(e.message||'تعذر مغادرة الغرفة',true);}finally{leaveRoomBtn.disabled=false;}});
+
 
 dashboardAction.addEventListener('click',()=>location.href='/profile.html');window.addEventListener('rashdy:user-changed',refreshDashboard);
 let soundEnabled = false;
@@ -388,7 +415,7 @@ installBtn.addEventListener('click', async () => {
   }
 });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=8').then(reg=>reg.update()).catch(err => console.warn('PWA registration failed', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=9').then(reg=>reg.update()).catch(err => console.warn('PWA registration failed', err)));
 }
 
 // واجهة الحساب وتسجيل الدخول.
