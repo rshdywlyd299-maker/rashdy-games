@@ -288,6 +288,7 @@ const GAME_IDS = {
 };
 const GAME_SAVE_KEYS = { dobak: 'yaDobakStats_v2', deal: 'dond_save_v1', spywar: 'rashdy_spywar_cloud_v1' };
 function decorateGame(html, which) {
+  html = html.replace('</head>', '<link rel="stylesheet" href="/game-skin.css?v=1"></head>');
   const gameId = GAME_IDS[which];
   const saveKey = GAME_SAVE_KEYS[which];
   const bridge = `<script src="/rashdy-db.js?v=14"><\/script><script>(function(){
