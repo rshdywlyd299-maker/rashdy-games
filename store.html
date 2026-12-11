@@ -32,7 +32,7 @@ button,a{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1120p
 <section class="inventory"><div class="inventory-head"><h2 class="section-title">🎒 حقيبتي</h2><small id="inventoryCount">0 عنصر</small></div><div id="inventoryGrid" class="grid"><p class="empty">جاري تحميل حقيبتك...</p></div></section>
 <p class="footer">RASHDY GAMES © <span id="year"></span> · جميع المشتريات مرتبطة بحسابك</p>
 </div>
-<script src="/rashdy-db.js?v=13"></script>
+<script src="/rashdy-db.js?v=14"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id),money=n=>Number(n||0).toLocaleString('ar-EG');
@@ -75,7 +75,11 @@ function renderInventory(){
 async function refresh(){
  const user=await db.getUser();
  if(!user||user.is_anonymous){$('coins').textContent='— 🪙';$('shopGrid').innerHTML='<p class="empty">سجّل الدخول بحسابك أولاً لعرض رصيدك والشراء. <br><a href="/?openLogin=1" style="color:#f6c453">تسجيل الدخول ←</a></p>';$('inventoryGrid').innerHTML='<p class="empty">سجّل الدخول لعرض حقيبتك.</p>';return;}
- await db.ensureProfile();const [profile,shop,bag]=await Promise.all([db.getProfile(),db.getShopItems(),db.getShopInventory()]);
+ await db.ensureProfile();
+ const getShopItems=typeof db.getShopItems==='function'
+   ?()=>db.getShopItems()
+   :async()=>{if(!db.client)throw new Error('نسخة قاعدة البيانات قديمة؛ حدّث الصفحة مرة أخرى.');const r=await db.client.from('shop_items').select('*').eq('is_active',true).order('price');if(r.error)throw r.error;return r.data||[];};
+ const [profile,shop,bag]=await Promise.all([db.getProfile(),getShopItems(),db.getShopInventory()]);
  $('coins').textContent=money(profile?.coins)+' 🪙';items=shop;inventory=bag;renderShop();renderInventory();
 }
 async function purchase(item,btn){
