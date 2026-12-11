@@ -1,0 +1,86 @@
+/* Rashdy Games — CRAP pass (Contrast, Repetition, Alignment, Proximity). Loads after redesign.css. */
+:root{
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+  --r-md:12px;--r-lg:16px;--r-xl:24px;
+  --neo-muted:#b4c5d9;
+  --crap-primary:linear-gradient(135deg,#d6ff7e,#c7f36b 55%,#9fe04a);
+  --crap-ink:#0a1306;
+  --crap-focus:0 0 0 3px rgba(72,200,255,.55);
+  --gold:#c7f36b;--gold2:#e4ffa8;
+}
+
+/* ---------- Contrast: readable muted text, one clear primary action ---------- */
+.muted,small,.metric span,.stat span,.lobby-section-head p,.hero-status,.friends-hub p{color:#b4c5d9!important}
+.muted,.metric span{font-size:12px!important}
+label,.field-label{font-size:13px!important}
+
+button,.btn,.action,.back,.tab,.category-pill,.filter-btn,.favorite{min-height:44px}
+.favorite{min-width:44px}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:none!important;box-shadow:var(--crap-focus)!important}
+
+/* primary = lime/dark ink, secondary = blue outline, tertiary = text link */
+.hero-primary,.game .play,.claim,.friends-primary,.action.primary,button.primary,.btn-primary,
+.games>a[href="/arena.html"] span:last-child{
+  background:var(--crap-primary)!important;color:var(--crap-ink)!important;border:0!important;font-weight:900!important;
+}
+.hero-secondary,.back,.action.secondary,button.secondary{
+  background:rgba(72,200,255,.08)!important;color:var(--neo-blue)!important;border:1px solid rgba(72,200,255,.45)!important;
+}
+
+/* ---------- Repetition: one active state (lime), one radius scale, one card style ---------- */
+.category-pill.active,.filter-btn[aria-pressed="true"],.tab.active{
+  background:var(--crap-primary)!important;color:var(--crap-ink)!important;border-color:transparent!important;font-weight:900!important;
+}
+.category-pill,.filter-btn,.tab{border-radius:999px!important;padding-inline:var(--sp-4)!important}
+.card,.game,.panel,.side-panel,.profile-head,.wallet,.friends-hub{border-radius:var(--r-lg)!important}
+.brand,.mark,.top .brand{color:var(--neo-lime)!important}
+.mark{background:var(--crap-primary)!important;color:var(--crap-ink)!important}
+.profile-head{border-color:var(--neo-line)!important}
+.profile-head .avatar,.avatar{border-color:var(--neo-lime)!important}
+.metric b{color:var(--neo-lime)!important}
+.progress-track span{background:linear-gradient(90deg,var(--neo-blue),var(--neo-lime))!important}
+#soundToggle{display:none!important}
+#bar{border-color:var(--neo-line)!important;background:var(--neo-panel)!important}
+#bar strong{color:var(--neo-lime)!important}
+#installBtn,.install-btn,[id*="install"] button,button[id*="install"]{
+  background:rgba(72,200,255,.08)!important;color:var(--neo-blue)!important;border:1px solid rgba(72,200,255,.45)!important;white-space:nowrap
+}
+
+/* ---------- Alignment: shared edges, full-width orphans, start-aligned text ---------- */
+.games>a[href="/arena.html"]{
+  grid-column:1/-1!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+  text-align:start!important;min-height:0!important;padding:var(--sp-5)!important;gap:var(--sp-4)!important;
+  border:1px solid var(--neo-line)!important;border-radius:var(--r-lg)!important;
+  background:linear-gradient(120deg,rgba(199,243,107,.10),var(--neo-panel) 60%)!important;
+}
+.games>a[href="/arena.html"] span:last-child{padding:var(--sp-3) var(--sp-5)!important;border-radius:var(--r-md)!important;white-space:nowrap}
+.friends-hub{grid-column:1/-1!important}
+.empty-state,.grid>.empty,.grid>.empty-state,.cards>.empty{grid-column:1/-1!important}
+.hero-copy,.hero-facts,.hero-buttons{text-align:start!important;justify-content:flex-start!important;align-items:flex-start}
+.hero-facts{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+
+/* ---------- Proximity: related things close, unrelated things apart ---------- */
+.lobby-section-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:var(--sp-1)!important;margin-bottom:var(--sp-3)!important}
+.lobby-section-head p{margin:0!important}
+.category-strip{margin-bottom:var(--sp-2)!important}
+.toolbar{margin-bottom:var(--sp-5)!important}
+.games{gap:var(--sp-4)!important}
+.home-columns{gap:var(--sp-5)!important}
+.friends-hub{margin-top:var(--sp-6)!important}
+.top{margin-bottom:var(--sp-5)!important}
+.tabs{margin-bottom:var(--sp-4)!important}
+.hero+.tabs,.hero+.toolbar,.hero+.grid,.profile-head+.grid{margin-top:var(--sp-5)!important}
+.panel h2,.card h3{margin-bottom:var(--sp-3)!important}
+.top>span,.top .actions{display:flex;gap:var(--sp-2);align-items:center}
+.top a.back,.top button.back{display:inline-flex;align-items:center;text-decoration:none!important;padding:0 var(--sp-4)!important;border-radius:var(--r-md)!important}
+
+/* ---------- Arena (no redesign.css there) ---------- */
+body.arena-page .tab.active,body.arena-page .brand{color:var(--crap-ink)}
+
+@media (max-width:650px){
+  .games>a[href="/arena.html"]{flex-direction:column!important;align-items:stretch!important;text-align:center!important}
+  .hero-copy{text-align:start!important}
+  .home-columns{gap:var(--sp-4)!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.empty a,.empty-state a,.grid a[href*="openLogin"],.cards a{color:var(--neo-lime)!important}
