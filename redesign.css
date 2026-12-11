@@ -87,3 +87,16 @@ body:has(.wrap){background-image:radial-gradient(ellipse at 10% 0%,#1a527044,tra
 input,select,textarea{background-color:#0c192a!important;color:#fff!important;border-color:var(--neo-line)!important}
 @media(max-width:900px){.site-nav{position:relative!important;flex-wrap:wrap!important;width:calc(100% + 28px)!important;margin-inline:-14px!important;padding:12px 14px!important}.hero.football-hero{min-height:0!important;grid-template-columns:1fr!important}.hero-art{min-height:200px!important;order:2}.home-columns{gap:15px!important}}
 @media(max-width:650px){#home.football-home{padding:0 12px 35px!important}.site-nav{width:calc(100% + 24px)!important;margin-inline:-12px!important}.hero.football-hero{margin:15px 0!important;padding:22px 16px!important;border-radius:23px!important}.hero-copy .brand{font-size:37px!important}.hero-art{min-height:165px!important}.player-dashboard,.reward-panel{padding:14px!important}.player-metric{padding:9px!important}.game{padding:16px!important;border-radius:18px!important}.game-art{min-height:100px}.games{gap:12px!important}.wrap{padding:15px 12px 35px!important}.grid{gap:12px!important}}
+
+
+/* RASHDY GAMES — unified polish and accessibility pass */
+:root{scroll-behavior:smooth; color-scheme:dark}
+button,a,[role="button"],.play,.tool-btn,.filter-btn{ -webkit-tap-highlight-color:transparent; transition:transform .18s ease,filter .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease }
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--neo-blue,#48c8ff)!important;outline-offset:3px!important}
+.game,.card,.stat-pill,.lobby-mini,.hero-panel{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.game .play:hover,button:hover,.action:hover,.featured-cta:hover{filter:brightness(1.08)}
+.game .play:active,button:active,.featured-cta:active{transform:translateY(1px) scale(.99)}
+img{max-width:100%;height:auto}
+::selection{background:rgba(72,200,255,.28);color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:520px){button,.play,.tool-btn,.filter-btn{min-height:44px}.game{overflow:hidden}.toolbar{align-items:stretch}}
