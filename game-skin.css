@@ -1,0 +1,55 @@
+/* RASHDY GAMES — unified 2026 visual system */
+:root{--rg-line:rgba(137,181,214,.2);--rg-cyan:#48d7e8;--rg-lime:#c8f36b;--rg-gold:#f5ca62;--rg-shadow:0 24px 70px #0005}
+html{scroll-behavior:smooth}a,button{-webkit-tap-highlight-color:transparent}button,a,[role=button]{transition:transform .18s,filter .18s,border-color .18s,box-shadow .18s}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rg-cyan)!important;outline-offset:3px!important}
+::selection{background:var(--rg-lime);color:#07111d}
+.site-nav{border-color:var(--rg-line)!important;background:rgba(5,14,25,.95)!important;box-shadow:0 12px 38px #0005!important}
+.brand-symbol,.mark,.brand-mark,.auth-mark{background:linear-gradient(140deg,var(--rg-lime),var(--rg-cyan))!important;color:#071522!important}
+.main-links a.active,.main-links a:hover{background:#48d7e81a!important;color:var(--rg-lime)!important}
+.hero.football-hero,.hero:not(.football-hero),.profile-head,.friends-hub{border-color:#48d7e84a!important;background:linear-gradient(120deg,#123049,#102238 58%,#18332f)!important;box-shadow:var(--rg-shadow)!important}
+.hero-copy .brand{background:linear-gradient(115deg,#fff,#bdf6ff 55%,var(--rg-lime))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.hero-copy .eyebrow,.section-kicker,.live-label,.score,.eyebrow{color:var(--rg-lime)!important}
+.hero-primary,.friends-primary,.dashboard-action,.reward-sync,.game .play,.action,.claim,.save,.gold,.primary,.green{background:linear-gradient(110deg,var(--rg-lime),#8de6bd)!important;color:#102014!important;box-shadow:0 9px 24px #c8f36b20!important}
+.hero-secondary{border-color:#48d7e866!important;background:#48d7e812!important;color:#d9faff!important}
+.player-dashboard,.reward-panel,.side-panel,.panel,.card,.game,.hero-panel,.auth-shell{border-color:var(--rg-line)!important;box-shadow:var(--rg-shadow)!important}
+.player-dashboard,.reward-panel,.side-panel,.auth-shell{background:linear-gradient(145deg,#142b43,#0c192a)!important}
+.player-metric,.stat-pill,.achievement-card,.achievement-item{background:#ffffff08!important;border-color:var(--rg-line)!important}
+.player-metric b,.mini-stats b,.wallet strong,.price{color:var(--rg-lime)!important}
+.category-pill,.tool-btn,.filter-btn,.tab,.game-tab{border-color:var(--rg-line)!important;background:#142941!important;color:#c9d9e8!important}
+.category-pill.active,.filter-btn[aria-pressed=true],.tab.active{background:linear-gradient(110deg,var(--rg-lime),#8de6bd)!important;color:#102014!important;border-color:transparent!important}
+.toolbar{border:1px solid var(--rg-line)!important;background:#0d1b2b!important;border-radius:18px!important}
+.search-wrap input,.field input,.field select,.field textarea,input,select,textarea{background:#081625!important;border-color:var(--rg-line)!important;color:#fff!important}
+.game{background:linear-gradient(150deg,#19344d,#0c1a2b 78%)!important;border-radius:23px!important;overflow:hidden}
+.game:before{background:linear-gradient(90deg,transparent,var(--rg-cyan),var(--rg-lime),transparent)!important}
+.game:hover,.card:hover{border-color:#c8f36b88!important;transform:translateY(-4px)}
+.game-art{border-color:var(--rg-line)!important;background:linear-gradient(145deg,#153b50,#172d42)!important;border-radius:18px!important}
+.favorite{background:#10263a!important;color:var(--rg-lime)!important;border-color:var(--rg-line)!important}
+.empty-state,.empty,.status{border-color:var(--rg-line)!important}
+.home-footer,.footer{color:#8198ae!important}
+#bar{background:rgba(5,14,25,.96)!important;border-color:var(--rg-line)!important;backdrop-filter:blur(16px)}
+#back,.back,.secondary,.opt,.copy,.edit{background:#19364e!important;border:1px solid var(--rg-line)!important;color:#effaff!important}
+.wrap,.shell{position:relative;isolation:isolate}
+.wrap:before,.shell:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 0%,#1b718522,transparent 36%),radial-gradient(ellipse at 90% 40%,#c8f36b0b,transparent 35%)}
+.top{border-color:var(--rg-line)!important}.panel{background:linear-gradient(145deg,#142b43,#0b192a)!important;border-radius:22px!important}
+.card,.row,.room,.level-progress{border-color:var(--rg-line)!important}
+.notice{border-color:#48d7e844!important;background:#123044!important;color:#dffaff!important}
+.feedback,.stat,.field{border-color:var(--rg-line)!important;background:#091827!important}
+body:has(.wrap) .wrap{max-width:1120px!important;padding:clamp(14px,3vw,30px)!important}
+body:has(.wrap) .top{padding:14px 0 18px!important;border-bottom:1px solid var(--rg-line)!important}
+body:has(.wrap) .hero{padding:clamp(24px,5vw,54px)!important;margin:24px 0 18px!important;border:1px solid #48d7e84a!important;border-radius:28px!important;background:linear-gradient(120deg,#12334a,#102239 65%,#18332f)!important;box-shadow:var(--rg-shadow)!important}
+body:has(.wrap) .hero h1{font-size:clamp(34px,6vw,58px)!important;background:linear-gradient(110deg,#fff,#bdf6ff,var(--rg-lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+body:has(.wrap) .hero p{max-width:760px!important;font-size:15px!important}
+body:has(.wrap) .tabs{gap:10px!important;margin:20px 0!important}
+body:has(.wrap) .tab{border-radius:15px!important;padding:15px 10px!important;font-weight:900!important}
+body:has(.wrap) .panel{min-height:390px!important;padding:clamp(18px,4vw,34px)!important}
+body:has(.wrap) .question{line-height:1.55!important}
+body:has(.wrap) .opt{padding:16px!important;border-radius:14px!important;font-weight:850!important}
+body:has(.wrap) .opt:hover{border-color:var(--rg-lime)!important;transform:translateY(-2px)}
+@media(max-width:620px){body:has(.wrap) .hero{padding:22px 18px!important;margin:16px 0!important}body:has(.wrap) .tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}body:has(.wrap) .panel{min-height:0!important}body:has(.wrap) .options{grid-template-columns:1fr!important}}
+/* Visual skin for embedded mini-games */
+body:has(.game-container),body:has(.game-screen),body:has(.game-wrapper),body:has(.game-board),body:has(.game-title){background:radial-gradient(ellipse at 50% -10%,#17445a,transparent 55%),linear-gradient(180deg,#07111d,#091827)!important;color:#f4f8fc!important}
+body:has(.game-container) button,body:has(.game-screen) button,body:has(.game-wrapper) button,body:has(.game-board) button{border-radius:13px!important;font-weight:850!important;box-shadow:0 7px 20px #0002}
+body:has(.game-container) input,body:has(.game-screen) input,body:has(.game-wrapper) input,body:has(.game-board) input,body:has(.game-container) select{border-radius:12px!important;background:#081625!important;color:#fff!important;border:1px solid var(--rg-line)!important;padding:12px!important}
+body:has(.game-container) .card,body:has(.game-screen) .card,body:has(.game-wrapper) .card,body:has(.game-board) .card{background:linear-gradient(145deg,#17334a,#0c1a2b)!important;border:1px solid var(--rg-line)!important;border-radius:18px!important;box-shadow:var(--rg-shadow)!important}
+@media(max-width:600px){body:has(.game-container),body:has(.game-screen),body:has(.game-wrapper),body:has(.game-board){font-size:15px!important}body:has(.game-container) button,body:has(.game-screen) button,body:has(.game-wrapper) button,body:has(.game-board) button{max-width:100%;min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
