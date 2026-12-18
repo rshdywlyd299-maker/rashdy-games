@@ -1,0 +1,101 @@
+/* RASHDY GAMES MAX UI — additive visual layer only */
+:root{--max-bg:#070d18;--max-panel:#101d30;--max-line:rgba(122,174,211,.22);--max-cyan:#52d7ff;--max-lime:#c9f36b;--max-text:#f5f9ff;--max-shadow:0 22px 65px rgba(0,0,0,.34)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,system-ui,Tahoma,Arial,sans-serif!important}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--max-cyan)!important;outline-offset:3px!important}
+button,.btn,.action,.back,.tab,.game-tab,.category-pill,.filter-btn,.tool-btn{min-height:44px}
+::selection{background:var(--max-lime);color:#0b1720}
+#home.football-home{width:min(1500px,100%)!important;margin-inline:auto!important;padding:0 clamp(12px,3.4vw,52px) 48px!important}
+.site-nav{position:sticky!important;top:10px!important;z-index:100!important;width:100%!important;margin:10px auto 20px!important;min-height:68px!important;height:auto!important;padding:10px 16px!important;border:1px solid var(--max-line)!important;border-radius:19px!important;background:rgba(7,16,29,.9)!important;backdrop-filter:blur(22px)!important;box-shadow:0 14px 42px #0004!important}
+.brand-symbol,.mark,.brand-mark,.auth-mark{background:linear-gradient(140deg,var(--max-lime),var(--max-cyan))!important;color:#0a1820!important}
+.brand-symbol{width:44px!important;height:44px!important;border-radius:14px!important}
+.brand-lockup strong{font-size:15px!important;letter-spacing:1.4px!important}.brand-lockup small{color:var(--max-cyan)!important;letter-spacing:2px!important}
+.main-links{gap:5px!important}.main-links a{padding:11px 12px!important;border:1px solid transparent!important;border-radius:11px!important;color:#c2d1e2!important}
+.main-links a.active,.main-links a:hover{border-color:#52d7ff30!important;background:#52d7ff12!important;color:var(--max-lime)!important}
+.account-btn,.profile-chip{border:1px solid var(--max-line)!important;background:linear-gradient(145deg,#172d47,#102035)!important;color:#eef8ff!important;border-radius:12px!important;padding:10px 13px!important}
+.live-chip{display:inline-flex!important;align-items:center;gap:7px;border:1px solid #c9f36b38!important;background:#c9f36b0e!important;color:var(--max-lime)!important;border-radius:99px!important}
+#mobileNavToggle{border:1px solid var(--max-line)!important;background:#142943!important;color:#eaf7ff!important;border-radius:11px!important}
+.hero.football-hero{max-width:none!important;min-height:410px!important;margin:0 0 22px!important;padding:clamp(24px,4vw,58px)!important;border:1px solid #52d7ff55!important;border-radius:30px!important;overflow:hidden!important;background:radial-gradient(ellipse at 18% 80%,#1b9c7440,transparent 38%),radial-gradient(ellipse at 82% 8%,#52d7ff22,transparent 35%),linear-gradient(115deg,#102e43,#0d1a2c 60%,#142d31)!important;box-shadow:var(--max-shadow),inset 0 1px #ffffff12!important}
+.hero.football-hero:before{height:65%!important;opacity:.65}.hero.football-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 55%,#07132155)}
+.hero-art{min-height:285px!important}.stadium-lights{opacity:.65!important}.pitch-lines{border-color:#d7f9ff35!important}
+.hero-player{filter:drop-shadow(0 18px 24px #000b)!important}.hero-ball{filter:drop-shadow(0 0 24px #52d7ff88)!important}
+.hero-copy .eyebrow,.section-kicker{color:var(--max-lime)!important;letter-spacing:2px!important}
+.hero-copy .brand{font-size:clamp(40px,5.4vw,74px)!important;line-height:1.12!important;letter-spacing:-1.8px!important;color:#fff!important}
+.hero-copy .brand span{color:var(--max-cyan)!important}.hero-copy .subtitle{max-width:620px!important;color:#c5d7e9!important;line-height:1.9!important}
+.hero-primary,.hero-secondary,.friends-primary{min-height:48px!important;border-radius:13px!important;padding:13px 20px!important;font-weight:950!important}
+.hero-primary,.friends-primary{background:linear-gradient(110deg,var(--max-lime),#8ce7b4)!important;color:#10200d!important;box-shadow:0 10px 28px #c9f36b24!important}
+.hero-secondary{border:1px solid #52d7ff70!important;background:#52d7ff12!important;color:#e2f8ff!important}
+.hero-facts{gap:8px!important}.hero-facts span{border:1px solid var(--max-line)!important;background:#ffffff09!important;border-radius:10px!important;padding:9px 11px!important;color:#d5e5f5!important}
+.hero-status{padding:10px 12px!important;border-right:3px solid var(--max-lime)!important;background:#07152280!important;border-radius:10px!important}#dbStatus{color:#d6e6f3!important}
+.player-dashboard,.reward-panel,.friends-hub,.side-panel{border:1px solid var(--max-line)!important;border-radius:21px!important;box-shadow:var(--max-shadow)!important}
+.player-dashboard{background:linear-gradient(120deg,#132e43,#111f33 68%,#19352f)!important}
+.player-metric{border:1px solid var(--max-line)!important;border-radius:15px!important;background:#ffffff08!important}.player-metric b,.mini-stats b{color:var(--max-lime)!important}
+.reward-panel,.side-panel{background:linear-gradient(145deg,#142840,#0c192a)!important}.reward-sync{background:linear-gradient(110deg,var(--max-lime),#8ce7b4)!important;color:#10200d!important;border-radius:12px!important}
+.home-columns{max-width:none!important;grid-template-columns:minmax(0,1fr) 290px!important;gap:20px!important}.home-sidebar{gap:14px!important}
+.side-panel{padding:18px!important}.panel-heading h3,.lobby-section-head h2{color:var(--max-text)!important}.live-label{color:var(--max-lime)!important}
+.live-row,.challenge-row{border-color:var(--max-line)!important;border-radius:12px!important}.panel-link{color:var(--max-cyan)!important}
+.lobby-section-head{margin:0 0 14px!important}.lobby-section-head h2{font-size:clamp(22px,2.5vw,30px)!important}
+.category-strip{gap:8px!important;padding:4px 0 14px!important}.category-pill{border:1px solid var(--max-line)!important;background:#142942!important;color:#c6d7e8!important;border-radius:99px!important;padding:10px 15px!important}
+.category-pill.active{background:var(--max-lime)!important;color:#10200d!important;border-color:transparent!important}
+.toolbar{padding:10px!important;border:1px solid var(--max-line)!important;border-radius:15px!important;background:#0c192a!important;gap:8px!important}
+.search-wrap input{min-height:46px!important;border:1px solid var(--max-line)!important;border-radius:11px!important;background:#071421!important;color:#fff!important}
+.filter-btn,.tool-btn{border:1px solid var(--max-line)!important;border-radius:11px!important;background:#182e47!important;color:#e2effc!important}
+.filter-btn[aria-pressed=true]{background:var(--max-cyan)!important;color:#081722!important}
+.games{gap:16px!important}.game{min-height:300px!important;padding:0 0 16px!important;display:flex!important;flex-direction:column!important;border:1px solid var(--max-line)!important;border-radius:20px!important;overflow:hidden!important;background:linear-gradient(155deg,#192f49,#0b192b 78%)!important;box-shadow:0 15px 40px #0004!important;transition:transform .22s,border-color .22s,box-shadow .22s!important}
+.game:before{display:none!important}.game:hover{transform:translateY(-5px)!important;border-color:#c9f36b88!important;box-shadow:0 24px 48px #0006!important}
+.game-art{height:158px!important;border:0!important;border-radius:0!important;background:radial-gradient(circle at 50% 40%,#236b64,#10263b 70%)!important}
+.game-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#081421 0%,transparent 72%)}
+.game-art span{font-size:76px!important;filter:drop-shadow(0 12px 14px #0008)!important}
+.art-deal{background:radial-gradient(circle at 50% 40%,#9b7540,#29274d 70%)!important}.art-spy{background:radial-gradient(circle at 50% 40%,#317b86,#142a48 70%)!important}
+.game .card-kicker{margin:13px 16px 0!important;color:var(--max-lime)!important}.game h2{margin:7px 16px!important;color:#f6faff!important;font-size:18px!important}
+.game p{margin:0 16px 15px!important;color:#b1c3d7!important;font-size:12px!important;line-height:1.8!important;min-height:44px!important}
+.game .play{width:calc(100% - 32px)!important;margin:auto 16px 0!important;min-height:45px!important;border-radius:11px!important;background:linear-gradient(110deg,var(--max-lime),#8ce7b4)!important;color:#10200d!important;font-size:12px!important}
+.favorite{top:12px!important;left:12px!important;border:1px solid var(--max-line)!important;border-radius:11px!important;background:#071421cc!important;color:var(--max-lime)!important}
+.games>a[href="/arena.html"]{border:1px solid #52d7ff55!important;border-radius:20px!important;background:radial-gradient(ellipse at 0 0,#52d7ff1a,transparent 55%),linear-gradient(130deg,#142e46,#0c1a2a)!important}
+.friends-hub{background:radial-gradient(ellipse at 100% 0,#c9f36b16,transparent 55%),linear-gradient(120deg,#132f43,#102d2a)!important}
+.home-footer{border-color:var(--max-line)!important;color:#9aadc2!important}
+#backToTop{border:1px solid var(--max-line)!important;background:#152d45!important;color:var(--max-lime)!important;box-shadow:0 8px 25px #0006!important}
+body:has(.wrap),body:has(.shell){background:radial-gradient(ellipse at 12% 0,#1b638222,transparent 38%),radial-gradient(ellipse at 92% 35%,#c9f36b0d,transparent 32%),#070d18!important;color:var(--max-text)!important}
+.wrap,.shell{width:min(1280px,100%)!important;margin-inline:auto!important;padding:clamp(14px,3vw,32px)!important}
+.top{padding:13px 15px!important;margin-bottom:24px!important;border:1px solid var(--max-line)!important;border-radius:17px!important;background:#0b192bd9!important;backdrop-filter:blur(18px)!important}
+body:has(.wrap) .hero,body:has(.shell) .hero{border:1px solid #52d7ff45!important;border-radius:24px!important;background:radial-gradient(ellipse at 90% 0,#52d7ff18,transparent 48%),linear-gradient(125deg,#142f46,#101d31 65%,#18332f)!important;box-shadow:var(--max-shadow)!important}
+body:has(.wrap) .hero h1,body:has(.shell) .hero h1{color:#fff!important}
+.panel,.card,.auth-shell,.profile-head{border-color:var(--max-line)!important;box-shadow:var(--max-shadow)!important}
+.panel,.card{background:linear-gradient(145deg,#172e48,#0c192a)!important}.card h3,.panel h2{color:#f5f9ff!important}
+input,select,textarea,.field input,.field select,.field textarea{border-color:var(--max-line)!important;background:#071522!important;color:#f5f9ff!important;border-radius:11px!important}
+.action,.save,.claim,.primary,.gold,.green{background:linear-gradient(110deg,var(--max-lime),#8ce7b4)!important;color:#10200d!important;border:0!important;border-radius:11px!important;font-weight:950!important}
+.tab,.game-tab{border:1px solid var(--max-line)!important;background:#152b44!important;color:#d4e3f3!important;border-radius:12px!important}
+.tab.active,.game-tab.active{background:linear-gradient(110deg,var(--max-lime),#8ce7b4)!important;color:#10200d!important;border-color:transparent!important}
+.profile-head{background:linear-gradient(120deg,#142f46,#102c2a)!important;border-radius:22px!important}
+.metric,.stat-pill,.lobby-mini{border:1px solid var(--max-line)!important;border-radius:13px!important;background:#ffffff08!important}
+.metric b,.wallet strong,.price,.score,.code{color:var(--max-lime)!important}
+.progress-track span{background:linear-gradient(90deg,var(--max-cyan),var(--max-lime))!important}
+.notice{border-color:#52d7ff45!important;background:#10283a!important;color:#e5f6ff!important}
+.room,.match,.feedback{border-color:var(--max-line)!important;border-radius:16px!important}
+@media(max-width:900px){.site-nav{top:6px!important}.home-columns{grid-template-columns:1fr!important}.home-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){
+#home.football-home{padding:0 13px 32px!important}.site-nav{position:relative!important;top:auto!important;margin:8px auto 14px!important;padding:10px!important;gap:8px!important}
+.hero.football-hero{grid-template-columns:1fr!important;min-height:0!important;padding:22px 17px!important}.hero-copy{grid-column:1!important;grid-row:1!important;text-align:center!important}
+.hero-copy .brand{text-align:center!important;font-size:clamp(36px,9vw,54px)!important}.hero-copy .subtitle{text-align:center!important;margin-inline:auto!important}
+.hero-buttons,.hero-facts,.hero-status{justify-content:center!important}.hero-art{grid-column:1!important;grid-row:2!important;min-height:165px!important}.hero-player{font-size:112px!important}
+.home-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))!important}.games{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+.game{min-height:280px!important}.game-art{height:120px!important}.game-art span{font-size:58px!important}.game h2{font-size:15px!important}.game p{font-size:11px!important;min-height:55px!important}
+.friends-hub{grid-template-columns:1fr!important}.grid{gap:12px!important}
+}
+@media(max-width:650px){
+#mobileNavToggle{display:block!important;order:2!important}.nav-actions{order:1!important;margin-right:auto!important;max-width:100%}
+.main-links{display:none!important;order:3!important;flex-basis:100%!important;padding:8px!important;border:1px solid var(--max-line)!important;border-radius:13px!important;background:#0a192b!important;overflow:visible!important}
+.main-links.nav-open{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;max-height:none!important}
+.main-links a{padding:10px!important;border:0!important;text-align:center!important}.live-chip{display:none!important}
+.home-sidebar{grid-template-columns:1fr!important}.player-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.toolbar{align-items:stretch!important}.toolbar button{flex:1 1 auto!important}.featured-side{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body:has(.wrap) .grid,body:has(.shell) .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.game-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:420px){
+.nav-actions .account-btn{font-size:10px!important;padding:8px!important}.profile-chip{max-width:112px!important}
+.games{grid-template-columns:repeat(2,minmax(0,1fr))!important}.game{min-height:260px!important}.game-art{height:105px!important}.game-art span{font-size:49px!important}
+.game h2{font-size:13px!important}.game p{font-size:10px!important;line-height:1.6!important}.game .play{font-size:10px!important}
+.home-sidebar{grid-template-columns:1fr!important}.wrap,.shell{padding:13px!important}
+body:has(.wrap) .grid,body:has(.shell) .grid{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
